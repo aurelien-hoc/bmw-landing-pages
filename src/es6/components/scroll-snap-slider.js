@@ -50,8 +50,6 @@ export function initializeScrollSnapSliders() {
             }
 
             const setSelected = function (event) {
-                // console.log('setSelected')
-                // console.log(slides[event.detail])
                 buttons[event.detail].control.checked = true
                 removeActive(slides)
                 slides[event.detail].classList.add('active')
@@ -70,14 +68,10 @@ export function initializeScrollSnapSliders() {
             }
 
             const setHeight = (event) => {
-                // console.log('setHeight')
-                // console.log(slides[event.detail].querySelector('.recharge-block'))
-                console.log(slides[event.detail].querySelector('.recharge-block').scrollHeight + 'px')
                 item.style.height = slides[event.detail].querySelector('.recharge-block').scrollHeight + 'px'
             }
 
             setTimeout(() => {
-                console.log(item.querySelector('.scroll-snap-slide.active .recharge-block').scrollHeight + 'px')
                 item.style.height = item.querySelector('.scroll-snap-slide.active .recharge-block').scrollHeight + 'px'
             }, 200)
 

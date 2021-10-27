@@ -22,9 +22,9 @@ export function initializePercentGauges() {
 
         const showGauge = (gauge) => {
             let roundRadius = gauge.querySelector('circle').getAttribute('r'),
-              roundPercent = gauge.getAttribute('data-percent'),
-              roundCircum = 2 * roundRadius * Math.PI,
-              roundDraw = roundPercent * roundCircum / 100
+                roundPercent = gauge.getAttribute('data-percent'),
+                roundCircum = 2 * roundRadius * Math.PI,
+                roundDraw = roundPercent * roundCircum / 100
 
             gauge.style.strokeDasharray = roundDraw  + ' 999'
         }
