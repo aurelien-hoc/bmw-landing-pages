@@ -1,7 +1,8 @@
 import {ScrollSnapSlider} from '../vendor/ScrollSnapSlider'
+const throttle = require('lodash/throttle')
 
 /**
- * Initialize scroll snap sliders
+ * Initialize percent gauges
  */
 export function initializePercentGauges() {
 
@@ -41,8 +42,8 @@ export function initializePercentGauges() {
         }
 
         checkGauges()
-        window.addEventListener('scroll', checkGauges, false)
-        window.addEventListener('resize', checkGauges, false)
+        window.addEventListener('resize', throttle(checkGauges, 300))
+        window.addEventListener('scroll', throttle(checkGauges, 300))
 
         percentGauges.forEach(gauge => {
 
