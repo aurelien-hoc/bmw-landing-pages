@@ -26,6 +26,13 @@
     {{ DispatchBannerSection.render(data) }}
 
     {% set data = {
+        'title': 'BMW et électromobilité',
+        'text': 'BMW eDrive et la sous-marque BMW i. Avec nos modèles 100 % électriques BMW iX, BMW iX3, BMW i3, BMW i3s et BMW i4, vivez une nouvelle sensation de pur plaisir de conduire : car rien n\'est comparable à sa conduite quasi silencieuse en ville ou sur la route, à sa réactivité immédiate du moteur et à son accélération hors pair. Et tout cela sans émissions locales ni gaz d\'échappement. Découvrez avec nous le monde des voitures électriques BMW.',
+    }%}
+    {% import 'partials/TextAndTitleSection.twig' as TextAndTitleSection %}
+    {{ TextAndTitleSection.render(data) }}
+
+    {% set data = {
         'section_id': 'section-i4',
         'title': 'BMW i4',
         'img_src': 'img/i4/i4-vehicule-resume.png',

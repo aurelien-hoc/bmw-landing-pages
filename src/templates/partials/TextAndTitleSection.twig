@@ -1,0 +1,10 @@
+{% macro render(data) %}{% spaceless %}
+<section>
+    <div class="container">
+        <div class="text-and-title">
+            <h2>{{ data.title }}</h2>
+            <p>{{ data.text }}</p>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
