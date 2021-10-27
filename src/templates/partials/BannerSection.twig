@@ -1,0 +1,28 @@
+{% macro render(data) %}{% spaceless %}
+<section>
+    <div class="container">
+        <div class="banner-section">
+            <div class="banner-section-image" style="--bg-banner-image: url('../{{ data.banner_mobile }}');">
+                <img class="img-fluid" src="{{ data.banner }}" alt="{{ data.title }}"/>
+            </div>
+            <div class="banner-section-content">
+                <h1>{{ data.title }} <img src="{{ data.logo }}" alt="{{ data.title }}"/></h1>
+                <p class="banner-section-subtitle">{{ data.subtitle }}</p>
+                {% if data.menu_links %}
+                    <ul class="banner-section-menu">
+                        {% for link in data.menu_links %}
+                            <li>
+                                <a target="_parent" href="#{{ link.id_nav }}" title="{{ link.text }}">{{ link.text }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="banner-section-buttons">
+                    <a target="_parent" class="button-block button-blue" href="{{ data.TDA_url }}" title="{{ data.TDA_title }}">{{ data.TDA_text }}</a>
+                    <a target="_parent" class="button-block button-gray" href="{{ data.RFO_url }}" title="{{ data.RFO_title }}">{{ data.RFO_text }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

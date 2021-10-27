@@ -1,0 +1,35 @@
+{#{% extends '../data-placeholders/DataPlaceholders.twig' %}#}
+{#{% block layoutWithPlaceholders %}#}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script></script>
+        <style>
+            html,
+            body {
+              scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+            }
+            iframe {
+                width: 1px;
+                min-width: 100%;
+                min-height: 150vh;
+                border: 0;
+            }
+        </style>
+    </head>
+    <body>
+
+        {% block content %}{% endblock %}
+        <script src="js/resizeHost.js"></script>
+        <script>
+          iFrameResize({ log: false }, '#bmwIframe')
+          // iFrameResize({ log: true }, '#bmwIframe')
+        </script>
+    </body>
+</html>
+{#{% endblock %}#}

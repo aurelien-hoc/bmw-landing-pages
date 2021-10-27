@@ -1,0 +1,60 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="recharge-section">
+                <h2>{{ data.title }}</h2>
+                <div class="snap-container">
+                    <div class="scroll-snap-slider">
+                        {% for block in data.blocks %}
+                            <div class="scroll-snap-slide{% if loop.first %} active{% endif %}" id="slider-{{ data.uid }}-slide-{{ loop.index -1 }}">
+                                <div class="recharge-block">
+                                    <div class="recharge-block-intro">
+                                        <p>
+                                            <span class="time">{{ block.time }}</span>
+                                            <span class="text">{{ block.text }}</span>
+                                        </p>
+                                    </div>
+                                    <img width="280" height="329" src="{{ block.img_src }}" alt="{{ block.img_alt }}">
+                                    <h3>{{ block.title }}</h3>
+                                    <ul class="recharge-list">
+                                        {% for item in block.list %}
+                                            <li>
+                                                <div class="list-content">
+                                                    <h4 class="icons-{{ item.icons }}">
+                                                        {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                        {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                        {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                        {{ item.title }}
+                                                    </h4>
+                                                    <p>{{ item.text }}</p>
+                                                </div>
+                                                <div class="list-gauge">
+                                                    <figure>
+                                                        {% import './PercentGauge/PercentGauge.twig' as Gauge %}
+                                                        {{ Gauge.render(item.percent) }}
+                                                        <figcaption>{{ item.time }}</figcaption>
+                                                    </figure>
+                                                </div>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <ul class="snap-bullets">
+                        {% for block in data.blocks %}
+                            <li>
+                                <input type="radio" name="slider-{{ data.uid }}-current-slide" id="slider-{{ data.uid }}-indicator-{{ loop.index -1 }}" value="{{ loop.index -1 }}" {% if loop.index == 1 %}checked{% endif %}>
+                                <label for="slider-{{ data.uid }}-indicator-{{ loop.index -1 }}"></label>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="button-center">
+                    <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

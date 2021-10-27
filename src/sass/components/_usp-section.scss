@@ -1,0 +1,131 @@
+.usp-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: -10px;
+  list-style-type: none;
+  padding: 0;
+
+  @media (min-width: 769px) {
+  }
+
+  @media (min-width: 992px) {
+    margin: -16px;
+  }
+}
+
+.usp-holder {
+  padding: 10px;
+  width: 100%;
+  min-height: 100%;
+
+  @media (min-width: 481px) {
+    width: 50%;
+  }
+
+  @media (min-width: 769px) {
+    width: 25%;
+  }
+
+  @media (min-width: 992px) {
+    padding: 16px;
+  }
+}
+
+.usp {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+
+  @media (max-width: 768px) {
+
+  }
+
+  > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    background: $color-blue;
+    opacity: 0;
+    transition: opacity $duration linear;
+    display: block;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover,
+  &:focus {
+
+    &:before {
+      opacity: 0.8;
+    }
+  }
+}
+
+.usp-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding-top: 65px;
+  padding-bottom: 55px;
+
+  @media (min-width: 769px) {
+    padding-top: 95px;
+    padding-bottom: 65px;
+  }
+
+  img {
+    //display: block;
+    transform-origin: center;
+    margin: 0 auto 10px;
+
+    @media (max-width: 768px) {
+
+    }
+  }
+
+  h3,
+  p {
+    color: $color-white;
+    margin: 0 auto;
+  }
+
+  h3 {
+    margin-bottom: 3px;
+
+
+    @media (min-width: 769px) {
+
+    }
+
+    @media (max-width: 768px) {
+
+    }
+  }
+
+  p {
+    max-width: 200px;
+    font-size: 16px;
+    font-weight: 300;
+
+    @media (min-width: 769px) {
+    }
+
+    @media (max-width: 768px) {
+
+    }
+  }
+}

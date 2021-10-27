@@ -1,0 +1,30 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="professionals-section">
+                <h2>{{ data.title }}</h2>
+                <div class="professionals-content">
+                    <div>
+                        <img width="280" height="329" src="{{ data.img_src }}" alt="{{ data.img_alt }}">
+                    </div>
+                    <ul class="professionals-list">
+                        {% for item in data.list %}
+                            <li class="professionals-list-item">
+                                <div>
+                                    <img width="280" height="329" src="{{ item.icon_src }}" alt="{{ item.icon_alt }}">
+                                </div>
+                                <div class="professionals-list-item-content">
+                                    <h3>{{ item.title }}</h3>
+                                    <p>{{ item.text }}</p>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="button-center">
+                    <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

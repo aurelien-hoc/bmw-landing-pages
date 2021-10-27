@@ -1,0 +1,29 @@
+.links-block-section {
+  background: $color-white-dk;
+  text-align: center;
+  padding: 40px 20px 27px;
+
+  @media (max-width: 768px) {
+    margin: 0 -1*($gap);
+  }
+
+  h2 {
+    margin: 0 auto 25px;
+  }
+
+  p {
+    margin: 0 auto 27px;
+
+    @media (max-width: 768px) {
+      max-width: 280px;
+    }
+  }
+
+  .button-block {
+    margin: 8px;
+
+    @media (min-width: 769px) {
+      margin: 13px;
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{% extends 'layouts/Page.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'title': 'La nouvelle gamme de<br>BMW 100% électrique',
+        'banner': 'img/dispatch/dispatch_banner.jpg',
+        'banner_mobile': 'img/dispatch/dispatch_banner_mobile.jpg',
+        'banner_alt': 'Gamme BMW 100% électrique',
+        'menu_links' : [
+            {
+                'text': 'BMW i4',
+                'id_nav': 'section-i4',
+            },
+            {
+                'text': 'BMW iX',
+                'id_nav': 'section-iX',
+            },
+            {
+                'text': 'Toutes vos questions sur l\'électromobilité',
+                'id_nav': 'section-questions',
+            },
+        ]
+    }%}
+    {% import 'partials/DispatchBannerSection.twig' as DispatchBannerSection %}
+    {{ DispatchBannerSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-i4',
+        'title': 'BMW i4',
+        'img_src': 'img/i4/i4-vehicule-resume.png',
+        'img_alt': 'BMW i4',
+        'img_position': 'left',
+        'intro_text': 'Découvrez-en plus sur la BMW i4',
+        'list_intro_text': 'Découvrez en plus sur le modèle BMW i4 grâce aux zones d’intéractions :',
+        'list' : [
+            {
+                'icon_name': 'CarIcon',
+                'title': 'Puissance',
+                'text': '250 kW de puissance (340 ch)',
+            },
+            {
+                'icon_name': 'RechargeIcon',
+                'title': 'Autonomie',
+                'text': 'Jusqu’à 590km d’autonomie*',
+            },
+            {
+                'icon_name': 'EnergyIcon',
+                'title': 'Recharge',
+                'text': 'Recharge +100 km en 4 min (2)',
+            },
+            {
+                'icon_name': 'AccelerationIcon',
+                'title': 'Accélération',
+                'text': 'de 0 à 100 km/h en 5,7s',
+            },
+        ],
+        'BLUE_CTA_text': 'En savoir plus',
+        'BLUE_CTA_title': 'En savoir plus',
+        'BLUE_CTA_url': '#',
+        'GRAY_CTA_text': 'Brochure i4',
+        'GRAY_CTA_title': 'Brochure i4',
+        'GRAY_CTA_url': '#',
+    }%}
+    {% import 'partials/VehiculeResumeSection.twig' as VehiculeResumeSection %}
+    {{ VehiculeResumeSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-iX',
+        'title': 'BMW iX',
+        'img_src': 'img/iX/iX-vehicule-resume.png',
+        'img_alt': 'BMW iX',
+        'img_position': 'right',
+        'intro_text': 'Découvrez-en plus sur la BMW iX',
+        'list_intro_text': 'Découvrez en plus sur le modèle BMW iX grâce aux zones d’intéractions :',
+        'list' : [
+            {
+                'icon_name': 'CarIcon',
+                'title': 'Puissance',
+                'text': '523 kW de puissance (385 ch)',
+            },
+            {
+                'icon_name': 'RechargeIcon',
+                'title': 'Autonomie',
+                'text': 'Jusqu’à 630km d’autonomie*',
+            },
+            {
+                'icon_name': 'EnergyIcon',
+                'title': 'Recharge',
+                'text': 'Recharge +100 km en 4 min (2)',
+            },
+            {
+                'icon_name': 'AccelerationIcon',
+                'title': 'Accélération',
+                'text': 'de 0 à 100 km/h en 4,6s',
+            },
+        ],
+        'BLUE_CTA_text': 'En savoir plus',
+        'BLUE_CTA_title': 'En savoir plus',
+        'BLUE_CTA_url': '#',
+        'GRAY_CTA_text': 'Brochure i4',
+        'GRAY_CTA_title': 'Brochure i4',
+        'GRAY_CTA_url': '#',
+    }%}
+    {% import 'partials/VehiculeResumeSection.twig' as VehiculeResumeSection %}
+    {{ VehiculeResumeSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-questions',
+        'title': 'Toutes vos questions sur l’éléctromobilité',
+        'list' : [
+            {
+                'img_src': 'img/dispatch/dispatch-question-01.jpg',
+                'img_alt': 'BMW iX',
+                'title': 'La recharge avec bmw : rapide, simple et flexible',
+                'text': ' Recharge de voitures électriques et hybrides rechargeables BM',
+                'url': '#',
+            },
+            {
+                'img_src': 'img/dispatch/dispatch-question-02.jpg',
+                'img_alt': 'BMW i4',
+                'title': 'Confort d’autonomie sans compromis',
+                'text': 'L\'autonomie des voitures électriques BMW et des hybrides rechargeables BMW',
+                'url': '#',
+            },
+            {
+                'img_src': 'img/dispatch/dispatch-question-03.jpg',
+                'img_alt': 'Lorem ipsum',
+                'title': 'Lorem ipsum dolor sit amet',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                'url': '#',
+            }
+        ],
+    }%}
+    {% import 'partials/QuestionLinksSection.twig' as QuestionLinksSection %}
+    {{ QuestionLinksSection.render(data) }}
+
+{% endblock %}

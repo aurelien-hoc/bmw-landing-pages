@@ -1,0 +1,97 @@
+{% set PagesData = ([
+    {
+        'name': 'Page dispatch',
+        'file': 'Page_dispatch_iframe.html',
+        'status': 'En cours',
+        'role': 'Page de dispatch',
+    },
+    {
+        'name': 'Landing i4',
+        'file': 'Landing_i4_iframe.html',
+        'status': 'En cours',
+        'role': 'Gabarit pour le modèle i4',
+    },
+    {
+        'name': 'Landing iX',
+        'file': 'Landing_iX_iframe.html',
+        'status': 'En cours',
+        'role': 'Gabarit pour le modèle iX',
+    },
+]) %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0" crossorigin="anonymous">
+</head>
+<body>
+<div style="padding: 25px;">
+
+    <h1 style="margin-bottom: 40px;">Intégration landing pages BMW 2021 - Pages disponibles</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+            <tr>
+                <th>Nom de la page</th>
+                <th>État</th>
+                <th>Rôle</th>
+                <th>Liens Zeplin</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            {% for PageData in PagesData %}
+                <tr>
+                    <th><a href="{{ PageData.file }}" target="_blank">{{ PageData.name }}</a></th>
+                    <td>{{ PageData.status }}</td>
+                    <td>{{ PageData.role }}</td>
+                    <td>
+                        {% if PageData.zeplin_desktop is defined %}<a href="{{ PageData.zeplin_desktop }}" target="_blank">Zeplin
+                            - desktop</a>{% else %}Pas de maquette desktop{% endif %}
+                        /
+                        {% if PageData.zeplin_mobile is defined %}<a href="{{ PageData.zeplin_mobile }}" target="_blank">Zeplin -
+                            mobile</a>{% else %}Pas de maquette mobile{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+<style lang="css">
+    table td,
+    table th {
+        min-width : 120px;
+    }
+
+    @media (max-width : 768px) {
+        td, th {
+            font-size : 12px;
+        }
+    }
+
+    td:first-child, th:first-child {
+        position   : sticky;
+        left       : 0;
+        background : #eaeaea;
+    }
+
+    th:first-child {
+        background : #FFFFFF;
+    }
+
+    tr:nth-child(odd) th:first-child {
+        position   : sticky;
+        left       : 0;
+    }
+
+    thead th {
+        background: #FFFFFF !important;
+    }
+</style>
+</html>

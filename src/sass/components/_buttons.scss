@@ -1,0 +1,12 @@
+.button-block {
+  @include button-block;
+  @include button-block-blue;
+
+  &.button-blue {
+    @include button-block-blue;
+  }
+
+  &.button-gray {
+    @include button-block-gray;
+  }
+}

@@ -1,0 +1,268 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'title': 'THE iX',
+        'subtitle': '100% d\'émotions uniques.',
+        'logo': 'img/i4/i4-logo.svg',
+        'banner': 'img/iX/iX-banner_section_bg.jpg',
+        'banner_mobile': 'img/i4/i4-banner_section_bg_mobile.jpg',
+        'TDA_text': 'TDA text',
+        'TDA_title': 'TDA title',
+        'TDA_url': '#',
+        'RFO_text': 'RFO text',
+        'RFO_title': 'RFO title',
+        'RFO_url': '#',
+        'menu_links' : [
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'section-vue-360',
+            },
+            {
+                'text': 'Proposition de valeur unique',
+                'id_nav': 'section-valeur-unique',
+            },
+            {
+                'text': 'Temps de recharge',
+                'id_nav': 'section-recharge',
+            },
+            {
+                'text': 'Pour aller plus loin',
+                'id_nav': 'section-aller-plus-loin',
+            },
+            {
+                'text': 'Pour les professionnels',
+                'id_nav': 'section-professionnels',
+            },
+        ]
+    }%}
+    {% import 'partials/BannerSection.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'usp_list' : [
+            {
+                'image_src': 'placeholders/usp_1.jpg',
+                'image_alt': 'Autonomie i4',
+                'icon_src': 'img/icon-car.svg',
+                'icon_alt': 'Autonomie',
+                'icon_size': 0.8,
+                'title': 'Autonomie',
+                'text': 'Jusqu\'à 590km(1) d\'autonomie',
+            },
+            {
+                'image_src': 'placeholders/usp_1.jpg',
+                'image_alt': 'Recharge i4',
+                'icon_src': 'img/icon-recharge.svg',
+                'icon_alt': 'Recharge',
+                'icon_size': 1,
+                'title': 'Recharge',
+                'text': '+100 km en<br>4 min (2)',
+            },
+            {
+                'image_src': 'placeholders/usp_1.jpg',
+                'image_alt': 'Puissance i4',
+                'icon_src': 'img/icon-energy.svg',
+                'icon_alt': 'Puissance',
+                'icon_size': 0.8,
+                'title': 'Puissance',
+                'text': '250 kW<br>(340ch)',
+            },
+            {
+                'image_src': 'placeholders/usp_1.jpg',
+                'image_alt': 'Tarif i4',
+                'icon_src': 'img/icon-tarif.svg',
+                'icon_alt': 'Tarif',
+                'icon_size': 0.8,
+                'title': 'Tarif',
+                'text': 'dès 584€<br>/ mois',
+            },
+        ]
+    }%}
+    {% import 'partials/UspSection.twig' as UspSection %}
+    {{ UspSection.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'section_id': 'section-vue-360',
+        'title': 'Vue 360°',
+        'icon_src': 'img/icon-tarif.svg',
+        'intro_text': 'En tant que premier Grand Coupé tout électrique, la BMW i4 combine une dynamique exceptionnelle à un confort de haut niveau et à une aptitude optimale à l\'utilisation quotidienne.',
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle i4',
+        'button_url': '#',
+        'view360' : {
+            'folder': 'img/iX/360/',
+            'filename': 'iX-a{index}.png',
+            'number_of_images': 36,
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-valeur-unique',
+        'title': 'Proposition de valeur unique',
+        'intro_text': 'Les aperçus du design de la BMW i4.',
+        'button_text': 'Venez essayer la BMW i4',
+        'button_title': 'Essayer la BMW i4',
+        'button_url': '#',
+        'grid' : [
+            {
+                'img_src': 'placeholders/grid_1.jpg',
+                'img_alt': 'Alt text',
+                'title': 'Éco-responsabilité',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu faucibus morbi a amet. Felis sit nunc ut sit. Turpis id fringilla gravida sed sem et elit tellus. Sed ullamcorper mollis cras nulla',
+            },
+            {
+                'img_src': 'placeholders/grid_2.jpg',
+                'img_alt': 'Alt text',
+                'title': 'Éco-responsabilité',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu faucibus morbi a amet. Felis sit nunc ut sit. Turpis id fringilla gravida sed sem et elit tellus. Sed ullamcorper mollis cras nulla',
+            },
+            {
+                'img_src': 'placeholders/grid_3.jpg',
+                'img_alt': 'Alt text',
+                'title': 'Éco-responsabilité',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu faucibus morbi a amet. Felis sit nunc ut sit. Turpis id fringilla gravida sed sem et elit tellus. Sed ullamcorper mollis cras nulla',
+            },
+            {
+                'img_src': 'placeholders/grid_4.jpg',
+                'img_alt': 'Alt text',
+                'title': 'Éco-responsabilité',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu faucibus morbi a amet. Felis sit nunc ut sit. Turpis id fringilla gravida sed sem et elit tellus. Sed ullamcorper mollis cras nulla',
+            },
+            {
+                'img_src': 'placeholders/grid_5.jpg',
+                'img_alt': 'Alt text',
+                'title': 'Éco-responsabilité',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu faucibus morbi a amet. Felis sit nunc ut sit. Turpis id fringilla gravida sed sem et elit tellus. Sed ullamcorper mollis cras nulla',
+            },
+        ]
+    }%}
+    {% import 'partials/GridSection.twig' as GridSection %}
+    {{ GridSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-recharge',
+        'uid': '01',
+        'title': 'Temps de recharge pour une autonomie de 100km',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': '#',
+        'blocks' : [
+            {
+                'img_src': 'img/i4/i4-recharge.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'time': '4 min',
+                'text': 'sur une borne de recharge Haute Puissance pour 100 km d’autonomie',
+                'title': 'BMW i4 eDrive40',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '00:04h',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge en cours de route sur Borne de recharge haute puissance (puissance maximale du véhicule) <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01:23h',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge à domicile sur une Wallbox <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a> ou sur borne de recharge AC (puissance maximale du véhicule) <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+                {
+                    'icons': 1,
+                    'time': '07.01h',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile avec un cable de recharge standard ou BMW FAST Charger flexible (2,3W) sur une prise de courant domestique <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+            ]
+            },
+            {
+                'img_src': 'img/i4/i4-M50-recharge.png',
+                'img_alt': 'Temps de recharge i4 M50',
+                'time': '5 min',
+                'text': 'sur une borne de recharge Haute Puissance pour 100 km d’autonomie',
+                'title': 'BMW i4 M50',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '00:04h',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge en cours de route sur Borne de recharge haute puissance (puissance maximale du véhicule) <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01:23h',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge à domicile sur une Wallbox <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a> ou sur borne de recharge AC (puissance maximale du véhicule) <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+                {
+                    'icons': 1,
+                    'time': '07.01h',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile avec un cable de recharge standard ou BMW FAST Charger flexible (2,3W) sur une prise de courant domestique - Texte plus long pour tester le comportement du slider <a href="#go-to-footer" title="En savoir plus" class="info">En savoir plus</a>',
+                },
+            ]
+            },
+        ]
+    }%}
+    {% import 'partials/RechargeSection.twig' as RechargeSection %}
+    {{ RechargeSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-aller-plus-loin',
+        'title': 'Pour aller plus loin',
+        'intro_text': 'Pour retrouver toutes les informations sur la BMW i4, vous pouvez consulter notre brochure et également venir l’essayer en concession BMW',
+        'BLUE_CTA_text': 'Prendre rendez-vous',
+        'BLUE_CTA_title': 'Prendre rendez-vous',
+        'BLUE_CTA_url': '#',
+        'GRAY_CTA_text': 'Brochure i4',
+        'GRAY_CTA_title': 'Brochure i4',
+        'GRAY_CTA_url': '#',
+    }%}
+    {% import 'partials/LinksBlockSection.twig' as LinksBlockSection %}
+    {{ LinksBlockSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-professionnels',
+        'title': 'Pour les professionnels',
+        'img_src': 'placeholders/pro.jpg',
+        'img_alt': 'Pour les professionnels',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': '#',
+        'list' : [
+            {
+                'icon_src': 'img/icon-recharge-bleu.svg',
+                'title': 'Morbi massa amet.',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ut urna, duis a massa arcu purus.',
+            },
+            {
+                'icon_src': 'img/icon-tarif-bleu.svg',
+                'title': 'Morbi massa amet.',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ut urna, duis a massa arcu purus.',
+            },
+            {
+                'icon_src': 'img/icon-tarif-bleu.svg',
+                'title': 'Morbi massa amet.',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ut urna, duis a massa arcu purus.',
+            },
+            {
+                'icon_src': 'img/icon-tarif-bleu.svg',
+                'title': 'Morbi massa amet.',
+                'text': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tortor ut urna, duis a massa arcu purus.',
+            },
+        ]
+    }%}
+    {% import 'partials/ProfessionalsSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}
