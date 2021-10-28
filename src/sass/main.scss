@@ -5,6 +5,9 @@
 @import './always/layout';
 @import './always/fonts';
 
+// VENDOR
+@import 'node_modules/tippy.js/dist/tippy';
+
 // DISPATCH
 @import './components/dispatch-banner-section';
 @import './components/vehicule-resume-section';
