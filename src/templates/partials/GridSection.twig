@@ -10,10 +10,18 @@
                 {% for block in data.grid %}
                     <li class="grid-block">
                         <img width="280" height="329" src="{{ block.img_src }}" alt="{{ block.img_alt }}">
-                        <div class="grid-block-content">
-                            <h3>{{ block.title }}</h3>
-                            <p>{{ block.text }}</p>
-                        </div>
+                        {% if block.link %}
+                            <a class="grid-block-content" href="{{ block.link }}" target="_parent">
+                        {% else %}
+                            <div class="grid-block-content">
+                        {% endif %}
+                                <h3>{{ block.title }}</h3>
+                                <p>{{ block.text }}</p>
+                        {% if block.link is not defined %}
+                            </div>
+                        {% else %}
+                            </a>
+                        {% endif %}
                     </li>
                 {% endfor %}
             </ul>
