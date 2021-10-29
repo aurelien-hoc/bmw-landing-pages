@@ -102,9 +102,29 @@
     overflow-x: auto;
     scrollbar-width: none; // Firefox
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    //&::-webkit-scrollbar {
+    //  display: none;
+    //}
+  }
+
+  &::-webkit-scrollbar-track {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 0.2rem solid $color-white-dk;
+    background-color: $color-white-dk;
+  }
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: none;
+    background-color: $color-white;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: $color-blue;
   }
 
   li {

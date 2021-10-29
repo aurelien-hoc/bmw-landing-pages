@@ -32,6 +32,7 @@
 
 .snap-container {
   margin-bottom: 50px;
+  position: relative;
 }
 
 .scroll-snap-slider {
@@ -241,6 +242,10 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  position: absolute;
+  top: calc((100vw - 40px)*0.425 + 140px);
+  left: 0;
+  width: 100%;
 
   @media (min-width: 769px) {
     display: none;
