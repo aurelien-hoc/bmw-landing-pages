@@ -52,6 +52,23 @@
       align-items: center;
     }
 
+    .button-block {
+      background: $color-blue !important;
+      color: $color-white !important;
+    }
+
+    &:hover,
+    &:focus {
+
+      .button-block {
+
+        @media (min-width: 769px) {
+          background: $color-white !important;
+          color: $color-blue !important;
+        }
+      }
+    }
+
     > div:first-child {
 
       @media (min-width: 769px) {
@@ -102,12 +119,12 @@
   }
 
   h3 {
-    font-size: 20px;
+    font-size: 18px;
     margin: 0 0 5px;
     text-transform: uppercase;
 
     @media (min-width: 769px) {
-      font-size: 32px;
+      font-size: 28px;
       max-width: 500px;
     }
   }
@@ -121,10 +138,6 @@
       font-size: 20px;
       padding-left: 35px;
       max-width: 90%;
-    }
-
-    @media (max-width: 768px) {
-      color: $color-blue;
     }
   }
 }
