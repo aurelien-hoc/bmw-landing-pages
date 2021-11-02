@@ -9,10 +9,13 @@
 
   h2 {
     margin: 0 auto 25px;
+    text-transform: uppercase;
   }
 
   p {
     margin: 0 auto 27px;
+    font-weight: 300;
+    font-size: 18px;
 
     @media (max-width: 768px) {
       max-width: 280px;

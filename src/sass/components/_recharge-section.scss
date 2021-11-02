@@ -243,7 +243,7 @@
   justify-content: center;
   align-items: center;
   position: absolute;
-  top: calc((100vw - 40px)*0.425 + 140px);
+  top: calc( 130px + ( (100vw - 40px) * var(--images-ratio) ) );
   left: 0;
   width: 100%;
 

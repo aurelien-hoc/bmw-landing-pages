@@ -46,7 +46,7 @@
     z-index: 0;
     background-image: var(--bg-banner-image);
     background-position: center top;
-    background-size: 100%;
+    background-size: cover;
   }
 
   img {
@@ -100,31 +100,32 @@
     right: -$gap;
     white-space: nowrap;
     overflow-x: auto;
-    scrollbar-width: none; // Firefox
-
-    //&::-webkit-scrollbar {
-    //  display: none;
-    //}
-  }
-
-  &::-webkit-scrollbar-track {
-    width: 0.5rem;
-    height: 0.5rem;
-    border: 0.2rem solid $color-white-dk;
-    background-color: $color-white-dk;
+    scrollbar-width: thin;
+    scrollbar-color: $color-blue transparent;
   }
 
   &::-webkit-scrollbar {
-    width: 0.5rem;
-    height: 0.5rem;
-    border: none;
+    width: 5px;
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
     background-color: $color-white;
   }
 
   &::-webkit-scrollbar-thumb {
-    width: 0.5rem;
-    height: 0.5rem;
     background-color: $color-blue;
+    border-radius: 6px;
+    border: 3px solid transparent;
+  }
+
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar-thumb {
+    height: 5px;
+    width: 5px;
+    border-radius: 13px;
+    background-clip: padding-box;
+    border: 0;
   }
 
   li {
@@ -198,7 +199,6 @@
   letter-spacing: -0.41px;
   font-weight: 300;
   margin: 0 0 40px;
-  text-transform: uppercase;
 
   @media (min-width: 992px) {
     position: absolute;

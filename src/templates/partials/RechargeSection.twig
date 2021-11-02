@@ -1,7 +1,7 @@
 {% macro render(data) %}{% spaceless %}
     <section id="{{ data.section_id }}">
         <div class="container">
-            <div class="recharge-section">
+            <div class="recharge-section" style="--images-ratio: {{ data.images_ratio }};">
                 <h2>{{ data.title }}</h2>
                 <div class="snap-container">
                     <div class="scroll-snap-slider">
