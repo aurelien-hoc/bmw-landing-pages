@@ -170,13 +170,13 @@
 
   p {
     font-size: 16px;
-    position: relative;
-    padding-left: 20px;
+    //position: relative;
+    //padding-left: 20px;
     font-weight: 300;
 
     @media (min-width: 769px) {
       font-size: 18px;
-      padding-left: 0;
+      //padding-left: 0;
       max-width: 90%;
       color: $color-white;
       transition: transform $duration linear;
