@@ -6,7 +6,8 @@
                 <ul class="question-links-list">
                     {% for item in data.list %}
                         <li class="question-links-list-item">
-                            <a href="{{ item.url }}" title="{{ item.title }}" target="_parent">
+                            {# <a href="{{ item.url }}" title="{{ item.title }}" target="_parent"> #}
+                            <div>
                                 <div>
                                     <img src="{{ item.img_src }}" alt="{{ item.img_alt }}">
                                 </div>
@@ -18,7 +19,9 @@
                                     </p>
                                     {# <span class="button-block button-blue">En savoir plus</span> #}
                                 </div>
-                            </a>
+                                <span class="plus"><img src="img/icon-plus.svg" alt="+"></span>
+                            {# </a> #}
+                            </div>
                         </li>
                     {% endfor %}
                 </ul>

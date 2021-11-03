@@ -141,7 +141,14 @@
     &:not(:last-child) {
 
       @media (max-width: 991px) {
-        margin-right: 58px;
+        margin-right: 35px;
+      }
+    }
+
+    &:last-child {
+
+      @media (max-width: 991px) {
+        margin-right: 70px;
       }
     }
 
@@ -206,5 +213,13 @@
     left: 9%;
     margin: 0;
     font-size: 32px;
+  }
+
+  span,
+  br {
+
+    @media (max-width: 991px) {
+      display: none;
+    }
   }
 }
