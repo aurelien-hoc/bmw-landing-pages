@@ -285,6 +285,7 @@
 
   @media (min-width: 769px) {
     flex-shrink: 1;
+    width: 100%;
   }
 }
 
@@ -296,6 +297,7 @@
   @media (min-width: 769px) {
     width: 85px;
     margin: 0 10% 0 10%;
+    flex-shrink: 0;
   }
 
   svg,
