@@ -51,7 +51,7 @@
     "babel-plugin-loop-optimizer": "^1.4.1",
     "cross-env": "^7.0.3",
     "gulp-babel": "^8.0.0",
-    "iframe-resizer": "^4.3.2",
+    "iframe-resizer": "^4.2.11",
     "lodash": "^4.17.21",
     "tippy.js": "^6.3.2"
   },
