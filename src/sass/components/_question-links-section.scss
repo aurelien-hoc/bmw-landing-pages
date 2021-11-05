@@ -159,10 +159,10 @@
     font-size: 18px;
     margin: 0 0 5px;
     text-transform: uppercase;
+    font-weight: 300;
 
     @media (min-width: 769px) {
       font-size: 22px;
-      font-weight: 300;
       max-width: 500px;
       color: $color-white;
       transition: transform $duration linear;
