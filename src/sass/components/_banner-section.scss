@@ -1,0 +1,225 @@
+.banner-section {
+  display: flex;
+  position: relative;
+
+  @media (min-width: 992px) {
+    align-items: stretch;
+  }
+
+  @media (max-width: 991px) {
+    flex-direction: column;
+    height: 90vh;
+    max-height: 568px;
+    margin: 0 -1*($gap) 130px;
+    padding: 0 $gap;
+  }
+
+  h1 {
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.41px;
+    font-weight: 300;
+    margin: 0 0 30px;
+
+    @media (max-width: 991px) {
+      color: $color-white;
+      margin: 0 0 5px;
+    }
+  }
+}
+
+.banner-section-image {
+
+  @media (min-width: 992px) {
+    position: relative;
+    min-height: 100%;
+    width: 100%;
+    flex-shrink: 1;
+  }
+
+  @media (max-width: 991px) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background-image: var(--bg-banner-image);
+    background-position: center top;
+    background-size: cover;
+  }
+
+  img {
+    width: 100%;
+
+    @media (min-width: 992px) {
+      position: absolute;
+      height: 100%;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+    }
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+}
+
+.banner-section-content {
+  z-index: 1;
+
+  @media (min-width: 992px) {
+    width: 300px;
+    flex-shrink: 0;
+    margin-left: 40px;
+  }
+
+  @media (max-width: 991px) {
+    margin-top: auto;
+    position: relative;
+  }
+}
+
+.banner-section-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  @media (min-width: 992px) {
+    width: 100%;
+    margin: 0 0 35px;
+  }
+
+  @media (max-width: 991px) {
+    border-bottom: 1px solid $color-grey-lg;
+    padding: 20px;
+    position: absolute;
+    top: 100%;
+    left: -$gap;
+    right: -$gap;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $color-blue transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: $color-white;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $color-blue;
+    border-radius: 6px;
+    border: 3px solid transparent;
+  }
+
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar-thumb {
+    height: 5px;
+    width: 5px;
+    border-radius: 13px;
+    background-clip: padding-box;
+    border: 0;
+  }
+
+  li {
+
+    @media (min-width: 992px) {
+      width: 100%;
+    }
+
+    @media (max-width: 991px) {
+      display: inline-block;
+    }
+
+    &:not(:last-child) {
+
+      @media (max-width: 991px) {
+        margin-right: 35px;
+      }
+    }
+
+    &:last-child {
+
+      @media (max-width: 991px) {
+        margin-right: 70px;
+      }
+    }
+
+    &:last-child a {
+
+      @media (min-width: 992px) {
+        border: 0;
+      }
+    }
+
+    a {
+      font-size: 20px;
+      text-decoration: none;
+      color: $color-black;
+
+      @media (min-width: 992px) {
+        padding: 20px 0;
+        border-bottom: 1px solid $color-grey-lg;
+        width: 100%;
+        display: block;
+      }
+
+      @media (max-width: 991px) {
+
+      }
+    }
+  }
+}
+
+.banner-section-buttons {
+
+  @media (max-width: 991px) {
+    margin-bottom: 25px;
+  }
+
+  .button-block {
+
+    &:first-child {
+
+      @media (min-width: 500px) and (max-width: 991px) {
+        margin-right: $gap;
+      }
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.banner-section-subtitle {
+  color: $color-white;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -0.41px;
+  font-weight: 300;
+  margin: 0 0 40px;
+
+  @media (min-width: 992px) {
+    position: absolute;
+    bottom: 50px;
+    left: 9%;
+    margin: 0;
+    font-size: 32px;
+  }
+
+  span,
+  br {
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+}

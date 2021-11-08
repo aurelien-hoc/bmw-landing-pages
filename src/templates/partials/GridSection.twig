@@ -1,0 +1,32 @@
+{% macro render(data) %}{% spaceless %}
+<section id="{{ data.section_id }}">
+    <div class="container">
+        {% if data.grid %}
+        <div class="grid-section">
+            <h2>{{ data.title }}</h2>
+            <p>{{ data.intro_text }}</p>
+            <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            <ul class="grid">
+                {% for block in data.grid %}
+                    <li class="grid-block">
+                        <img width="280" height="329" src="{{ block.img_src }}" alt="{{ block.img_alt }}">
+                        {% if block.link %}
+                            <a class="grid-block-content" href="{{ block.link }}" target="_parent">
+                        {% else %}
+                            <div class="grid-block-content">
+                        {% endif %}
+                                {# <h3>{{ block.title }}</h3>#}
+                                <p>{{ block.text }}</p>
+                        {% if block.link is not defined %}
+                            </div>
+                        {% else %}
+                            </a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

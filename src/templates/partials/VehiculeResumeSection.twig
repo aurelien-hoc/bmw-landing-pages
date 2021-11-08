@@ -1,0 +1,42 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}"{% if data.img_position == 'right' %} class="image_on_right"{% endif %}>
+        <div class="vehicule-resume-section">
+            <div class="container">
+                <h2>{{ data.title }}</h2>
+                <p>{{ data.intro_text }}</p>
+            </div>
+            <div class="vehicule-resume-background">
+                <div class="container">
+                    <div class="vehicule-resume">
+                        <div class="vehicule-resume-img">
+                            <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}"/>
+                        </div>
+                        <div class="vehicule-resume-content">
+                            <p>{{ data.list_intro_text }}</p>
+                            <ul class="vehicule-resume-list">
+                                {% for item in data.list %}
+                                    <li class="vehicule-resume-list-item">
+                                        <div>
+{#                                            <img width="50" height="50" src="{{ item.icon_src }}" alt="{{ item.title }}">#}
+                                            {% include './InlineSvgs/' ~ item.icon_name ~ '.twig' %}
+                                        </div>
+                                        <div class="vehicule-resume-list-item-content">
+                                            <h3>{{ item.title }}</h3>
+                                            <p>{{ item.text }}</p>
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            <div class="button-center">
+                                <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                            </div>
+                            <div class="button-center">
+                                <a target="_parent" class="button-block button-gray" href="{{ data.GRAY_CTA_url }}" title="{{ data.GRAY_CTA_title }}">{{ data.GRAY_CTA_text }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

@@ -1,0 +1,63 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 40px;
+
+  @media (min-width: 769px) {
+    padding-bottom: 60px;
+  }
+}
+
+body,
+p,
+a,
+input,
+select,
+textarea,
+ul,
+ol,
+li {
+  font-family: $font-type-next-tt;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 $gap;
+  width: 100%;
+  max-width: 1240px;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  margin-bottom: 40px;
+
+  @media (min-width: 769px) {
+    margin-bottom: 90px;
+  }
+}
+
+[id^="section-"] {
+  //scroll-margin-top: 73px;
+
+  @media (min-width: 769px) {
+    //scroll-margin-top: 20px;
+  }
+}
+
+.button-center {
+  text-align: center;
+}

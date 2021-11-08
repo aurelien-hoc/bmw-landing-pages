@@ -1,0 +1,34 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="question-links-section">
+                <h2>{{ data.title }}</h2>
+                <ul class="question-links-list">
+                    {% for item in data.list %}
+                        <li class="question-links-list-item">
+                            {# <a href="{{ item.url }}" title="{{ item.title }}" target="_parent"> #}
+                            <div>
+                                <div>
+                                    <img src="{{ item.img_src }}" alt="{{ item.img_alt }}">
+                                </div>
+                                <div class="question-links-list-item-content">
+                                    <h3>{{ item.title }}</h3>
+                                    <p>
+                                        {# {% include './InlineSvgs/ArrowIcon.twig' %}#}
+                                        {{ item.text }}
+                                    </p>
+                                    {# <span class="button-block button-blue">En savoir plus</span> #}
+                                </div>
+                                <span class="plus"><img src="img/icon-plus.svg" alt="+"></span>
+                            {# </a> #}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="button-center">
+                    <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

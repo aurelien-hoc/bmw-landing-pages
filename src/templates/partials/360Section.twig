@@ -1,0 +1,26 @@
+{% macro render(data) %}{% spaceless %}
+<section id="{{ data.section_id }}">
+    <div class="container">
+        <div class="view360">
+            <h2>
+                <img width="50" height="50" src="{{ data.icon_src }}" alt="{{ data.icon_alt }}">
+                {{ data.title }}
+            </h2>
+            <p>{{ data.intro_text }}</p>
+            <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            <div class="wrapper-360">
+                <div>
+                    <div
+                        class="cloudimage-360"
+                        data-folder="{{ data.view360.folder }}"
+                        data-filename="{{ data.view360.filename }}"
+                        data-amount="{{ data.view360.number_of_images }}"
+                        data-bottom-circle
+                        data-spin-reverse
+                    ></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

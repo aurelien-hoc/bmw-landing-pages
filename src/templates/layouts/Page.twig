@@ -1,0 +1,24 @@
+{#{% extends '../data-placeholders/DataPlaceholders.twig' %}#}
+{#{% block layoutWithPlaceholders %}#}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/main.css">
+        <script type="text/javascript"src="https://www.bmw.com/etc/clientlibs/wcmp/consentcontroller.fallback/epaas.js"onload="epaas.api.initialize({tenant: 'ds2~bmw-fr', locale: 'fr_FR', async: false})"></script>
+        <script src="https://assets.adobedtm.com/8917c9d60a77/faf59c670620/launch-9a1b4f4f0ca7.min.js" async></script>
+    </head>
+    <body>
+
+        {% block content %}{% endblock %}
+
+        <div id="go-to-footer"></div>
+
+        {#<script src="js/vendor.js"></script>#}
+        <script src="js/resizeGuest.js"></script>
+        <script src="js/main.js"></script>
+
+    </body>
+</html>
+{#{% endblock %}#}

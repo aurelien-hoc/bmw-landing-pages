@@ -1,0 +1,79 @@
+.view360 {
+  display: flex;
+
+  @media (min-width: 769px) {
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  h2 {
+    margin: 0 0 25px;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      order: 1;
+      margin: 0 0 30px;
+    }
+
+    img {
+      width: 35px;
+      height: 35px;
+      margin: 0 5px 0 0;
+      vertical-align: text-top;
+    }
+  }
+
+  p {
+    margin: 0 0 40px;
+
+    @media (min-width: 769px) {
+      width: 54%;
+    }
+
+    @media (max-width: 768px) {
+      order: 2;
+      margin: 0 0 35px;
+    }
+  }
+
+  .button-block {
+
+    @media (min-width: 769px) {
+      margin-left: auto;
+      margin-bottom: auto;
+    }
+
+    @media (max-width: 768px) {
+      order: 4;
+    }
+  }
+}
+
+.cloudimage-inner-box {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 60%;
+
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+.wrapper-360 {
+  width: 100%;
+  border-top: 1px solid $color-grey-lg;
+
+  @media (max-width: 768px) {
+    order: 3;
+    border-bottom: 1px solid $color-grey-lg;
+    margin-bottom: 25px;
+  }
+}

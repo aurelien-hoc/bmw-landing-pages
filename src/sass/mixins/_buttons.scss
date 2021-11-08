@@ -1,0 +1,47 @@
+@mixin button-block {
+  padding: 13px 10px;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  //text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.4;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  max-width: 300px;
+  width: 100%;
+  transition: all $duration linear;
+  outline: none;
+  -webkit-appearance: none;
+
+  &:focus,
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+@mixin button-block-blue {
+  background: $color-blue;
+  color: $color-white !important;
+  border: 1px solid $color-blue;
+
+  &:focus,
+  &:hover {
+    background: $color-white;
+    color: $color-blue !important;
+  }
+}
+
+@mixin button-block-gray {
+  background: $color-gray;
+  color: $color-white !important;
+  border: 1px solid $color-gray;
+
+  &:focus,
+  &:hover {
+    color: $color-gray !important;
+    background: $color-white;
+  }
+}

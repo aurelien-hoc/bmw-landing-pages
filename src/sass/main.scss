@@ -1,0 +1,32 @@
+@import './variables';
+
+@import './mixins/buttons';
+
+@import './always/layout';
+@import './always/fonts';
+@import './always/titles';
+
+// VENDOR
+@import 'node_modules/tippy.js/dist/tippy';
+@import 'node_modules/simplebar/dist/simplebar';
+.simplebar-scrollbar:before {
+  background: $color-blue;
+  opacity: 1 !important;
+}
+
+// DISPATCH
+@import './components/dispatch-banner-section';
+@import './components/vehicule-resume-section';
+@import './components/question-links-section';
+@import './components/text-and-title-section';
+
+// LANDING
+@import './components/buttons';
+@import './components/banner-section';
+@import './components/usp-section';
+@import './components/360-section';
+@import './components/grid-section';
+@import './components/recharge-section';
+@import './components/links-block-section';
+@import './components/professionals-section';
+@import './components/legal-notices-section';

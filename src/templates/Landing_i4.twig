@@ -1,0 +1,308 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'title': 'BMW i4',
+        'subtitle': "<span>THE i4</span><br>100% D'ÉMOTIONS UNIQUES.",
+        'logo': 'img/i-logo.svg',
+        'banner': 'img/i4/i4-banner_section_bg.jpg',
+        'banner_mobile': 'img/i4/i4-banner_section_bg_mobile.jpg',
+        'TDA_text': 'Réservez votre essai',
+        'TDA_title': 'Réservez votre essai',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G26E-GF',
+        'KMI_text': 'Demandez une offre',
+        'KMI_title': 'Demandez une offre',
+        'KMI_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=G26E-GF',
+        'menu_links' : [
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'section-vue-360',
+            },
+            {
+                'text': 'Dans les moindres détails ',
+                'id_nav': 'section-valeur-unique',
+            },
+            {
+                'text': 'Temps de recharge',
+                'id_nav': 'section-recharge',
+            },
+            {
+                'text': 'Pour aller plus loin',
+                'id_nav': 'section-aller-plus-loin',
+            },
+            {
+                'text': 'Pour les professionnels',
+                'id_nav': 'section-professionnels',
+            },
+        ]
+    }%}
+    {% import 'partials/BannerSection.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'usp_list' : [
+            {
+                'image_src': 'img/i4/i4-usp_autonomie.jpg',
+                'image_alt': 'Autonomie i4',
+                'icon_src': 'img/icon-car.svg',
+                'icon_alt': 'Autonomie',
+                'icon_size': 0.8,
+                'title': 'Autonomie',
+                'text': "Jusqu'à 590 km <sup>(1)</sup> d'autonomie",
+            },
+            {
+                'image_src': 'img/i4/i4-usp_recharge.jpg',
+                'image_alt': 'BMW Charging i4',
+                'icon_src': 'img/icon-recharge-light.svg',
+                'icon_alt': 'BMW Charging',
+                'icon_size': 1,
+                'title': 'BMW Charging',
+                'text': '+ de 28 000 bornes de recharge en France',
+            },
+            {
+                'image_src': 'img/i4/i4-usp_puissance.jpg',
+                'image_alt': 'Recharge i4',
+                'icon_src': 'img/icon-energy.svg',
+                'icon_alt': 'Recharge',
+                'icon_size': 0.8,
+                'title': 'Recharge',
+                'text': "+100 km en<br>4 min <sup>(2)</sup>",
+            },
+            {
+                'image_src': 'img/i4/i4-usp_prix.jpg',
+                'image_alt': 'Tarif i4',
+                'icon_src': 'img/icon-budget.svg',
+                'icon_alt': 'Tarif',
+                'icon_size': 0.7,
+                'title': 'Tarif',
+                'text': 'Dès 585 €<br>par mois <sup>(3)</sup>',
+            },
+        ]
+    }%}
+    {% import 'partials/UspSection.twig' as UspSection %}
+    {{ UspSection.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'section_id': 'section-vue-360',
+        'title': 'VUE 360°.',
+        'icon_src': 'img/icon-360.svg',
+        'intro_text': "Héritière de l'exigence d'innovation et de performance de BMW, la Nouvelle BMW i4 100% électrique vous procure de toutes nouvelles expériences de conduite. Découvrez-la sous toutes ses coutures et admirez ses lignes de coupé sportif.",
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle i4',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/G26E',
+        'view360' : {
+            'folder': 'img/i4/360/',
+            'filename': 'i4-a{index}.png',
+            'number_of_images': 36,
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-valeur-unique',
+        'title': 'DANS LES MOINDRES DÉTAILS.',
+        'intro_text': 'INNOVANTE, SPACIEUSE ET ÉCO-RESPONSABLE.',
+        'button_text': 'Réservez votre essai',
+        'button_title': 'Réservez votre essai',
+        'button_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G26E-GF',
+        'grid' : [
+            {
+                'img_src': 'img/i4/i4-mosaic_1.jpg',
+                'img_alt': 'Alt text',
+                'title': '#',
+                'text': "Profitez d'une expérience de conduite inédite avec BMW Curved Display et son système d'exploitation OS8. Cet écran panoramique incurvé et orienté vers le conducteur est résolument dédié au confort de conduite. Vous serez séduit par la qualité d'interaction et le design moderne de la Nouvelle BMW i4.",
+            },
+            {
+                'img_src': 'img/i4/i4-mosaic_2.jpg',
+                'img_alt': 'Alt text',
+                'title': '#',
+                'text': "Bénéficiez de mises à jour gratuites et régulières de votre logiciel avec Remote Software Upgrade. Retrouvez toutes les fonctionnalités et les contenus de votre smartphone grâce à l'intégration de Apple CarPlay et d'Android Auto.",
+            },
+            {
+                'img_src': 'img/i4/i4-mosaic_3.jpg',
+                'img_alt': 'Alt text',
+                'title': '#',
+                'text': "Avec la Nouvelle BMW i4, profitez d'un habitacle spacieux  et surtout d'un coffre généreux de 470 litres extensible à 1 250 litres en rabattant simplement la banquette arrière. Facilitez votre quotidien grâce à l'ouverture électrique du hayon.",
+            },
+            {
+                'img_src': 'img/i4/i4-mosaic_4.jpg',
+                'img_alt': 'Alt text',
+                'title': '#',
+                'text': "Avec l'application My BMW et la BMW Digital Key, votre smartphone devient votre clé de voiture. Avec ce système de clé électronique parfaitement sécurisé, votre BMW i4 se déverrouille automatiquement à votre approche... et son moteur se met déjà en route.",
+            },
+            {
+                'link': 'https://www.bmw.fr/fr/topics/univers/re-bmw.html',
+                'img_src': 'img/i4/i4-mosaic_5.jpg',
+                'img_alt': 'Alt text',
+                'title': '#',
+                'text': "Produite exclusivement avec des énergies renouvelables et des matériaux écoresponsables rigouregusement sélectionnés, la BMW i4 combine le plaisir de conduire avec la démarche circulaire de BMW Group : <u>RE:IMAGINE TODAY.</u>",
+            },
+        ]
+    }%}
+    {% import 'partials/GridSection.twig' as GridSection %}
+    {{ GridSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-recharge',
+        'uid': '01',
+        'title': 'TEMPS DE RECHARGE POUR RÉCUPÉRER UNE AUTONOMIE DE 100 KM.',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i4/2021/bmw-i4-apercu.html',
+        'images_ratio': 0.53,
+        'blocks' : [
+            {
+                'img_src': 'img/i4/i4-recharge.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'time': '4 min',
+                'text': "sur une <strong>borne de recharge Ionity</strong> pour 100 km d'autonomie",
+                'title': 'BMW i4 eDrive40',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '4 mn',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge sur autoroute sur <strong>borne de recharge DC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute puissance. La puissance de recharge maximale de la BMW i4 est de 205 kW en courant continu." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01h23',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge sur la voie publique sur une <strong> borne de recharge AC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant alternatif (AC). La puissance de recharge maximale de la BMW i4 est de 11 kW en courant alternatif triphasé." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 1,
+                    'time': '02h05',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile sur une <strong> Wallbox </strong> (7,4 kW) <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une Wallbox de 7,4 kW en courant alternatif (AC)." class="info">En savoir plus</button>',
+                },
+            ]
+            },
+            {
+                'img_src': 'img/i4/i4-M50-recharge.png',
+                'img_alt': 'Temps de recharge i4 M50',
+                'time': '5 min',
+                'text': "sur une <strong>borne de recharge Ionity </strong> pour 100 km d'autonomie",
+                'title': 'BMW i4 M50',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '4 mn',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge sur autoroute sur une <strong>borne de recharge DC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute puissance. La puissance de recharge maximale de la BMW i4 est de 205 kW en courant continu." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01h36',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge sur la voie publique sur une <strong> borne de recharge AC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant alternatif (AC). La puissance de recharge maximale de la BMW i4 est de 11 kW en courant alternatif triphasé." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 1,
+                    'time': '02h24',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile sur une <strong> Wallbox </strong> (7,4 kW) <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une Wallbox de 7,4 kW en courant alternatif (AC)." class="info">En savoir plus</button>',
+                },
+            ]
+            },
+        ]
+    }%}
+    {% import 'partials/RechargeSection.twig' as RechargeSection %}
+    {{ RechargeSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-aller-plus-loin',
+        'title': 'Pour aller plus loin.',
+        'intro_text': 'Prêt pour une nouvelle expérience de conduite ? Découvrez en plus dans notre brochure, ou prenez vite rendez-vous dans votre concession BMW pour tester ses performances et demander une offre adaptée à vos envies.',
+        'BLUE_CTA_text': 'Réservez un essai',
+        'BLUE_CTA_title': 'Réservez un essai',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G26E-GF',
+        'GRAY_CTA_text': 'Demandez une offre',
+        'GRAY_CTA_title': 'Demandez une offre',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=G26E-GF',
+    }%}
+    {% import 'partials/LinksBlockSection.twig' as LinksBlockSection %}
+    {{ LinksBlockSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-professionnels',
+        'title': 'POUR LES PROFESSIONNELS.',
+        'img_src': 'img/i4/i4-btb.jpg',
+        'img_alt': 'Pour les professionnels',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i4/2021/bmw-i4-apercu.html',
+        'list' : [
+            {
+                'icon_src': 'img/icon-tarif-bleu.svg',
+                'title': '#',
+                'text': "Exonération de la taxe d'immatriculation.",
+            },
+            {
+                'icon_src': 'img/icon-price-round-bleu.svg',
+                'title': '#',
+                'text': "Exonération de la taxe sur les véhicules de sociétés (TVS).",
+            },
+            {
+                'icon_src': 'img/icon-book-bleu.svg',
+                'title': '#',
+                'text': "Amortissement comptable avantageux : tarif des batteries cumulable au plafond d'amortissement du véhicule.",
+            },
+            {
+                'icon_src': 'img/icon-salesman-bleu.svg',
+                'title': '#',
+                'text': "Abattement sur les avantages en nature.",
+            },
+            {
+                'icon_src': 'img/icon-recharge-bleu.svg',
+                'title': '#',
+                'text': "TVA récupérable à 100% sur l'électricité.",
+            },
+        ]
+    }%}
+    {% import 'partials/ProfessionalsSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+    {% set data = {
+        'html': "(1) Données provisoires ; mesurées selon le cycle d'essai WLTP
+                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la
+                base de la procédure d&#39;essai harmonisée pour les véhicules légers (WLTP), procédure d&#39;essai
+                permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste
+                que la procédure NEDC précédemment utilisée.
+                L'autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du
+                conducteur, les conditions de circulation, les conditions climatiques, la topographie, l'état de la
+                batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut
+                par conséquent diminuer ou augmenter soudainement et donc présenter des différences.
+                BMW i4 eDrive40 (1) :
+                Consommation électrique en kWh/100 km (cycle mixte) :19.1-16.1. Émissions de CO 2 en g/km
+                (cycle mixte) : 0
+                BMW i4 M50 (1) :
+                Consommation électrique en kWh/100 km (cycle mixte) :22.5-18 Émissions de CO 2 en g/km
+                (cycle mixte) : 0
+                Les données pour les véhicules identifiés par (1) sont provisoires.
+                Les indications concernant la consommation de carburant et d&#39;énergie électrique ainsi que les
+                émissions de CO 2 ont été déterminées selon la méthode de mesure réglementairement
+                prescrite VO (EU) 715/2007 dans sa version en vigueur. Les valeurs indiquées s&#39;appliquent à un
+                véhicule en équipement de base en en Allemagne, les écarts tiennent compte des différences
+                dans les dimensions des jantes et des pneus choisis et de l'équipement en option sélectionné.
+                Les valeurs se fondent déjà sur la nouvelle loi WLTP. Pour ces véhicules, le calcul des taxes et
+                autres redevances liées au véhicule et également basées sur les émissions de CO 2 pourra
+                prendre pour référence d&#39;autres valeurs que celles mentionnées ici.<br>
+                (2) Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute
+                puissance. La puissance de recharge maximale de la BMW i4 est de 205 kW en courant continu.<br>
+                (3) *Exemple pour une BMW i4 40. 36 loyers linéaires de 582,27 €/mois, et avec majoration du premier loyer de 4769,83 €.
+                Location Longue Durée sur 36 mois et pour 30000km incluant l'extension de garantie. Offre réservée aux particuliers pour toute commande d'une BMW i4 40 dans les concessions BMW participantes jusqu'au 31/12/2021 et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l'ORIAS sous le n°07 008 883. Consommation mixte combinée : ,0 l/100 km. CO2 combinée : 0 g/km - Norme WLTP. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour ceux-ci (WLTP) de sorte que la mesure de la consommation de carburant et d'émissions de CO² est plus réaliste que celle de l'ex procédure NEDC. Modèle Présenté : BMW i4 M50 avec options à 1 130 €/mois avec majoration du premier loyer de 7 900€ (bonus inclus de 2 000€).",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}
