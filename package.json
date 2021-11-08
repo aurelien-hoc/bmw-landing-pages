@@ -53,6 +53,7 @@
     "gulp-babel": "^8.0.0",
     "iframe-resizer": "^4.2.11",
     "lodash": "^4.17.21",
+    "simplebar": "^5.3.6",
     "tippy.js": "^6.3.2"
   },
   "browserslist": [

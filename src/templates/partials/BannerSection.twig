@@ -9,7 +9,7 @@
                 <h1><img src="{{ data.logo }}" alt="{{ data.title }}"/> {{ data.title }}</h1>
                 <p class="banner-section-subtitle">{{ data.subtitle }}</p>
                 {% if data.menu_links %}
-                    <ul class="banner-section-menu">
+                    <ul class="banner-section-menu" data-simplebar data-simplebar-auto-hide="false">
                         {% for link in data.menu_links %}
                             <li>
                                 <a target="_parent" href="#{{ link.id_nav }}" title="{{ link.text }}">{{ link.text }}</a>

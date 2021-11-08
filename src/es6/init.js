@@ -2,6 +2,7 @@ import { initializeAnchorLinks } from './components/anchor-links'
 import { initializeScrollSnapSliders } from './components/scroll-snap-slider'
 import { initializePercentGauges } from './components/percent-gauges'
 import { initializeTooltips } from './components/tooltips'
+import 'simplebar'
 
 document.addEventListener('DOMContentLoaded', () => {
 

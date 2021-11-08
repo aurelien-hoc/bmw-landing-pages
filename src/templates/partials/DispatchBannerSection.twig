@@ -12,7 +12,7 @@
         </div>
         {% if data.menu_links %}
             <div class="container">
-                <ul class="dispatch-banner-section-menu">
+                <ul class="dispatch-banner-section-menu" data-simplebar data-simplebar-auto-hide="false">
                     {% for link in data.menu_links %}
                         <li>
                             <a href="#{{ link.id_nav }}" title="{{ link.text }}">{{ link.text }}</a>
