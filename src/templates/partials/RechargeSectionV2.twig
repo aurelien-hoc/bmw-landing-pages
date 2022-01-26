@@ -1,0 +1,85 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="recharge-section-v2">
+                <h2>{{ data.title }}</h2>
+                <p>{{ data.intro }}</p>
+                <div class="recharge-table">
+                    <div class="recharge-table-left">
+                        <div class="recharge-table-top"></div>
+                        <div class="recharge-table-distance">{{ data.label_distance }}</div>
+                        <div class="recharge-table-power">{{ data.label_power }}</div>
+                        <div class="recharge-table-type"><img class="img-fluid" src="{{ data.label_image_src }}" alt="{{ data.label_image_alt }}"></div>
+                    </div>
+                    <div class="recharge-table-content recharge-table-night">
+                        <div class="recharge-table-top"><button class="recharge-table-btn">{{ data.label_night }}{% include './InlineSvgs/AccordionIcon.twig' %}</button><ul class="recharge-table-dropdown"><li><button data-target="recharge-table-town">{{ data.label_town }}</button></li></ul></div>
+                        <div class="recharge-table-carousel">
+                            <div class="glide recharge-v2-glide night">
+                                <div class="glide__track" data-glide-el="track">
+                                    <ul class="glide__slides recharge-table-list">
+                                        {% for item in data.carousel_night %}
+                                            <li class="glide__slide">
+                                                <div class="recharge-table-list-item">
+                                                    <div class="recharge-table-distance"><img class="img-fluid" src="{{ item.icon_src }}" alt="{{ item.type }}">{{ item.kilometers }} KM</div>
+                                                    <div class="recharge-table-power">{{ item.power }} KW</div>
+                                                    <div class="recharge-table-type">
+                                                        <div class="cables cables-high"></div>
+                                                        <h4>{{ item.type }}</h4>
+                                                        <div class="recharge-table-type-img-1">
+                                                            <img class="img-fluid" src="{{ item.img_1_src }}" alt="{{ item.img_1_alt }}">
+                                                        </div>
+                                                        <div class="recharge-table-type-img-2">
+                                                            <img class="img-fluid" src="{{ item.img_2_src }}" alt="{{ item.img_2_alt }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="glide__bullets" data-glide-el="controls[nav]">
+                                    <button class="glide__bullet" data-glide-dir="=0"></button>
+                                    <button class="glide__bullet" data-glide-dir="=1"></button>
+                                    <button class="glide__bullet" data-glide-dir="=2"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recharge-table-content recharge-table-town">
+                        <div class="recharge-table-top"><button class="recharge-table-btn">{{ data.label_town }}{% include './InlineSvgs/AccordionIcon.twig' %}</button><ul class="recharge-table-dropdown"><li><button data-target="recharge-table-night">{{ data.label_night }}</button></li></ul></div>
+                        <div class="recharge-table-carousel">
+                            <div class="glide recharge-v2-glide town">
+                                <div class="glide__track" data-glide-el="track">
+                                    <ul class="glide__slides recharge-table-list">
+                                        {% for item in data.carousel_town %}
+                                            <li class="glide__slide">
+                                                <div class="recharge-table-list-item">
+                                                    <div class="recharge-table-distance"><img class="img-fluid" src="{{ item.icon_src }}" alt="{{ item.type }}">{{ item.kilometers }} KM</div>
+                                                    <div class="recharge-table-power">{{ item.power }} KW</div>
+                                                    <div class="recharge-table-type">
+                                                        <div class="cables cables-low"></div>
+                                                        <h4>{{ item.type }}</h4>
+                                                        <div class="recharge-table-type-img-1">
+                                                            <img class="img-fluid" src="{{ item.img_1_src }}" alt="{{ item.img_1_alt }}">
+                                                        </div>
+                                                        <div class="recharge-table-type-img-2">
+                                                            <img class="img-fluid" src="{{ item.img_2_src }}" alt="{{ item.img_2_alt }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="glide__bullets" data-glide-el="controls[nav]">
+                                    <button class="glide__bullet" data-glide-dir="=0"></button>
+                                    <button class="glide__bullet" data-glide-dir="=1"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

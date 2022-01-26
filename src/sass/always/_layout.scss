@@ -24,6 +24,7 @@ a,
 input,
 select,
 textarea,
+button,
 ul,
 ol,
 li {
@@ -40,6 +41,7 @@ li {
 .img-fluid {
   max-width: 100%;
   height: auto;
+  display: block;
 }
 
 section {

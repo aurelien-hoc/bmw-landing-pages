@@ -48,6 +48,8 @@
     "@babel/core": "^7.12.10",
     "@babel/preset-env": "^7.12.11",
     "@babel/runtime": "^7.12.5",
+    "@egjs/view360": "^3.6.2",
+    "@glidejs/glide": "^3.5.2",
     "babel-plugin-loop-optimizer": "^1.4.1",
     "cross-env": "^7.0.3",
     "gulp-babel": "^8.0.0",

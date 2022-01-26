@@ -1,0 +1,35 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="autonomy-section">
+                <div class="autonomy-top">
+                    <div class="autonomy-top-texts">
+                        {% if data.title %}
+                            <h2>{{ data.title }}</h2>
+                        {% endif %}
+                        {% if data.speed %}
+                            <p>{{ data.speed }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="autonomy-top-img">
+                        {% if data.img_src and data.img_alt %}
+                            <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}">
+                        {% endif %}
+                    </div>
+                </div>
+                {% if data.blocks_title %}
+                    <h3 class="autonomy-subtitle">{{ data.blocks_title }}</h3>
+                {% endif %}
+                <div class="autonomy-content">
+                    {% if data.blocks %}
+                        <ul class="autonomy-list">
+                            {% for item in data.blocks %}
+                                <li class="autonomy-list-item"><div class="autonomy-list-item-inner"><div class="autonomy-list-item-top"><div class="autonomy-list-item-img"><img src="{{ item.icon_src }}" alt="{{ item.icon_alt }}"></div><h3>{{ item.title }}</h3></div><p>{{ item.text }}</p></div></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

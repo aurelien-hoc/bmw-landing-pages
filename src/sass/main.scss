@@ -13,6 +13,8 @@
   background: $color-blue;
   opacity: 1 !important;
 }
+@import 'node_modules/@glidejs/glide/src/assets/sass/glide.core';
+@import 'node_modules/@glidejs/glide/src/assets/sass/glide.theme';
 
 // DISPATCH
 @import './components/dispatch-banner-section';
@@ -23,10 +25,16 @@
 // LANDING
 @import './components/buttons';
 @import './components/banner-section';
+@import './components/banner-section-with-gradient';
 @import './components/usp-section';
 @import './components/360-section';
+@import './components/panorama-section';
 @import './components/grid-section';
 @import './components/recharge-section';
+@import './components/recharge-section-v2';
 @import './components/links-block-section';
 @import './components/professionals-section';
 @import './components/legal-notices-section';
+@import './components/information-block';
+@import './components/autonomy-section';
+@import './components/articles-mobile-carousel-section';
