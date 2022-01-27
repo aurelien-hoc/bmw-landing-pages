@@ -20,8 +20,8 @@
                                                 {{ item.text }}
                                             </p>
                                             {#<span class="button-block button-blue">En savoir plus</span>#}
+                                            <a target="_parent" class="articles-carousel-bottom-link" href="{{ item.button_url }}" title="{{ item.button_title }}">{% include './InlineSvgs/ArrowIcon.twig' %}{{ data.button_text }}</a>
                                         </div>
-                                        <a target="_parent" class="articles-carousel-bottom-link" href="{{ item.button_url }}" title="{{ item.button_title }}">{% include './InlineSvgs/ArrowIcon.twig' %}{{ data.button_text }}</a>
                                         {#</a>#}
                                     </div>
                                 </li>

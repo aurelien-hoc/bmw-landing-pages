@@ -1,0 +1,313 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'pull_background_on_mobile': true,
+        'background_position': 'left',
+        'title': 'VOTRE BMW i3 <br>DÈS 195€/MOIS.*',
+        'subtitle': 'La citadine 100% électrique.',
+        'logo': 'img/i-logo.svg',
+        'banner': 'img/i3/banner_i3_desktop.jpg',
+        'banner_mobile': 'img/i3/banner_i3_mobile.jpg',
+        'banner_alt': 'BMW i3',
+        'TDA_text': 'Réservez votre essai',
+        'TDA_title': 'Réservez votre essai',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=8P21',
+        'KMI_text': 'Demandez une brochure',
+        'KMI_title': 'Demandez une brochure',
+        'KMI_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=8P21',
+    }%}
+    {% import 'partials/BannerSectionWithGradient.twig' as DispatchBannerSection %}
+    {{ DispatchBannerSection.render(data) }}
+
+    {% set data = {
+        'title': 'INFORMATIONS CLÉS',
+        'with_plus_icon': true,
+        'with_navigation': true,
+        'usp_list' : [
+            {
+                'image_src': 'img/i3/i3-usp_offre.jpg',
+                'image_alt': 'Offre i3',
+                'icon_src': 'img/icon-budget.svg',
+                'icon_alt': 'Offre',
+                'icon_size': 0.7,
+                'title': 'Offre',
+                'text': 'Dès 195 €<br>par mois <sup>*</sup>',
+                'id_nav': 'section-offre',
+            },
+            {
+                'image_src': 'img/i3/i3-usp_autonomie.jpg',
+                'image_alt': 'Autonomie i3',
+                'icon_src': 'img/icon-car.svg',
+                'icon_alt': 'Autonomie',
+                'icon_size': 0.8,
+                'title': 'Autonomie',
+                'text': "305 km <sup>**</sup>",
+                'id_nav': 'section-autonomie',
+            },
+            {
+                'image_src': 'img/i3/i3-usp_recharge.jpg',
+                'image_alt': 'Recharge i3',
+                'icon_src': 'img/icon-energy.svg',
+                'icon_alt': 'Recharge',
+                'icon_size': 0.8,
+                'title': 'Recharge',
+                'text': "Moins de 6€ le plein à domicile",
+                'id_nav': 'section-recharge',
+            },
+            {
+                'image_src': 'img/i3/i3-usp_bmw_charging.jpg',
+                'image_alt': 'BMW Charging i3',
+                'icon_src': 'img/icon-recharge-light.svg',
+                'icon_alt': 'BMW Charging',
+                'icon_size': 1,
+                'title': 'BMW Charging',
+                'text': '+ de 30 000 bornes de recharge compatibles en France',
+                'id_nav': 'section-bmw-charging',
+            },
+        ]
+    }%}
+    {% import 'partials/UspSection.twig' as UspSection %}
+    {{ UspSection.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'section_id': 'section-vue-360',
+        'title': 'VUE 360°.',
+        'icon_src': 'img/icon-360.svg',
+        'intro_text': "La BMW i3 est l’expression d’un style de vie assumé. Avec son gabarit adapté pour la vie urbaine, son style futuriste, son intérieur pensé comme un loft minimaliste et ses technologies innovantes qui facilitent votre quotidien, elle est toujours prête à prendre la route et à vous emmener aussi loin que vous le souhaitez.",
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle i3',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/I01',
+        'view360' : {
+            'folder': 'img/i3/360/',
+            'filename': 'i3-a{index}.png',
+            'number_of_images': 36,
+            'interior': 'img/i3/i3-panoramique-interieur.jpg'
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-offre',
+        'button_text': 'Profitez de cette offre',
+        'button_title': 'Profitez de cette offre',
+        'button_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=8P21',
+        'claim': 'Votre BMW i3<br>dès 195€/mois*.',
+        'list_intro': 'Avec la Finition Atelier, vous bénéficiez de tous les équipements indispensables à votre confort, notamment :',
+        'list' : [
+            {
+                'text': "Navigation multimédia Business",
+            },
+            {
+                'text': "Régulateur de vitesse avec maintien de vitesse en descente",
+            },
+            {
+                'text': "Climatisation automatique",
+            },
+            {
+                'text': "Entretien et extension de garantie inclus",
+            },
+        ],
+        'accordion_list' : [
+            {
+                'text': "Volant avec touches multifonctions",
+            },
+            {
+                'text': "Rétroviseurs extérieurs électrochromes rabattables électriquement et rétroviseur intérieur électrochrome",
+            },
+            {
+                'text': "Accoudoir central avant",
+            },
+            {
+                'text': "Kit rangement",
+            },
+        ],
+        'accordion_title': 'Autres équipements inclus',
+    }%}
+    {% import 'partials/InformationBlock.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-autonomie',
+        'title': 'Autonomie',
+        'speed': "<span>305 KM<sup>**</sup></span> et jusqu'à 425 kilomètres** en ville.",
+        'blocks_title': 'Quels sont les facteurs qui impactent mon autonomie ?',
+        'img_src': 'img/i3/i3-section_autonomie.jpg',
+        'img_alt': 'BMW i3 - Autonomie',
+        'blocks' : [
+            {
+                'icon_src': 'img/icon-gauge.svg',
+                'icon_alt': 'Style de conduite',
+                'title': 'Style de<br>conduite',
+                'text': "Comme sur un véhicule à propulsion conventionnelle, une conduite anticipative, fluide et détendue optimise l’autonomie de votre voiture électrique.",
+            },
+            {
+                'icon_src': 'img/icon-climate.svg',
+                'icon_alt': 'Conditions climatiques',
+                'title': 'Conditions<br>climatiques',
+                'text': "Les températures froides ou très chaudes influencent la performance de la batterie. Toutefois, les technologies qui équipent la BMW i3 la rendent plus efficiente.",
+            },
+            {
+                'icon_src': 'img/icon-tire.svg',
+                'icon_alt': 'Équipements',
+                'title': 'Équipements',
+                'text': "Les équipements de confort comme le chauffage et la climatisation ont un impact direct sur l’autonomie. Restez modéré lors de leur utilisation.",
+            },
+        ]
+    }%}
+    {% import 'partials/AutonomySection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-recharge',
+        'uid': '01',
+        'title': 'RECHARGE',
+        'intro': 'La BMW i3 se recharge partout sur tout type de prise. Elle est compatible avec les bornes de recharge en courant alternatif (AC) et continu (DC). Une simple prise domestique suffit pour faire le plein en rentrant à mon domicile.',
+        'label_night': 'Pour se recharger en 1 nuit',
+        'label_town': 'Pour se recharger en ville',
+        'label_distance': '<strong>Nombre de km récupérés</strong>après 1 heure de recharge*',
+        'label_power': '<strong>Puissance de charge</strong>maximum en KW',
+        'label_image_src': 'img/i3/i3-recharge-dos.jpg',
+        'label_image_alt': 'BMW i3 - Dos',
+        'carousel_night' : [
+            {
+                'icon_src': 'img/battery-1-5.svg',
+                'kilometers': '15',
+                'power': "2,2",
+                'type': "Prise renforcée",
+                'img_1_src': 'img/prise-renforcee.png',
+                'img_1_alt': 'Prise renforcée',
+                'img_2_src': 'img/kit-recharge-prise-murale.png',
+                'img_2_alt': 'Kit de recharge pour prise renforcée',
+            },
+            {
+                'icon_src': 'img/battery-2-5.svg',
+                'kilometers': '25',
+                'power': "3,7",
+                'type': "Wallbox",
+                'img_1_src': 'img/wallbox.png',
+                'img_1_alt': 'Wallbox',
+                'img_2_src': 'img/kit-recharge-wallbox.png',
+                'img_2_alt': 'Kit de recharge pour Wallbox',
+            },
+            {
+                'icon_src': 'img/battery-3-5.svg',
+                'kilometers': '55',
+                'power': "7,4",
+                'type': "Wallbox",
+                'img_1_src': 'img/wallbox.png',
+                'img_1_alt': 'img/i3-recharge.png',
+                'img_2_src': 'img/kit-recharge-wallbox.png',
+                'img_2_alt': 'Kit de recharge pour Wallbox',
+            },
+        ],
+        'carousel_town' : [
+            {
+                'icon_src': 'img/battery-4-5.svg',
+                'kilometers': '75',
+                'power': "11",
+                'type': "Borne de recharge publique",
+                'img_1_src': 'img/borne-de-recharge-publique.png',
+                'img_1_alt': 'Borne de recharge publique',
+                'img_2_src': 'img/kit-recharge-wallbox.png',
+                'img_2_alt': 'Kit de recharge pour borne de recharge publique',
+            },
+            {
+                'icon_src': 'img/battery-5-5.svg',
+                'kilometers': '300',
+                'power': "50",
+                'type': "Borne de recharge rapide",
+                'img_1_src': 'img/borne-de-recharge-rapide.png',
+                'img_1_alt': 'Borne de recharge rapide',
+                'img_2_src': 'img/kit-recharge-borne-de-recharge-rapide.png',
+                'img_2_alt': 'Kit de recharge pour borne de recharge rapide',
+            }
+        ],
+    }%}
+    {% import 'partials/RechargeSectionV2.twig' as RechargeSection %}
+    {{ RechargeSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-bmw-charging',
+        'background_position': 'right',
+        'banner': 'img/i3/banner_i3_charging_desktop.jpg',
+        'banner_mobile': 'img/i3/banner_i3_charging_mobile.jpg',
+        'banner_alt': 'BMW i3',
+        'TDA_text': 'En savoir plus',
+        'TDA_title': 'En savoir plus',
+        'TDA_url': 'https://bmw-public-charging.com/web/bmw-fr',
+        'html_content': "<h2>BMW Charging</h2><p>L’offre de recharge qui vous accompagne au quotidien.</p><h3>Une seule carte</h3><p>Avec votre carte personnelle BMW Charging, vous accédez à + de 30 000 bornes de recharge en France.</p><h3>Une seule application</h3><p>Localisez les bornes de recharge sur votre parcours et planifiez votre itinéraire en toute simplicité grâce à l’application dédiée.</p><h3>Un seul tarif</h3><p>BMW vous offre un an d'abonnement à l'offre Active pour recharger votre BMW i3 sur toutes les bornes du réseau au même tarif.
+        (0,30 € / kWh ou 0,30 € / minutes).</p>",
+    }%}
+    {% import 'partials/BannerSectionWithGradient.twig' as DispatchBannerSection %}
+    {{ DispatchBannerSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-details',
+        'title': "DANS LES MOINDRES DÉTAILS.",
+        'button_text': 'En savoir plus',
+        'list' : [
+            {
+                'img_src': 'img/i3/i3-article-1.jpg',
+                'img_alt': 'My BMW App',
+                'title': "My BMW App",
+                'text': "Grâce à My BMW App, accédez en toute simplicité aux fonctions de votre BMW i3 : contrôle de l’autonomie, climatisation, verrouillage à distance, planification de vos trajets…",
+                'url': 'https://www.bmw.fr/fr/topics/offres-et-services/app-my-bmw-apercu.html',
+                'button_url': '#',
+            },
+            {
+                'img_src': 'img/i3/i3-article-2.jpg',
+                'img_alt': 'Technologie innovante',
+                'title': 'Technologie innovante',
+                'text': "L'habitacle est conçu en fibre de carbone, un matériau à la fois léger et plus résistant que l’acier. Cette technologie innovante améliore l’efficience de la BMW i3.",
+                'url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i3/2018/autonomie-recharge-efficience.html',
+                'button_title': 'En savoir plus',
+                'button_url': '#',
+            },
+            {
+                'img_src': 'img/i3/i3-article-3.jpg',
+                'img_alt': 'Démarche circulaire',
+                'title': 'Démarche circulaire',
+                'text': "L'ensemble de la production et du cycle de vie de la BMW i3 est structuré autour d’une démarche circulaire. Elle intègre de nombreux éléments recyclés, y compris les composants de sa batterie.",
+                'url': 'https://www.bmw.fr/fr/topics/univers/re-bmw.html',
+                'button_title': 'En savoir plus',
+                'button_url': '#',
+            }
+        ]
+    }%}
+    {% import 'partials/ArticlesMobileCarousel.twig' as ArticlesMobileCarouselSection %}
+    {{ ArticlesMobileCarouselSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-aller-plus-loin',
+        'title': 'Pour aller plus loin.',
+        'intro_text': 'Pour tout complément d’informations sur la BMW i3, nos concessionnaires se tiennent à votre disposition.',
+        'BLUE_CTA_text': 'Profitez de cette offre',
+        'BLUE_CTA_title': 'Profitez de cette offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=8P21',
+        'GRAY_CTA_text': 'Réservez votre essai',
+        'GRAY_CTA_title': 'Réservez votre essai',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=8P21',
+    }%}
+    {% import 'partials/LinksBlockSection.twig' as LinksBlockSection %}
+    {{ LinksBlockSection.render(data) }}
+
+    {% set data = {
+        'html': " *Exemple pour une BMW i3 Atelier 120Ah. 36 loyers de 194,91 €/mois, et avec majoration du premier loyer de 3990,09 €.<br>
+				Bonus écologique de 6 000 € (sous réserve 	d’éligibilité conformément au décret en vigueur) déduit. Location Longue Durée sur 36 mois et pour 30000km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier. Offre réservée aux particuliers pour toute commande d’une 	BMW i3 Atelier 120Ah dans les concessions BMW participantes jusqu'au 31/03/2022, sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 15,4kWh/km - autonomie en cycle mixte : 305km* ; - autonomie en ville : 423km - Norme WLTP. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour ceux-ci (WLTP) de sorte que la mesure de la consommation de carburant et d’émissions de CO₂ est plus réaliste que celle de l’ex procédure NEDC.
+				Modèle Présenté : BMW i3s avec options à 260 €/mois avec majoration du premier loyer de 4 185 €.<br><br>
+
+				**Autonomie en mode électrique WLTP - autonomie en mode électrique en ville WLTP <br>
+				Consommation d'énergie électrique de la BMW i3 : 15.4 à 15.9 kWh/100 km. <br>
+				Autonomie en mode électrique : 293 à 305 km. Autonomie en mode électrique en ville : 406 à 425 km.<br>
+				L’autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie, l’état de la batterie, l’utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences. Les indications concernant la consommation de carburant et d'énergie électrique ainsi que les émissions de CO2 ont été déterminées selon la méthode de mesure réglementairement prescrite VO (EU) 715/2007 dans sa version en vigueur. Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP), procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée. Vous trouverez de plus amples informations sur les méthodes de mesure WLTP et NEDC à l’adresse: https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html Données provisoires ; mesurées selon le cycle d'essai WLTP <br>
+                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d&#39;essai harmonisée pour les véhicules légers (WLTP), procédure d&#39;essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée. L'autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie, l'état de la batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.
+               ",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

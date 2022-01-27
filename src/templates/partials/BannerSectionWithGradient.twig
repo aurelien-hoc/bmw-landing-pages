@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section>
+<section{% if data.section_id %} id="{{ data.section_id }}"{% endif %}>
     <div class="banner-with-gradient-section{% if data.pull_background_on_mobile %} pull-on-mobile{% endif%} mask-{{ data.background_position }}">
         <div class="banner-with-gradient-image">
             <img class="img-fluid" src="{{ data.banner }}" alt="{{ data.title }}"/>

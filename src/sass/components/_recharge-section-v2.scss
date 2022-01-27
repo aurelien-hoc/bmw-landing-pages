@@ -41,6 +41,14 @@
       @media (min-width: 769px) {
         width: 212px;
       }
+
+      @media (min-width: 1151px) {
+        width: 219px;
+      }
+
+      //@media (min-width: 1257px) {
+      //  width: 585px;
+      //}
     }
   }
 
@@ -79,6 +87,14 @@
     @media (min-width: 769px) {
       width: 360px;
     }
+
+    @media (min-width: 1151px) {
+      width: 480px;
+    }
+
+    @media (min-width: 1257px) {
+      width: 585px;
+    }
   }
 
   &.town {
@@ -86,6 +102,14 @@
     @media (min-width: 769px) {
       width: 240px;
       margin-right: -7px;
+    }
+
+    @media (min-width: 1151px) {
+      width: 320px;
+    }
+
+    @media (min-width: 1257px) {
+      width: 390px;
     }
   }
 
@@ -124,6 +148,36 @@
         }
       }
     }
+  }
+
+  .glide__arrow {
+    bottom: -40px;
+    top: auto;
+    color: $color-black;
+    transform: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    z-index: 3;
+
+    svg {
+      width: 27px;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .glide__arrow--left {
+    left: 0;
+  }
+
+  .glide__arrow--right {
+    right: 0;
   }
 
   .glide__bullets {
@@ -253,6 +307,10 @@
 
   @media (min-width: 769px) {
     min-height: 210px;
+  }
+
+  @media (min-width: 1151px) {
+    min-height: 217px;
   }
 
   .recharge-table-content & {

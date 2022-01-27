@@ -87,27 +87,6 @@
     min-height: 100%;
   }
 
-  svg {
-    display: block;
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    top: 3px;
-    left: 0;
-
-    @media (min-width: 769px) {
-      display: none;
-    }
-  }
-
-  path {
-    fill: $color-white;
-
-    @media (max-width: 768px) {
-      fill: $color-black;
-    }
-  }
-
   h3 {
     font-size: 18px;
     margin: 0 0 5px;
@@ -131,8 +110,8 @@
       font-size: 18px;
       //padding-left: 0;
       max-width: 90%;
+      flex-grow: 1;
       //color: $color-white;
-      margin: 0;
     }
   }
 }
@@ -174,7 +153,7 @@
   .glide__bullets {
     align-items: center;
     height: 14px;
-    bottom: 77px;
+    bottom: 30px;
 
     @media (min-width: 769px) {
       display: none;

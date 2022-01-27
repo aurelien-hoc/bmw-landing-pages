@@ -41,6 +41,10 @@
       line-height: 1;
       margin: 0 0 10px;
 
+      @media (max-width: 500px) {
+        font-size: 20vw;
+      }
+
       sup {
         font-size: 55%;
       }
@@ -66,7 +70,11 @@
 }
 
 .autonomy-subtitle {
-  font-size: 24px;
+  font-size: 20px;
+
+  @media (min-width: 769px) {
+    font-size: 24px;
+  }
 }
 
 .autonomy-list {
