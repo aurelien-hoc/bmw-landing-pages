@@ -81,6 +81,12 @@ module.exports = {
             resizeGuest: [
                 './node_modules/iframe-resizer/js/iframeResizer.contentWindow.js',
             ],
+            three: [
+                './src/js/three/three.min.js',
+            ],
+            panolens: [
+                './src/js/panolens/panolens.min.js',
+            ],
         },
         dest: project.dest + '/js',
     },

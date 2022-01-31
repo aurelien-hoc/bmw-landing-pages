@@ -1,0 +1,40 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="articles-carousel-section">
+                <h2>{{ data.title }}</h2>
+                <div class="glide articles-glide">
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides articles-carousel-list">
+                            {% for item in data.list %}
+                                <li class="glide__slide articles-carousel-list-item">
+                                    {#<a href="{{ item.url }}" title="{{ item.title }}" target="_parent">#}
+                                    <div>
+                                        <div>
+                                            <img src="{{ item.img_src }}" alt="{{ item.img_alt }}">
+                                        </div>
+                                        <div class="articles-carousel-list-item-content">
+                                            <h3>{{ item.title }}</h3>
+                                            <p>
+                                                {#{% include './InlineSvgs/ArrowIcon.twig' %}#}
+                                                {{ item.text }}
+                                            </p>
+                                            {#<span class="button-block button-blue">En savoir plus</span>#}
+                                            <a target="_parent" class="articles-carousel-bottom-link" href="{{ item.button_url }}" title="{{ item.button_title }}">{% include './InlineSvgs/ArrowIcon.twig' %}{{ data.button_text }}</a>
+                                        </div>
+                                        {#</a>#}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="glide__bullets" data-glide-el="controls[nav]">
+                        <button class="glide__bullet" data-glide-dir="=0"></button>
+                        <button class="glide__bullet" data-glide-dir="=1"></button>
+                        <button class="glide__bullet" data-glide-dir="=2"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

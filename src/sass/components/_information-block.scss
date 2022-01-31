@@ -1,0 +1,156 @@
+.info-block-section {
+  background: $color-grey-lg;
+  padding: 55px;
+
+  @media (max-width: 768px) {
+    margin: 0 -20px;
+    padding: 100px 20px 120px;
+  }
+
+  @media (min-width: 769px) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 30px;
+  }
+
+  h2 {
+    font-size: 38px;
+    margin: 0;
+
+    @media (min-width: 769px) {
+      font-size: 54px;
+    }
+  }
+
+  .button-center {
+
+    @media (min-width: 769px) {
+      margin-top: 30px;
+      text-align: left;
+    }
+  }
+
+  > div {
+    width: 100%;
+
+    @media (min-width: 769px) {
+      width: 50%;
+    }
+
+    &:nth-child(1) {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      //margin: 0 0 37px;
+    }
+  }
+}
+
+.info-block-content {
+
+  @media (max-width: 768px) {
+  }
+
+  > p {
+    font-size: 18px;
+
+    @media (max-width: 768px) {
+      text-align: center;
+    }
+  }
+}
+
+.info-block-claim {
+
+  @media (min-width: 769px) {
+    padding: 96px 55px 0 0;
+  }
+}
+
+.info-block-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 13px;
+
+  @media (min-width: 769px) {
+    margin: 0 0 13px;
+  }
+
+  .accordion & {
+    margin: 0;
+  }
+}
+
+.info-block-list-item {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  font-size: 18px;
+  font-weight: 300;
+  color: $color-grey-dk;
+
+  @media (min-width: 769px) {
+    align-items: center;
+    font-size: 18px;
+  }
+
+  &:not(:last-child) {
+    margin: 0 0 13px;
+  }
+
+  svg {
+    width: 13px;
+    height: 12px;
+    display: block;
+    flex-shrink: 0;
+    margin: 6px 5px 0 0;
+  }
+}
+
+.accordion-button {
+  color: $color-black;
+  display: flex;
+  border: 0;
+  background: 0;
+  padding: 3px 0;
+  cursor: pointer;
+  font-size: 18px;
+
+  &:hover,
+  &:focus {
+    color: $color-blue;
+  }
+
+  svg {
+    display: block;
+    width: 12px;
+    height: 14px;
+    margin: 6px 12px 0 0;
+    flex-shrink: 0;
+    transition: transform 0.2s linear;
+    transform-origin: center;
+  }
+
+  &[aria-expanded="true"] {
+
+    svg {
+      transform: rotateX(180deg);
+    }
+  }
+}
+
+.accordion {
+  margin: 0 0 48px;
+  overflow: hidden;
+  opacity: 0;
+  height: 0;
+  transition: height 0.2s linear, opacity 0.2s linear;
+  padding-top: 10px;
+
+  @media (min-width: 769px) {
+    margin: 0 0 32px;
+  }
+}

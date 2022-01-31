@@ -2,12 +2,12 @@
 <section>
     <div class="dispatch-banner-section">
         <div class="dispatch-banner-section-image">
-            <img class="img-fluid" src="{{ data.banner }}" alt="{{ data.title }}"/>
-            <img class="img-fluid" src="{{ data.banner_mobile }}" alt="{{ data.title }}"/>
+            <img class="img-fluid" src="{{ data.banner }}" alt="{{ data.title }}">
+            <img class="img-fluid" src="{{ data.banner_mobile }}" alt="{{ data.title }}">
         </div>
         <div class="dispatch-banner-section-content">
             <div class="container">
-                <h1><img src="{{ data.logo }}" alt="{{ data.title }}"/> {{ data.title }}</h1>
+                <h1><img src="{{ data.logo }}" alt="{{ data.title }}"> {{ data.title }}</h1>
             </div>
         </div>
         {% if data.menu_links %}
@@ -15,7 +15,7 @@
                 <ul class="dispatch-banner-section-menu" data-simplebar data-simplebar-auto-hide="false">
                     {% for link in data.menu_links %}
                         <li>
-                            <a href="#{{ link.id_nav }}" title="{{ link.text }}">{{ link.text }}</a>
+                            <a target="_parent" href="#{{ link.id_nav }}" title="{{ link.text }}">{{ link.text }}</a>
                         </li>
                     {% endfor %}
                 </ul>

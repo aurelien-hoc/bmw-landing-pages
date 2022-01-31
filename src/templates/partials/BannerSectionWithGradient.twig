@@ -1,0 +1,34 @@
+{% macro render(data) %}{% spaceless %}
+<section{% if data.section_id %} id="{{ data.section_id }}"{% endif %}>
+    <div class="banner-with-gradient-section{% if data.pull_background_on_mobile %} pull-on-mobile{% endif%} mask-{{ data.background_position }}">
+        <div class="banner-with-gradient-image">
+            <img class="img-fluid" src="{{ data.banner }}" alt="{{ data.title }}"/>
+            <img class="img-fluid" src="{{ data.banner_mobile }}" alt="{{ data.title }}"/>
+        </div>
+        <div class="banner-with-gradient-content">
+            <div class="banner-with-gradient-mask"></div>
+            <div class="container">
+                {% if data.title %}
+                    <h1>{{ data.title }}</h1>
+                {% endif %}
+                {% if data.subtitle %}
+                    <p class="banner-with-gradient-subtitle"><img src="{{ data.logo }}" alt="{{ data.title }}"/> {{ data.subtitle }}</p>
+                {% endif %}
+                {% if data.html_content %}
+                    <div class="banner-with-gradient-html">{{ data.html_content }}</div>
+                {% endif %}
+                {% if (data.TDA_url and data.TDA_title and data.TDA_text) or (data.KMI_url and data.KMI_title and data.KMI_text) %}
+                    <div class="banner-with-gradient-buttons">
+                        {% if data.TDA_url and data.TDA_title and data.TDA_text %}
+                            <a target="_parent" class="button-block button-blue" href="{{ data.TDA_url }}" title="{{ data.TDA_title }}">{{ data.TDA_text }}</a>
+                        {% endif %}
+                        {% if data.KMI_url and data.KMI_title and data.KMI_text %}
+                            <a target="_parent" class="button-block button-gray" href="{{ data.KMI_url }}" title="{{ data.KMI_title }}">{{ data.KMI_text }}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

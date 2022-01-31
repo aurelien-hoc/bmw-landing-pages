@@ -1,0 +1,38 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="info-block-section">
+                <div class="info-block-claim">
+                    {% if data.claim %}<h2>{{ data.claim }}</h2>{% endif %}
+                </div>
+                <div class="info-block-content">
+                    {% if data.list_intro %}
+                        <p>{{ data.list_intro }}</p>
+                    {% endif %}
+                    {% if data.list %}
+                        <ul class="info-block-list">
+                            {% for item in data.list %}
+                                <li class="info-block-list-item">{% include './InlineSvgs/CheckIcon.twig' %}{{ item.text }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    {% if data.accordion_title and data.accordion_list %}
+                        <button class="accordion-button" aria-expanded="false">{% include './InlineSvgs/AccordionIcon.twig' %}{{ data.accordion_title }}</button>
+                        <div class="accordion" tabindex="-1">
+                            {% if data.accordion_list %}
+                                <ul class="info-block-list">
+                                    {% for item in data.accordion_list %}
+                                        <li class="info-block-list-item">{% include './InlineSvgs/CheckIcon.twig' %}{{ item.text }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

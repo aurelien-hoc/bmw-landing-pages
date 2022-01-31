@@ -74,6 +74,93 @@
   @media (max-width: 768px) {
     order: 3;
     border-bottom: 1px solid $color-grey-lg;
-    margin-bottom: 25px;
+  }
+}
+
+.tabs-360 {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tab-360 {
+  width: 100%;
+  list-style: none;
+  margin-bottom: 25px;
+
+  @media (max-width: 768px) {
+    margin: 0;
+  }
+
+  &:not(.active) {
+    display: none;
+  }
+}
+
+.tabs-360-navigation {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  li {
+    margin: 0;
+
+    @media (max-width: 768px) {
+      width: 50%;
+    }
+  }
+
+  button {
+    border: 0;
+    background: $color-white-dk;
+    color: $color-black;
+    position: relative;
+    height: 55px;
+    width: 230px;
+    font-weight: bold;
+    font-size: 20px;
+    padding: 0;
+    cursor: pointer;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      font-size: 16px;
+    }
+
+    &:not(.active):not(:hover):not(:focus) {
+      color: $color-grey-dk;
+    }
+
+    &.active::before {
+      position: absolute;
+      bottom: 0;
+      height: 3px;
+      background: $color-blue;
+      width: 100%;
+      left: 0;
+      content: '';
+      display: block;
+    }
+
+    svg {
+      width: 24px;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+      margin: -4px 8px 0 0;
+      pointer-events: none;
+
+      @media (max-width: 768px) {
+        width: 20px;
+      }
+    }
   }
 }
