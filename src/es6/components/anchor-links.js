@@ -1,3 +1,4 @@
+import {inIframe} from './utilities'
 /**
  * Initialize anchor links
  */
@@ -15,12 +16,11 @@ export function initializeAnchorLinks() {
           link = e.target.closest('a')
         }
         let scrollTarget = document.getElementById(link.getAttribute('href').substring(1)),
-          scrollDistance = window.matchMedia('(max-width: 768px)').matches ? scrollTarget.offsetTop - 73 : scrollTarget.offsetTop + 80
+            offset = inIframe() ? iframeOffsetTop : 0,
+            scrollDistance = scrollTarget.offsetTop + offset
 
         // window.parent.scroll({top: scrollDistance, left: 0, behavior: 'smooth'})
-        if ('parentIFrame' in window) {
-          parentIFrame.scrollTo(0,scrollDistance)
-        }
+        inIframe() ? window.parent.scrollTo(0,scrollDistance) : window.scrollTo(0,scrollDistance)
       }
     })
   }

@@ -1,0 +1,17 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="nm">
+        <div class="background-with-cta">
+            <img class="img-fluid desktop" src="{{ data.img_src_desktop }}" alt="{{ data.img_alt }}" loading="lazy">
+            <img class="img-fluid mobile" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+            <div class="background-with-content">
+                <div class="container">
+                    <h2>{{ data.title }}</h2>
+                    <div class="background-with-cta-buttons">
+                        <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                        <a target="_parent" class="button-block button-gray" href="{{ data.GRAY_CTA_url }}" title="{{ data.GRAY_CTA_title }}">{{ data.GRAY_CTA_text }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

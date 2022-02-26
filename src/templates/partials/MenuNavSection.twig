@@ -1,0 +1,16 @@
+{% macro render(data) %}{% spaceless %}
+<nav class="section-black nm menu-nav-section" style="--number-of-items: {{ data.menu_links.length }}">
+    <div class="container">
+        {% if data.menu_links %}
+            <ul class="menu-nav" data-simplebar data-simplebar-auto-hide="false">
+{#            <ul class="menu-nav">#}
+                {% for link in data.menu_links %}
+                    <li>
+                        <a {% if link.external %}target="_blank"{% else %}target="_parent"{% endif %} href="{% if link.id_nav %}#{{ link.id_nav }}{% elseif link.href %}{{ link.href }}{% endif %}" title="{{ link.text }}"><span>{{ link.text }}</span></a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</nav>
+{% endspaceless %}{% endmacro %}

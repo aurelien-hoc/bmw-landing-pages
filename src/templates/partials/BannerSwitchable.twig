@@ -1,0 +1,38 @@
+{% macro render(data) %}{% spaceless %}
+<section class="nm" id="{{ data.section_id }}">
+    <div class="banner-switchable">
+        <div class="banner-switchable-image">
+            <div class="first active">
+                <img class="img-fluid desktop" src="{{ data.banner_1_desktop }}" alt="{{ data.banner_1_alt }}"/>
+                <img class="img-fluid mobile" src="{{ data.banner_1_mobile }}" alt="{{ data.banner_1_alt }}"/>
+            </div>
+            <div class="second">
+                <img class="img-fluid desktop" src="{{ data.banner_2_desktop }}" alt="{{ data.banner_2_alt }}"/>
+                <img class="img-fluid mobile" src="{{ data.banner_2_mobile }}" alt="{{ data.banner_2_alt }}"/>
+            </div>
+        </div>
+        <div class="banner-switchable-content">
+            <div class="container">
+                <img width="390" src="{{ data.logo }}" alt="{{ data.title }}"/>
+                <h1>{{ data.title }}</h1>
+                {% if data.subtitle %}<p class="banner-switchable-subtitle active">{{ data.subtitle }}</p>{% endif %}
+                {% if data.subtitle_2 %}<p class="banner-switchable-subtitle">{{ data.subtitle_2 }}</p>{% endif %}
+                <div class="banner-switchable-buttons">
+                    <a target="_parent" class="button-block button-blue" href="{{ data.TDA_url }}" title="{{ data.TDA_title }}">{{ data.TDA_text }}</a>
+                    <a target="_parent" class="button-block button-gray" href="{{ data.KMI_url }}" title="{{ data.KMI_title }}">{{ data.KMI_text }}</a>
+                </div>
+                <div class="spacer md fill-black"></div>
+            </div>
+        </div>
+        <div class="banner-switchable-control">
+            <div class="container">
+                <div class="banner-switchable-button" style="--word-1-length: {{ data.button_1_length }}; --word-2-length: {{ data.button_2_length }};">
+                    <button class="active" data-index="0" style="--word-length: {{ data.button_1_length }};">{{ data.button_1_text }}</button>
+                    <button class="" data-index="1" style="--word-length: {{ data.button_2_length }};">{{ data.button_2_text }}</button>
+                    <span class="switchable-bg"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

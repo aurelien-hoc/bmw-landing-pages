@@ -8,7 +8,12 @@ import {initialize360Tabs} from './components/360-tabs'
 import {initializeAccordions} from './components/accordion'
 import {initializeArticlesMobileCarousels} from './components/articles-carousel'
 import {initializeRechargeV2Carousels} from './components/recharge-v2-carousel'
-
+// import {initializeScrollableVideos} from './components/scrollable-video'
+import {initializeGridsWithPoppins} from './components/grid-with-poppins'
+import {initializeBannerSwitchables} from './components/banner-switchable'
+import {initializeTopRibbons} from './components/top-ribbon'
+import {initializeFocusOnScroll} from './components/focus-on-scroll'
+import {initializeAnimatedTexts} from './components/animated-text'
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -21,6 +26,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeAccordions()
   initializeArticlesMobileCarousels()
   initializeRechargeV2Carousels()
+  // initializeScrollableVideos()
+  initializeGridsWithPoppins()
+  initializeBannerSwitchables()
+  initializeTopRibbons()
+  initializeFocusOnScroll()
+  initializeAnimatedTexts()
 
   if (document.querySelector('.cloudimage-360')) {
     window.CI360.init();

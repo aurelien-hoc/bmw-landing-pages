@@ -6,6 +6,8 @@
 @import './always/fonts';
 @import './always/titles';
 
+@import './components/bottom-menu';
+
 // VENDOR
 @import 'node_modules/tippy.js/dist/tippy';
 @import 'node_modules/simplebar/dist/simplebar';
@@ -15,6 +17,8 @@
 }
 @import 'node_modules/@glidejs/glide/src/assets/sass/glide.core';
 @import 'node_modules/@glidejs/glide/src/assets/sass/glide.theme';
+//@import 'node_modules/splitting/dist/splitting';
+//@import 'node_modules/splitting/dist/splitting-cells';
 
 // DISPATCH
 @import './components/dispatch-banner-section';
@@ -38,3 +42,11 @@
 @import './components/information-block';
 @import './components/autonomy-section';
 @import './components/articles-mobile-carousel-section';
+@import './components/grid-with-poppins';
+@import './components/animated-text';
+@import './components/background-wih-cta';
+@import './components/scrollable-video';
+@import './components/banner-switchable';
+@import './components/focus-on-scroll-section';
+@import './components/top-ribbon';
+@import './components/menu-nav-section';

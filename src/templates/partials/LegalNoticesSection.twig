@@ -1,6 +1,13 @@
 {% macro render(data) %}{% spaceless %}
-<section>
+<section {% if data.type %}class="{{ data.type }}"{% endif %}>
     <div class="container">
+        {% if data.energy_diagnostics %}
+            <ul class="diagnostics">
+                {% for diagnostic in data.energy_diagnostics %}
+                    <li><img class="img-fluid" src="{{ diagnostic.src }}" alt="{{ diagnostic.alt }}" loading="lazy"><h4>{{ diagnostic.title }}</h4></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
         <div class="legal-notice-section">
             {{ data.html }}
         </div>

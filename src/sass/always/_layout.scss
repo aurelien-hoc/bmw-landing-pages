@@ -11,11 +11,6 @@ body {
 
 body {
   margin: 0;
-  padding-bottom: 40px;
-
-  @media (min-width: 769px) {
-    padding-bottom: 60px;
-  }
 }
 
 body,
@@ -60,6 +55,150 @@ section {
   }
 }
 
+.section-black {
+  color: $color-white;
+  background: $color-black-af;
+}
+
+.section-gray {
+  background: $color-gray-af;
+}
+
 .button-center {
   text-align: center;
+}
+
+.nm {
+  margin: 0;
+}
+
+.f-xl {
+  font-size: 36px;
+  line-height: 1;
+  //font-weight: 700;
+  text-transform: uppercase;
+
+  @media (min-width: 769px) {
+    //font-size: 77px;
+  }
+}
+
+.f-xl-subtitle {
+  font-size: 18px;
+  margin: 0 0 30px;
+
+  @media (min-width: 769px) {
+    font-size: 18px;
+  }
+}
+
+.at-bottom {
+
+  &::before,
+  &::after {
+    top: 100%;
+  }
+
+  &::after {
+    border-radius: 20px 20px 0 0;
+
+    @media (min-width: 1240px) {
+      border-radius: 40px 40px 0 0;
+    }
+  }
+
+  &.at-inner::before,
+  &.at-inner::after {
+    margin-top: -40px;
+
+    @media (min-width: 1240px) {
+      margin-top: -80px;
+    }
+  }
+
+  &.at-inner::after {
+    border-radius: 0 0 20px 20px;
+
+    @media (min-width: 1240px) {
+      border-radius: 0 0 40px 40px;
+    }
+  }
+}
+
+.at-top {
+
+  &::before,
+  &::after {
+    bottom: 100%;
+  }
+
+  &::after {
+    border-radius: 0 0 20px 20px;
+
+    @media (min-width: 1240px) {
+      border-radius: 0 0 40px 40px;
+    }
+  }
+
+  &.at-inner::before,
+  &.at-inner::after {
+    margin-bottom: -40px;
+
+    @media (min-width: 1240px) {
+      margin-bottom: -80px;
+    }
+  }
+
+  &.at-inner::after {
+    border-radius: 20px 20px 0 0;
+
+    @media (min-width: 1240px) {
+      border-radius: 40px 40px 0 0;
+    }
+  }
+}
+
+.round-black,
+.round-white {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    height: 40px;
+    width: 100%;
+    position: absolute;
+    display: block;
+    left: 0;
+
+    @media (min-width: 1240px) {
+      height: 80px;
+    }
+  }
+
+  &::before {
+    transition: background 0.4s ease-in-out;
+  }
+}
+
+.round-black {
+
+  &::before {
+    background: $color-black-af;
+  }
+
+  &::after {
+    background: $color-white;
+  }
+}
+
+.round-white {
+
+  &::before {
+    background: $color-white;
+  }
+
+  &::after {
+    background: $color-black-af;
+  }
 }

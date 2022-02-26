@@ -1,3 +1,11 @@
-# Landing Pages iX i4
+# Landing Pages BMW
 
-Landing pages BMW iX et BMW i4 - Octobre 2021
+## Modèles développés
+- iX 
+- i4
+- i3  
+- u06
+
+## Déploiement 
+
+`gulp --production` exporte vers `html/static/`

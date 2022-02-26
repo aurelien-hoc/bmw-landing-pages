@@ -1,0 +1,8 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-black nm">
+    <div class="container top-ribbon">
+        <div class="top-ribbon-content">{{ data.content|raw }}</div>
+        <button class="ribbon-close">x</button>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
