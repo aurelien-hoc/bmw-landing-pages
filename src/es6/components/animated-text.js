@@ -42,7 +42,12 @@ export function initializeAnimatedTexts() {
 
     const initAnimatedTexts = () => {
       checkAnimatedTexts()
-      let targetWindow = inIframe() ? window.parent : window
+      let targetWindow
+      if ('parentIFrame' in window) {
+        targetWindow = parentIFrame
+      } else {
+        targetWindow = window
+      }
       targetWindow.addEventListener('resize', throttle(checkAnimatedTexts, 300))
       targetWindow.addEventListener('scroll', throttle(checkAnimatedTexts, 300))
     }

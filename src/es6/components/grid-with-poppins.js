@@ -110,8 +110,15 @@ export function initializeGridsWithPoppins() {
     const navToSectionTop = (grid) => {
       let poppinSection = grid.closest('.grid-with-poppins-section'),
           offset = inIframe() ? iframeOffsetTop : 0,
-          scrollDistance = poppinSection.offsetTop + offset
-      inIframe() ? window.parent.scrollTo(0,scrollDistance) : window.scrollTo(0,scrollDistance)
+          scrollDistance = poppinSection.offsetTop + offset,
+          targetWindow
+
+      if ('parentIFrame' in window) {
+        targetWindow = parentIFrame
+      } else {
+        targetWindow = window
+      }
+      targetWindow.scrollTo(0,scrollDistance)
     }
 
     const glideHandleHeight = (poppin) => {
