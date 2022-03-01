@@ -80,7 +80,14 @@ export function initializeFocusOnScroll() {
       getStepsMapping()
       updateNavigation()
 
-      let targetWindow = inIframe() ? window.parent : window
+      let targetWindow
+      // let targetWindow = inIframe() ? window.parent : window
+
+      if ('parentIFrame' in window) {
+        targetWindow = parentIFrame
+      } else {
+        targetWindow = window
+      }
       targetWindow.addEventListener('resize', throttle(getStepsMapping, 300))
       targetWindow.addEventListener('scroll', throttle(updateNavigation, 300))
     })
