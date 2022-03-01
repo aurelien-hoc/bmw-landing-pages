@@ -17,7 +17,7 @@ export function initializeScrollableVideos() {
         let playbackConst = 1, // lower numbers = faster playback
             fps = 25,
             weAreInIframe = inIframe(),
-            targetWindow = weAreInIframe ? window.parent : window,
+            targetWindow = weAreInIframe ? parentIFrame : window,
             rect, rectBody, videoTop, videoStart, wHeight, videoEnd, pageScroll, videoSegment
         video.pause()
 
@@ -46,6 +46,7 @@ export function initializeScrollableVideos() {
           // console.log(videoEnd)
         }
         getCoords()
+
         targetWindow.addEventListener('resize', throttle(getCoords, 300))
 
         function scrollPlay () {
