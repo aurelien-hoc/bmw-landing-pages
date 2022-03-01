@@ -19,8 +19,13 @@ export function initializeAnchorLinks() {
             offset = inIframe() ? iframeOffsetTop : 0,
             scrollDistance = scrollTarget.offsetTop + offset
 
-        // window.parent.scroll({top: scrollDistance, left: 0, behavior: 'smooth'})
-        inIframe() ? window.parent.scrollTo(0,scrollDistance) : window.scrollTo(0,scrollDistance)
+        // inIframe() ? window.parent.scrollTo(0,scrollDistance) : window.scrollTo(0,scrollDistance)
+
+        if ('parentIFrame' in window) {
+          parentIFrame.scrollTo(0,scrollDistance)
+        } else {
+          window.scrollTo(0,scrollDistance)
+        }
       }
     })
   }
