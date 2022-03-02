@@ -86,6 +86,7 @@
   position: relative;
   transition: opacity 0.2s linear;
   opacity: 1;
+  cursor: pointer;
 
   @media (max-width: 768px) {
     padding-left: 25px;
@@ -116,7 +117,8 @@
     }
   }
 
-  &:not(.shown) {
+  //&:not(.shown) {
+  &:not(.active) {
 
     @media (min-width: 769px) {
       opacity: 0.3;
@@ -247,11 +249,13 @@
     margin-top: -6%;
   }
 
-  &.shown {
+  //&.shown {
+  &.active {
     z-index: 2;
   }
 
-  &:not(.shown) {
+  //&:not(.shown) {
+  &:not(.active) {
     opacity: 0;
   }
 }

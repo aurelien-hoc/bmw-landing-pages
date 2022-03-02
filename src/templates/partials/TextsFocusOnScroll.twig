@@ -14,7 +14,7 @@
 {#                        </ul>#}
                         <ul class="focus-on-scroll-list">
                             {% for item in data.focus_list %}
-                            <li class="focus-on-scroll-item{% if loop.first %} shown{% endif %}" data-focus="{{ loop.index }}">
+                            <li class="focus-on-scroll-item{% if loop.first %} active{% endif %}" data-focus="{{ loop.index }}">
                                 <h3>{{ item.title }}</h3>
                                 <p>{{ item.text }}</p>
                             </li>
@@ -39,7 +39,7 @@
                     <img class="img-fluid" src="{{ data.img_src_desktop }}" alt="{{ data.img_alt }}" loading="lazy">
                     <div class="image-with-icon-icon">
                         {% for item in data.focus_list %}
-                            <img src="{{ item.icon_src }}" alt="{{ item.icon_alt }}">
+                            <img class="{% if loop.first %}active{% endif %}" src="{{ item.icon_src }}" alt="{{ item.icon_alt }}">
                         {% endfor %}
                     </div>
                 </div>

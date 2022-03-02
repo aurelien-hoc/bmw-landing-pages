@@ -13,7 +13,7 @@ import {initializeGridsWithPoppins} from './components/grid-with-poppins'
 import {initializeBannerSwitchables} from './components/banner-switchable'
 import {initializeTopRibbons} from './components/top-ribbon'
 import {initializeFocusOnScroll} from './components/focus-on-scroll'
-import {initializeAnimatedTexts} from './components/animated-text'
+// import {initializeAnimatedTexts} from './components/animated-text'
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeBannerSwitchables()
   initializeTopRibbons()
   initializeFocusOnScroll()
-  initializeAnimatedTexts()
+  // initializeAnimatedTexts()
 
   if (document.querySelector('.cloudimage-360')) {
     window.CI360.init();
