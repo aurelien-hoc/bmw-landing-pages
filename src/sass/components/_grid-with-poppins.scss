@@ -25,16 +25,17 @@
     display: flex;
     justify-content: space-between;
     margin: 20px 0 0;
+    width: calc(100% + 36px);
+    left: -18px;
+    position: absolute;
 
     @media (max-width: 768px) {
       padding: 0 20px;
+      bottom: 30%;
     }
 
     @media (min-width: 769px) {
-      position: absolute;
       top: 50%;
-      width: calc(100% + 36px);
-      left: -18px;
     }
   }
 
@@ -257,7 +258,7 @@
   }
 
   @media (max-width: 768px) {
-    padding: 15px 15px 45px;
+    padding: 15px 25px 45px;
   }
 
   .horizontal & {
