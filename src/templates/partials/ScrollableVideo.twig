@@ -1,15 +1,13 @@
 {% macro render(data) %}{% spaceless %}
     <section class="nm"{% if data.section_id %} id="{{ data.section_id }}"{% endif%}>
         <div class="scrollable-video">
-{#            <video class="desktop" width="100%" height="100%" autobuffer preload playsinline muted>#}
-{#                <source src="{{ data.video_src }}" type="video/mp4">#}
-{#            </video>#}
-            <video class="desktop" src="{{ data.video_src }}" playsinline autoplay loop muted></video>
-            <video class="mobile" src="{{ data.video_src_mobile }}" playsinline autoplay loop muted></video>
-{#            <video src="https://hay.github.io/test/dog.mp4" autobuffer preload playsinline muted>#}
-{#                <source src="" type="video/mp4">#}
-{#            </video>#}
-{#            <video src="https://hay.github.io/test/dog.mp4" playsinline loop muted autoplay></video>#}
+            {% if data.mode_image %}
+                <img class="img-fluid desktop" src="{{ data.img_src_desktop }}" alt="{{ data.img_alt }}"/>
+                <img class="img-fluid mobile" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}"/>
+            {% else %}
+                <video class="desktop" src="{{ data.video_src }}" playsinline autoplay loop muted></video>
+                <video class="mobile" src="{{ data.video_src_mobile }}" playsinline autoplay loop muted></video>
+            {% endif %}
             <div class="scrollable-video-layer">
                 <div class="container">
                     <div class="scrollable-video-content">
