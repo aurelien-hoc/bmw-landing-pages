@@ -71,6 +71,35 @@
       }
     }
   }
+
+  &.version-2 {
+
+    p {
+      font-size: 22px;
+    }
+
+    .button-block,
+    .wrapper-360,
+    h2,
+    p,
+    .wrapper-tabs-360 {
+      order: initial;
+    }
+
+    .button-block {
+
+      @media (max-width: 768px) {
+        margin-bottom: 30px;
+      }
+    }
+
+    p {
+
+      @media (max-width: 768px) {
+        margin-bottom: 20px;
+      }
+    }
+  }
 }
 
 .cloudimage-360 {

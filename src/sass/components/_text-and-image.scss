@@ -1,0 +1,40 @@
+.text-and-image {
+
+  @media (min-width: 769px) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+
+  .button-center {
+
+    @media (max-width: 768px) {
+      margin: 0 0 40px;
+    }
+  }
+}
+
+.text-and-image-col {
+
+  @media (min-width: 769px) {
+    width: 50%;
+  }
+
+  &:nth-child(1) {
+
+    @media (min-width: 769px) {
+      padding-right: 40px;
+    }
+  }
+
+  &:nth-child(2) {
+
+    @media (min-width: 769px) {
+      padding-left: 40px;
+    }
+  }
+}

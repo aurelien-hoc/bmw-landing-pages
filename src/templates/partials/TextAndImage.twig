@@ -1,0 +1,34 @@
+{% macro render(data) %}{% spaceless %}
+<section>
+    <div class="container">
+        <div class="text-and-image">
+            <div class="text-and-image-col">
+                {% if data.text_position == 'left' %}
+                    <h2>{{ data.title }}</h2>
+                    <p>{{ data.text }}</p>
+                    {% if data.button_text and data.button_title and data.button_url %}
+                        <div class="button-center">
+                            <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        </div>
+                    {% endif %}
+                {% elseif data.text_position == 'right' %}
+                    <img src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                {% endif %}
+            </div>
+            <div class="text-and-image-col">
+                {% if data.text_position == 'right' %}
+                    <h2>{{ data.title }}</h2>
+                    <p>{{ data.text }}</p>
+                    {% if data.button_text and data.button_title and data.button_url %}
+                        <div class="button-center">
+                            <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        </div>
+                    {% endif %}
+                {% elseif data.text_position == 'left' %}
+                    <img src="{{ data.img_src }}" alt="{{ data.img_alt }}" class="img-fluid" loading="lazy">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

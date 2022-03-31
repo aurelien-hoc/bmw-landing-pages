@@ -25,6 +25,9 @@
                         {% if data.KMI_url and data.KMI_title and data.KMI_text %}
                             <a target="_parent" class="button-block button-gray" href="{{ data.KMI_url }}" title="{{ data.KMI_title }}">{{ data.KMI_text }}</a>
                         {% endif %}
+                        {% if data.WHITE_BTN_URL and data.WHITE_BTN_TITLE and data.WHITE_BTN_TEXT %}
+                            <a target="_parent" class="button-block button-white-outline" href="{{ data.WHITE_BTN_URL }}" title="{{ data.WHITE_BTN_TITLE }}">{{ data.WHITE_BTN_TEXT }}</a>
+                        {% endif %}
                     </div>
                 {% endif %}
             </div>

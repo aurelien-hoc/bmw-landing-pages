@@ -147,6 +147,19 @@
     {{ QuestionLinksSection.render(data) }}
 
     {% set data = {
+        'text_color': '#000000',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW i4 M50',
+                'src': 'img/i4/i4-M50-A.png',
+                'alt': 'Diagnostique énergie M50'
+            },
+            {
+                'title': 'BMW iX xDrive50',
+                'src': 'img/iX/iX-xDrive50-A.png',
+                'alt': 'Diagnostique énergie xDrive50'
+            }
+        ],
         'html': "(1) Données provisoires ; mesurées selon le cycle d'essai WLTP
                 Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de
                 la procédure d&#39;essai harmonisée pour les véhicules légers (WLTP), procédure d&#39;essai permettant de
