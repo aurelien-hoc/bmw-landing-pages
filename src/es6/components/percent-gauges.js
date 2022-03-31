@@ -1,4 +1,5 @@
 import {ScrollSnapSlider} from '../vendor/ScrollSnapSlider'
+import {inIframe, isInViewport} from './utilities'
 const throttle = require('lodash/throttle')
 
 /**
@@ -8,17 +9,7 @@ export function initializePercentGauges() {
 
     const percentGauges = document.querySelectorAll('.percent-gauge')
 
-    if (percentGauges) {
-
-        const isInViewport = function (elem) {
-            let bounding = elem.getBoundingClientRect()
-            return (
-              bounding.top >= 0 &&
-              bounding.left >= 0 &&
-              bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-              bounding.right <= (window.innerWidth || document.documentElement.clientWidth)
-            )
-        }
+    if (percentGauges.length > 0) {
 
         const showGauge = (gauge) => {
             let roundRadius = gauge.querySelector('circle').getAttribute('r'),
@@ -32,18 +23,18 @@ export function initializePercentGauges() {
         const checkGauges = () => {
             percentGauges.forEach(gauge => {
 
-                if (!(gauge.classList.contains('triggered'))) {
-                    if (isInViewport(gauge)) {
-                        gauge.classList.add('triggered')
-                        showGauge(gauge)
-                    }
+                if (!(gauge.classList.contains('triggered')) && isInViewport(gauge)) {
+                    gauge.classList.add('triggered')
+                    showGauge(gauge)
                 }
             })
         }
 
         checkGauges()
-        window.addEventListener('resize', throttle(checkGauges, 300))
-        window.addEventListener('scroll', throttle(checkGauges, 300))
+
+        let targetWindow = inIframe() ? window.parent : window
+        targetWindow.addEventListener('resize', throttle(checkGauges, 300))
+        targetWindow.addEventListener('scroll', throttle(checkGauges, 300))
 
         percentGauges.forEach(gauge => {
 

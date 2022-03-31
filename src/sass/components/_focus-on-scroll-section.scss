@@ -1,0 +1,261 @@
+.section-focus-on-scroll {
+  padding-top: 60px;
+
+  @media (min-width: 769px) {
+    padding-top: 90px;
+  }
+}
+
+.focus-on-scroll {
+
+  @media (min-width: 769px) {
+    display: flex;
+  }
+
+  h2 {
+    margin: 0 0 20px;
+
+    @media (min-width: 769px) {
+      margin: 0 0 40px;
+    }
+  }
+}
+
+.focus-on-scroll-lists {
+  display: flex;
+  margin: 0 0 25px;
+
+  @media (min-width: 769px) {
+    margin: 0 0 50px;
+  }
+}
+
+//.focus-on-scroll-dots {
+//  padding: 0;
+//  margin: 0;
+//  list-style: none;
+//  display: flex;
+//  flex-direction: column;
+//  width: 15px;
+//  flex-shrink: 0;
+//
+//  @media (min-width: 769px) {
+//    display: none;
+//  }
+//
+//  li {
+//    display: flex;
+//    height: calc((100% - 14px) * 0.26);
+//    margin-bottom: 7px;
+//    opacity: 0.47;
+//    transition: height 0.2s linear;
+//
+//    &.active {
+//      height: calc((100% - 14px) * 0.48);
+//      opacity: 1;
+//
+//      &::before {
+//        background: $color-blue;
+//      }
+//    }
+//
+//    &::before {
+//      content: '';
+//      height: 100%;
+//      width: 4px;
+//      border-radius: 3px;
+//      background: #8c9bb0;
+//      display: block;
+//    }
+//
+//    &:last-child {
+//      margin: 0;
+//    }
+//  }
+//}
+
+.focus-on-scroll-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-on-scroll-item {
+  position: relative;
+  transition: opacity 0.2s linear;
+  opacity: 1;
+  cursor: pointer;
+
+  @media (max-width: 768px) {
+    padding-left: 25px;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 6px;
+    border-radius: 3px;
+    background: $color-blue;
+    top: 0;
+    left: 0;
+    position: absolute;
+    transition: color 0.2s linear;
+
+    @media (min-width: 769px) {
+      left: -21px;
+    }
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 15px;
+
+    @media (min-width: 769px) {
+      margin-bottom: 40px;
+    }
+  }
+
+  //&:not(.shown) {
+  &:not(.active) {
+
+    @media (min-width: 769px) {
+      opacity: 0.3;
+    }
+
+    @media (max-width: 768px) {
+      //display: none;
+      opacity: 0.6;
+    }
+
+    &::before {
+
+      @media (max-width: 768px) {
+        background: $color-black;
+        opacity: 0.5;
+      }
+
+      @media (min-width: 769px) {
+        background: transparent;
+      }
+    }
+  }
+
+  h3 {
+    color: $color-black;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+
+    @media (min-width: 769px) {
+      font-size: 24px;
+      margin: 0 0 9px;
+    }
+  }
+
+  p {
+    color: $color-black;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+
+    @media (min-width: 769px) {
+      font-size: 16px;
+    }
+  }
+}
+
+.focus-on-scroll-left {
+
+  @media (min-width: 769px) {
+    width: 50%;
+    padding-right: 5%;
+  }
+
+  img {
+  }
+}
+
+.focus-on-scroll-right {
+
+  @media (min-width: 769px) {
+    width: 50%;
+  }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+
+  img {
+
+    &.desktop {
+    }
+  }
+}
+
+.image-with-icon {
+  position: relative;
+
+  &.mobile {
+    margin: 0 0 35px;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .focus-on-scroll-right & {
+
+    @media (min-width: 769px) {
+      width: 50vw;
+      max-height: 690px;
+      height: 40vw;
+      overflow: hidden;
+      border-radius: 40px 0 0 40px;
+      position: relative;
+    }
+
+    > img {
+
+      @media (min-width: 769px) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+.image-with-icon-icon img {
+  position: absolute;
+  height: 90px;
+  width: 90px;
+  margin-left: -45px;
+  margin-top: -45px;
+  top: 50%;
+  left: 50%;
+  display: block;
+  z-index: 1;
+  transition: opacity 0.4s ease-in-out;
+
+  @media (min-width: 769px) {
+    height: 130px;
+    width: 130px;
+    margin-left: -30%;
+    margin-top: -6%;
+  }
+
+  //&.shown {
+  &.active {
+    z-index: 2;
+  }
+
+  //&:not(.shown) {
+  &:not(.active) {
+    opacity: 0;
+  }
+}

@@ -3,3 +3,36 @@
   color: $color-grey;
   word-break: break-word;
 }
+
+.diagnostics {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px -10px 30px;
+  list-style: none;
+  padding: 0;
+
+  li {
+    width: 50%;
+    padding: 10px;
+    max-width: 160px;
+  }
+
+  h4 {
+    font-weight: normal;
+  }
+}
+
+.gray-bg {
+  background: $color-grey-lg;
+  padding: 40px 0;
+
+  @media (min-width: 769px) {
+    padding: 55px 0;
+  }
+
+  .legal-notice-section {
+    color: $color-gray;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}

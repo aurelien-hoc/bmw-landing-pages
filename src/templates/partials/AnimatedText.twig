@@ -1,0 +1,7 @@
+{% macro render(data) %}
+<section id="{{ data.section_id }}" class="section-black round-white at-inner at-top nm">
+    <div class="container">
+        <div class="animated-text fs-xxl {{ data.type }}">{{ data.content|raw }}</div>
+    </div>
+</section>
+{% endmacro %}

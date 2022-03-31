@@ -8,13 +8,28 @@
     {% endif %}
 <section id="{{ data.section_id }}">
     <div class="container">
-        <div class="view360">
-            <h2>
-                <img width="50" height="50" src="{{ data.icon_src }}" alt="{{ data.icon_alt }}">
+        <div class="view360 {% if data.mode_xl %} mode-xl{% endif %}">
+            <h2{% if data.mode_xl %} class="f-xl"{% endif %}>
+                {% if not data.mode_xl %}<img width="50" height="50" src="{{ data.icon_src }}" alt="{{ data.icon_alt }}">{% endif %}
                 {{ data.title }}
             </h2>
-            <p>{{ data.intro_text }}</p>
+            {% if data.subtitle %}<p class="f-xl-subtitle">{{ data.subtitle }}</p>{% endif %}
+            {% if data.intro_text %}<p>{{ data.intro_text }}</p>{% endif %}
             <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+
+            <div class="wrapper-tabs-360">
+
+            {% if data.view360_2 %}
+                <div class="view360-switchable-control">
+                    <div class="container">
+                        <div class="view360-switchable-button" style="--word-1-length: {{ data.view360_2.button_1_length }}; --word-2-length: {{ data.view360_2.button_2_length }};">
+                            <button class="active" data-index="1" style="--word-length: {{ data.view360_2.button_1_length }};">{{ data.view360_2.word_1 }}</button>
+                            <button class="" data-index="2" style="--word-length: {{ data.view360_2.button_2_length }};">{{ data.view360_2.word_2 }}</button>
+                            <span class="view360-bg"></span>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
 
             {% if numberOfTabs >= 2 %}
                 <ul class="tabs-360">
@@ -22,7 +37,7 @@
             {% endif %}
                         <div class="wrapper-360">
                             <div>
-                                <div class="cloudimage-360"
+                                <div class="cloudimage-360 active first-360"
                                      data-folder="{{ data.view360.folder }}"
                                      data-filename="{{ data.view360.filename }}"
                                      data-amount="{{ data.view360.number_of_images }}"
@@ -31,6 +46,19 @@
                                 ></div>
                             </div>
                         </div>
+                        {% if data.view360_2 %}
+                        <div class="wrapper-360 second-360">
+                            <div>
+                                <div class="cloudimage-360"
+                                     data-folder="{{ data.view360_2.folder }}"
+                                     data-filename="{{ data.view360_2.filename }}"
+                                     data-amount="{{ data.view360_2.number_of_images }}"
+                                     data-bottom-circle
+                                     data-spin-reverse
+                                ></div>
+                            </div>
+                        </div>
+                        {% endif %}
 
                 {% if numberOfTabs >= 2 %}
                     </li>
@@ -45,6 +73,8 @@
                     <li><button data-target="tab-outside" class="active">{% include './InlineSvgs/CarIcon.twig' %}Extérieur</button></li>
                     <li><button data-target="tab-inside">{% include './InlineSvgs/CarSeatIcon.twig' %}Intérieur</button></li>
                 </ul>
+
+            </div>
             {% endif %}
         </div>
     </div>

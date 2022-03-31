@@ -1,0 +1,420 @@
+.grid-with-poppins-section {
+  padding: 50px 0;
+
+  @media (min-width: 1240px) {
+    padding: 70px 0;
+  }
+
+  h2 {
+    margin: 0;
+
+    @media (max-width: 768px) {
+      margin: 0 0 40px;
+    }
+  }
+
+  .glide__slide {
+    overflow: hidden;
+  }
+
+  .glide__track {
+    transition: height 0.4s ease-in-out;
+  }
+
+  .glide__arrows {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 0;
+    width: calc(100% + 36px);
+    left: -18px;
+    position: absolute;
+
+    @media (max-width: 768px) {
+      padding: 0 20px;
+      bottom: 30%;
+    }
+
+    @media (min-width: 769px) {
+      top: 50%;
+    }
+  }
+
+  .glide__arrow {
+    left: auto;
+    right: auto;
+    top: auto;
+    position: static;
+    padding: 5px 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+.grid-with-poppins {
+  transition: all 0.4s ease-in-out;
+  overflow: hidden;
+}
+
+.grid-with-poppins-grid {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @media (min-width: 769px) {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: 62vw;
+    margin: 0 -18px;
+  }
+
+  @media (min-width: 1240px) {
+    height: 750px;
+  }
+}
+
+.grid-with-poppins-block {
+  margin: 0 0 10px;
+
+  @media (max-width: 768px) {
+    //margin: 0 0 10px;
+  }
+
+  @media (min-width: 769px) {
+    width: 25%;
+    padding: 0 18px;
+  }
+}
+
+.grid-with-poppins-inner {
+}
+
+.grid-with-poppins-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+
+  img {
+    width: 100%;
+
+    @media (min-width: 769px) {
+      transition: transform 0.2s linear;
+      transform-origin: center;
+    }
+
+    &.mobile {
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+
+    &.desktop {
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+
+  .grid-with-poppins-btn:hover &,
+  .grid-with-poppins-btn:focus & {
+
+    img {
+
+      @media (min-width: 769px) {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+.grid-with-poppins-btn {
+  background: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  h3 {
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 400;
+    padding-left: 15px;
+    position: relative;
+
+    &::before {
+      content: '';
+      display: block;
+      background: $color-white;
+      height: 1px;
+      width: 10px;
+      position: absolute;
+      top: 6px;
+      left: 0;
+    }
+  }
+
+  * {
+    pointer-events: none;
+  }
+}
+
+.grid-with-poppins-poppin {
+
+  .container {
+    padding-bottom: 60px;
+
+    @media (max-width: 768px) {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    @media (min-width: 769px) {
+      padding-bottom: 80px;
+    }
+  }
+}
+
+.grid-with-poppins-poppin-container {
+  //position: fixed;
+  //top: calc(var(--scroll-y) - var(--iframe-offset-top));
+  //left: 0;
+  //width: 100%;
+  //height: calc(var(--window-height));
+  //overflow-y: auto;
+  z-index: 3;
+  background: $color-white;
+  height: 0;
+  transition: all 0.4s ease-in-out;
+  overflow: hidden;
+  margin-top: -50px;
+  margin-bottom: 50px;
+
+  @media (min-width: 769px) {
+    margin-top: -70px;
+    margin-bottom: 70px;
+  }
+
+  //&:not(.poppin-open) {
+  //  display: none;
+  //}
+}
+
+.poppin-list {
+  margin: 0;
+  list-style: none;
+
+  @media (min-width: 769px) {
+  }
+}
+
+.poppin-list-item {
+  display: flex;
+  flex-direction: column;
+
+  //&:not(.open) {
+  //  display: none;
+  //}
+
+  &.vertical {
+
+    @media (min-width: 769px) {
+      flex-direction: row;
+    }
+  }
+}
+
+.poppin-close {
+  background: $color-black;
+  width: 100%;
+  height: 52px;
+  color: $color-white;
+  text-align: center;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  position: sticky;
+  top: 0;
+
+  svg {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    margin: 0 8px 0 0;
+  }
+}
+
+.poppin-list-item-content {
+  padding-top: 15px;
+  color: $color-black;
+
+  @media (min-width: 769px) {
+    min-height: calc(100% - 52px);
+  }
+
+  @media (max-width: 768px) {
+    padding: 15px 25px 45px;
+  }
+
+  .horizontal & {
+
+    @media (min-width: 769px) {
+    }
+  }
+
+  .vertical & {
+
+    @media (min-width: 769px) {
+      padding-top: 70px;
+    }
+  }
+
+  h3 {
+    font-size: 30px;
+    line-height: 1.37;
+    font-weight: 700;
+    margin: 0 0 15px;
+
+    @media (min-width: 769px) {
+      font-size: 66px;
+      margin: 0 0 45px;
+      line-height: 0.9;
+    }
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    color: #2a2a2a;
+    margin: 0 0 20px;
+
+    @media (min-width: 769px) {
+      font-size: 18px;
+      margin: 0 0 35px;
+    }
+  }
+
+  .button-center {
+
+    @media (min-width: 769px) {
+      width: 255px;
+    }
+
+    &:not(:last-child) {
+
+      @media (max-width: 768px) {
+        margin: 0 auto 25px;
+      }
+
+      @media (min-width: 769px) {
+        margin: 0 50px 0 0;
+      }
+    }
+  }
+}
+
+.poppin-list-image {
+
+  .horizontal & {
+
+    @media (min-width: 769px) {
+      margin-bottom: 25px;
+    }
+  }
+
+  .vertical & {
+
+    @media (min-width: 769px) {
+      flex-shrink: 0;
+      width: 40%;
+      margin-right: 6%;
+    }
+  }
+
+  img {
+    width: 100%;
+
+    &.mobile {
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+
+    &.desktop {
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+}
+
+.poppin-list-item-buttons {
+
+  @media (min-width: 769px) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .button-block {
+
+    &:first-child {
+
+      @media (min-width: 769px) {
+        margin-bottom: 30px;
+      }
+    }
+  }
+}
+
+.grid-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  //transition: background 1s ease-in-out;
+  //background: linear-gradient(to top, $color-black-af 0%, $color-black-af 0%, transparent 0%, transparent 100%);
+
+  div {
+    background: $color-black-af;
+    pointer-events: all;
+    position: absolute;
+    top: 100%;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transition: all 0.5s ease-in-out;
+  }
+
+  &.lock-animation {
+
+    div {
+      transition: none;
+    }
+  }
+
+  &.mask-in {
+    //background: linear-gradient(to top, $color-black-af 100%, $color-black-af 100%, transparent 100%, transparent 100%);
+
+    div {
+      top: 0;
+    }
+  }
+
+  &.mask-out {
+
+    div {
+      bottom: 100%;
+    }
+  }
+}

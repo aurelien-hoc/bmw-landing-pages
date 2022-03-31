@@ -1,0 +1,85 @@
+.animated-text {
+  text-align: center;
+  padding: 80px 0;
+
+  @media (min-width: 1240px) {
+    padding: 100px 0;
+  }
+
+  h2,
+  p {
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  h2 {
+    font-weight: 700;
+  }
+
+  p {
+    font-weight: 100;
+  }
+
+  span {
+
+    &:empty {
+      width: 1em;
+    }
+  }
+
+  sup {
+    font-size: 20%;
+    position: relative;
+    top: -17px;
+  }
+}
+
+.fs-xxl {
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 5.8vw;
+  }
+
+  @media (max-width: 630px) {
+    font-size: 5.5vw;
+  }
+
+  @media (min-width: 769px) {
+    font-size: 5.9vw;
+  }
+
+  @media (min-width: 1240px) {
+    font-size: 75px;
+  }
+}
+
+.letter-by-letter {
+
+  .line {
+    display: block;
+    line-height: 0.9;
+    overflow: hidden;
+    margin: 0 0 30px;
+
+    @media (min-width: 769px) {
+      margin: 0 0 55px;
+    }
+
+    > * {
+      display: inline-block;
+      //transition: opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+      //transform: translateY(100%);
+      //opacity: 0;
+
+      //&.triggered {
+      //  transform: translateY(0%);
+      //  opacity: 1;
+      //}
+    }
+  }
+
+  > *:last-child > *:last-child {
+    margin: 0;
+  }
+}

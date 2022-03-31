@@ -39,6 +39,11 @@
     }
   }
 
+  .f-xl-subtitle {
+    width: 100%;
+    text-align: center;
+  }
+
   .button-block {
 
     @media (min-width: 769px) {
@@ -49,6 +54,31 @@
     @media (max-width: 768px) {
       order: 4;
     }
+  }
+
+  &.mode-xl {
+    position: relative;
+
+    h2 {
+      text-align: center;
+    }
+
+    .button-block {
+      margin: 0 auto;
+
+      @media (max-width: 768px) {
+        order: 6;
+      }
+    }
+  }
+}
+
+.cloudimage-360 {
+
+  &:not(.active) {
+    //display: none;
+    visibility:hidden;
+    max-height: 0;
   }
 }
 
@@ -75,6 +105,10 @@
     order: 3;
     border-bottom: 1px solid $color-grey-lg;
   }
+
+  .mode-xl & {
+    border-top: 0;
+  }
 }
 
 .tabs-360 {
@@ -82,6 +116,13 @@
   list-style: none;
   padding: 0;
   margin: 0;
+
+  .mode-xl & {
+
+    @media (min-width: 769px) {
+      margin-top: 10px;
+    }
+  }
 }
 
 .tab-360 {
@@ -161,6 +202,137 @@
       @media (max-width: 768px) {
         width: 20px;
       }
+    }
+  }
+}
+
+.wrapper-tabs-360 {
+  width: 100%;
+
+  @media (max-width: 768px) {
+    position: relative;
+  }
+
+  .mode-xl & {
+
+    @media (max-width: 768px) {
+      order: 5;
+    }
+  }
+}
+
+.view360-switchable-control {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 3;
+  top: -15px;
+
+  @media (min-width: 769px) {
+    top: 103px;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+
+    @media (min-width: 769px) {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.view360-switchable-button {
+  height: 30px;
+  background: rgba(10, 9, 9, 0.82);
+  border-radius: 13.5px;
+  pointer-events: all;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 769px) {
+    flex-direction: column;
+    align-items: flex-end;
+    height: 48px;
+    width: 21px;
+  }
+
+  button {
+    color: $color-white;
+    border: 0;
+    background: 0;
+    height: 100%;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+    text-transform: uppercase;
+    font-weight: 300;
+    width: var(--word-length);
+    text-align: center;
+    white-space: nowrap;
+
+    @media (min-width: 769px) {
+      padding-right: 36px;
+      color: $color-black;
+    }
+
+    &.active {
+      font-weight: 700;
+
+      + .view360-bg::after {
+
+        @media (min-width: 769px) {
+          top: 30px;
+        }
+      }
+    }
+
+    &:not(.active) {
+      cursor: pointer;
+    }
+  }
+}
+
+.view360-bg {
+  background: $color-blue;
+  display: block;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  border-radius: 13.5px;
+  left: 0;
+  height: 100%;
+  width: var(--word-1-length);
+  transition: left 0.5s ease-in-out, width 0.3s ease-in-out;
+
+  @media (min-width: 769px) {
+    width: 100% !important;
+    left: 0 !important;
+  }
+
+  .active + & {
+
+    @media (max-width: 768px) {
+      left: var(--word-1-length);
+      width: var(--word-2-length);
+    }
+  }
+
+  &::after {
+
+    @media (min-width: 769px) {
+      content: '';
+      background: $color-white;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: block;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      transition: top 0.4s ease-in-out;
     }
   }
 }

@@ -1,0 +1,355 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {#    {% set data = {#}
+    {#        'content': '<p>Bénéficiez de toute la technologie et du confort BMW <a href="#" target="_parent">à partir de 295 €/mois<sup>(1)</sup></a></p>',#}
+    {#    }%}#}
+    {#    {% import 'partials/TopRibbon.twig' as TopRibbon %}#}
+    {#    {{ TopRibbon.render(data) }}#}
+
+    {% set data = {
+        'section_id': 'active-2-tourer',
+        'title': "La Nouvelle BMW Série 2 Active Tourer.",
+        'subtitle': "Le nouveau crossover compact familial.",
+        'subtitle_2': "En version Hybride Rechargeable, parcourez jusqu'à 80 km en 100% électrique.",
+        'logo': 'img/u06/u06-the-active-2-tourer.png',
+        'banner_1_desktop': 'img/u06/u06-banner-01-desktop.jpg',
+        'banner_1_mobile': 'img/u06/u06-banner-01-mobile.jpg',
+        'banner_1_alt': 'BMW u06 Hybride Rechargeable',
+        'banner_2_desktop': 'img/u06/u06-banner-02-desktop.jpg',
+        'banner_2_mobile': 'img/u06/u06-banner-02-mobile.jpg',
+        'banner_2_alt': 'BMW u06 Thermique',
+        'button_1_text': 'Hybride Rechargeable',
+        'button_2_text': 'Thermique',
+        'button_1_length': '207px',
+        'button_2_length': '118px',
+        'TDA_text': 'Réservez votre essai',
+        'TDA_title': 'Réservez votre essai',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+        'KMI_text': 'Demandez une offre',
+        'KMI_title': 'Demandez une offre',
+        'KMI_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+    }%}
+    {% import 'partials/BannerSwitchable.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'menu_links' : [
+            {
+                'text': 'En détails',
+                'id_nav': 'details',
+            },
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'view-360',
+            },
+            {
+                'text': 'Notre offre',
+                'id_nav': 'offer',
+            },
+            {
+                'text': 'Pour les pros',
+                'id_nav': 'professionnals',
+            },
+            {
+                'text': 'Classes énergétiques',
+                'href': 'https://www.bmw.fr/fr/gamme-bmw/classes-energetiques-bmw.html#serie2-active-tourer',
+                'external': true,
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'details',
+        'unique_id': 1,
+        'title': 'Dans les moindres détails.',
+        'grid' : [
+            {
+                'img_src': 'img/u06/u06-grid-1.jpg',
+                'img_src_mobile': 'img/u06/u06-grid-1-mobile.jpg',
+                'img_alt': 'Disponible en version Hybride Rechargeable',
+                'title': 'Disponible en version Hybride Rechargeable.',
+                'poppin_image_desktop': "img/u06/u06-grid-1-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-1-poppin-mobile.jpg",
+                'poppin_image_format': "vertical",
+                'text': "La BMW Série 2 Active Tourer Hybride Rechargeable bénéficie de la toute dernière technologie BMW eDrive de 5e génération vous permettant de parcourir jusqu'à 80 km en mode 100% électrique. Avec le mode de conduite HYBRID, vous profitez d'une expérience de conduite dynamique avec une puissance combinée allant jusqu'à 326 ch.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-2.jpg',
+                'img_src_mobile': 'img/u06/u06-grid-2-mobile.jpg',
+                'img_alt': 'Position de conduite surélevée',
+                'title': 'Position de conduite surélevée.',
+                'poppin_image_desktop': "img/u06/u06-grid-2-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-2-poppin-mobile.jpg",
+                'poppin_image_format': "vertical",
+                'text': "Dominez la route grâce à la position de conduite surélevée proche des SUV BMW. Profitez également de multiples possibilités de réglages du siège de série tels que le réglage longitudinal, le réglage de la hauteur mais aussi l'inclinaison du dossier et de l'appuie-tête. En option, votre confort est maximal grâce aux sièges actifs avec soutien lombaire et fonction massage.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-3.png',
+                'img_src_mobile': 'img/u06/u06-grid-3-mobile.jpg',
+                'img_alt': 'My BMW App',
+                'title': 'My BMW App.',
+                'poppin_image_desktop': "img/u06/u06-grid-3-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-3-poppin-mobile.jpg",
+                'poppin_image_format': "vertical",
+                'text': "Restez connecté à votre BMW grâce à My BMW App. L'application vous permet de planifier vos trajets et d'envoyer directement votre destination à votre voiture depuis votre canapé. Vous pouvez également contrôler à distance l'autonomie restante, climatiser ou préchauffer l'habitacle, verrouiller/déverrouiller les portières et bien plus encore.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-4.png',
+                'img_src_mobile': 'img/u06/u06-grid-4-mobile.jpg',
+                'img_alt': 'Drive Assist Pro',
+                'title': "Le système d'aide à la conduite Drive Assist Pro.",
+                'subtitle': ' *Pilotage semi automatique | Disponible sur la version Thermique & Hybride Rechargeable',
+                'poppin_image_desktop': "img/u06/u06-grid-4-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-4-poppin-mobile.jpg",
+                'poppin_image_format': "vertical",
+                'text': "L'assistant de pilotage semi-automatique Drive Assist Pro vous aide rester serein dans toutes les situations de conduite, y compris dans les embouteillages. Il maintient les distances de sécurité et réagit en un éclair en cas de danger grâce à ses nombreuses technologies de pointe : régulateur de vitesse actif ACC+ avec fonction Stop&Go, avertisseur de risque de collision, système de freinage automatique…",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-5.png',
+                'img_src_mobile': 'img/u06/u06-grid-5-mobile.png',
+                'img_alt': "Jusqu'à 1 455 litres de chargement",
+                'title': "Jusqu'à 1 455 litres de chargement.",
+                'poppin_image_desktop': "img/u06/u06-grid-5-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-5-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'text': "La modularité et la grande capacité de chargement allant jusqu'à 1 455 litres une fois les sièges rabattus font de la Nouvelle BMW Série 2 Active Tourer un allié idéal pour les vacances. En ajoutant les accessoires d'origine BMW tels que le porte-vélos arrière et le coffre de toit, vous êtes bien équipé et fin prêt à sillonner les routes pour de nouvelles aventures.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-6.png',
+                'img_src_mobile': 'img/u06/u06-grid-6-mobile.jpg',
+                'img_alt': 'Affichage tête haute en réalité augmentée',
+                'title': 'Affichage tête haute en réalité augmentée.',
+                'poppin_image_desktop': "img/u06/u06-grid-6-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-6-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'text': "Avec l'affichage tête haute HUD, vous restez concentré sur la circulation tout en obtenant les informations relatives à votre trajet projetées en couleurs dans votre champ de vision direct. Par exemple, vous savez à tout moment quelle route emprunter, les limitations de vitesse ainsi que votre vitesse instantanée et êtes averti des risques de collision en temps réel.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+            {
+                'img_src': 'img/u06/u06-grid-7.png',
+                'img_src_mobile': 'img/u06/u06-grid-7-mobile.png',
+                'img_alt': 'Design revisité',
+                'title': 'Design revisité.',
+                'poppin_image_desktop': "img/u06/u06-grid-7-poppin.jpg",
+                'poppin_image_mobile': "img/u06/u06-grid-7-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'text': "La calandre affirmée et le design résolument sportif de la BMW Série 2 Active Tourer en font un véhicule à l'allure remarquable. Les poignées de portes affleurantes intégrées soulignent la pureté de son design. Les vitres latérales, leur graphisme élancé et la précision des lignes confèrent à sa silhouette un contour empreint de dynamisme.",
+                'BLUE_CTA_text': 'Profitez de cette offre',
+                'BLUE_CTA_title': 'Profitez de cette offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+            },
+        ]
+    }%}
+    {% import 'partials/GridWithPoppins.twig' as GridWithPoppins %}
+    {{ GridWithPoppins.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'section_id': 'view-360',
+        'title': 'La vue 360°',
+        'subtitle': '',
+        'mode_xl': true,
+        'icon_src': 'img/icon-360.svg',
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle u06',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/U06',
+        'view360' : {
+            'folder': 'img/u06/360/',
+            'filename': 'u06-02-a{index}.png',
+            'number_of_images': 36,
+            'interior': 'img/u06/u06-02-panoramique-interieur.jpg'
+        },
+        'view360_2_backup' : {
+            'folder': 'img/u06/360/',
+            'filename': 'u06-a{index}.png',
+            'number_of_images': 36,
+            'word_1': 'Hybride rechargeable',
+            'word_2': 'Thermique',
+            'button_1_length': '207px',
+            'button_2_length': '118px',
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'offer',
+        'type': 'letter-by-letter',
+        'content': '<h2><span class="line"><span>La</span><span>&nbsp;</span><span>Nouvelle</span><span>&nbsp;</span><span>BMW</span></span><span class="line"><span>Série</span><span>&nbsp;</span><span>2</span><span>&nbsp;</span><span>Active</span><span>&nbsp;</span><span>Tourer</span><span>.</span></span></h2><p><span class="line"><span>Dès</span><span>&nbsp;</span><span>295€/mois<sup><span>(</span><span>1</span><span>)</span></sup></span></span></p>',
+    }%}
+    {% import 'partials/AnimatedText.twig' as AnimatedTextSection %}
+    {{ AnimatedTextSection.render(data) }}
+
+    {% set data = {
+        'title': 'BMW Série 2 Active Tourer',
+        'subtitle': 'Dès 295€/mois<sup>(1)</sup>',
+        'bonus': '+ Entretien <br> + extension de garantie inclus',
+        'text': 'Optez pour la sérénité en louant votre BMW Série 2 Active Tourer dès 295 €/mois sur 36 mois et pour 30 000 km. Par exemple, pour une BMW 218i Active Tourer, vous versez 36 loyers de 295 €/mois avec majoration du premier loyer de 2 936 €.',
+        'video_src': 'img/u06/u06-rewind.mp4',
+        'video_src_mobile': 'img/u06/u06-rewind-mobile-2.mp4',
+        'BLUE_CTA_text': 'Profitez de cette offre',
+        'BLUE_CTA_title': 'Profitez de cette offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'mode_image': true,
+        'img_src_desktop': 'img/u06/u06-offre.jpg',
+        'img_src_mobile': 'img/u06/u06-offre-mobile.jpg',
+        'img_alt': 'BMW u06 - Offre',
+    }%}
+    {% import 'partials/ScrollableVideo.twig' as ScrollableVideo %}
+    {{ ScrollableVideo.render(data) }}
+
+    {% set data = {
+        'section_id': 'professionnals',
+        'title': 'Pour les professionnels.',
+        'subtitle': 'Valable uniquement pour la version hybride rechargeable',
+        'img_src_desktop': 'img/u06/u06-pro-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-pro-mobile.jpg',
+        'img_alt': 'Pour les professionnels',
+        'GRAY_CTA_text': 'Contactez-nous',
+        'GRAY_CTA_title': 'Contactez-nous',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demande-de-contact.html?product=U06-ST&activite=VAE',
+        'focus_list': [
+            {
+                'title': "Exonération de la taxe d'immatriculation.",
+                'text': "Vous ne payez pas de taxe d'immatriculation en France et dans de nombreux pays européens, si votre véhicule est utilisé uniquement à des fins professionnelles.",
+                'icon_src': 'img/icon-chat-cs.svg',
+                'icon_alt': "Exonération de la taxe d'immatriculation",
+            },
+            {
+                'title': "TVA récupérable à 100% sur l'électricité.",
+                'text': "La Nouvelle BMW Active Tourer est un véhicule électrique hybride rechargeable, qui vous permet de profiter de la TVA récupérable à 100% sur l'électricité pour les entreprises.",
+                'icon_src': 'img/icon-chat-gas.svg',
+                'icon_alt': "TVA récupérable",
+            },
+            {
+                'title': "Abattement sur les avantages en nature.",
+                'text': "Un professionnel peut bénéficier d'un abattement sur les avantages en nature pour l'achat d'un véhicule éligible.",
+                'icon_src': 'img/icon-chat-price.svg',
+                'icon_alt': "Avantages",
+            },
+        ]
+    }%}
+    {% import 'partials/TextsFocusOnScroll.twig' as TextsFocusOnScroll %}
+    {{ TextsFocusOnScroll.render(data) }}
+
+    {% set data = {
+        'title': 'Prêt à vivre de nouvelles<br> émotions de conduite ?',
+        'img_src_desktop': 'img/u06/u06-background-cta.jpg',
+        'img_src_mobile': 'img/u06/u06-background-cta-mobile.jpg',
+        'img_alt': 'BMW u06 - Avant',
+        'BLUE_CTA_text': 'Profitez de cette offre',
+        'BLUE_CTA_title': 'Profitez de cette offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'GRAY_CTA_text': 'Réservez votre essai',
+        'GRAY_CTA_title': 'Réservez votre essai',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+    }%}
+    {% import 'partials/BackgroundWithCta.twig' as BackgroundWithCta %}
+    {{ BackgroundWithCta.render(data) }}
+
+    {% set data = {
+        'type': 'gray-bg',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW Série 2 Active Tourer 218i',
+                'src': 'img/u06/bmw_serie_2_active_tourer_218i_cat_d_150.png',
+                'alt': 'Diagnostique énergie',
+            },
+            {
+                'title': 'BMW Série 2 Active Tourer 230e xDrive',
+                'src': 'img/u06/bmw_serie_2_active_tourer_230e xdrive_cat_a_30.png',
+                'alt': 'Diagnostique énergie'
+            }
+        ],
+        'html': "Consommation mixte combinée de la BMW Série 2 Active Tourer selon
+                motorisations : 4,8 à 6,6 l/100 km. Émissions de CO2 combinées : 125 à
+                150 g/km.<br><br>
+                Depuis le 1er septembre 2018, les véhicules légers neufs
+                sont réceptionnés en Europe sur la base de la procédure d'essai
+                harmonisée pour les véhicules légers (WLTP), procédure d'essai
+                permettant de mesurer la consommation de carburant et les émissions de
+                CO2, plus réaliste que la procédure NEDC précédemment utilisée. Les
+                valeurs indiquées s'appliquent à un véhicule en équipement de base en
+                Allemagne, les écarts tiennent compte des différences dans les dimensions
+                des jantes et des pneus choisis et de l’équipement en option
+                sélectionné.<br><br>
+                Les valeurs officielles de consommation et d'autonomie
+                électrique ont été déterminées selon la méthode de mesure prescrite et
+                correspondent au VO (UE) 715/2007. Indication dans la procédure WLTP de
+                toutes les options. Pour les véhicules nouvellement homologués depuis le
+                01/01/2021, les données officielles n’existent plus qu’après WLTP. Vous
+                trouverez de plus amples informations sur les méthodes de mesure NEFZ
+                et WLTP à l’adressewww.bmw.com/wltp.<br><br>
+                Les valeurs de consommation électrique sont données pour
+                une température ambiante et de batterie de 23 degrés sans activation
+                des consommateurs auxiliaires d’énergie électrique tels que chauffage de
+                siège, écrans, climatisation. La consommation individuelle peut varier
+                (profil de conduite, température, conditions ambiantes). La consommation
+                est basée sur le WLTP Best Case.<br><br>
+                Pour ces véhicules, le calcul des taxes et autres
+                redevances liées au véhicule et également basées sur les émissions de
+                CO2 pourra prendre pour référence d'autres valeurs que celles
+                mentionnées ici.<br><br>
+                Vous trouverez de plus amples informations sur les
+                méthodes de mesure WLTP et NEDC à l’adresse:
+                https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html<br><br>
+                Pour de plus amples renseignements sur la consommation
+                de carburant officielle et les émissions de CO2 des nouvelles voitures
+                particulières, veuillez consulter le guide pratique (intitulé «
+                Consommations conventionnelles de carburant et émissions de gaz
+                carbonique ») disponiblegratuitement dans tous les points de vente ou
+                auprès de l’ADEME (Agence de l’Environnement et de la Maîtrise de
+                l’Énergie), Éditions, 2 square Lafayette, BP 406, F-49004 Angers Cedex
+                01).<br><br>
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
+                RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
+                ¹ Exemple pour une BMW 218i Active Tourer. 36 loyers de 295 €/mois, et avec majoration du premier loyer de 3000 €. Location Longue Durée sur 36 mois et pour 30000km incluant Entretien** et extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier. Offre réservée aux particuliers pour toute commande d’une BMW 218i Active Tourer  dans les concessions BMW participantes jusqu'au 31/03/2022 et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation mixte combinée : 6,2 - 6,6 l/100 km. CO2 combinée : 140 - 150 g/km - Norme WLTP.   Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour ceux-ci (WLTP) de sorte que la mesure de la consommation de carburant et d’émissions de CO² est plus réaliste que celle de l’ex procédure NEDC.**Hors pièces d'usure.<br><br>
+                Modèle présenté : BMW 230xe Active Tourer M Sport avec options. 36 loyers de 685 €/mois et avec majoration du premier loyer de 4 500 €.<br><br>
+                Modèle présenté : BMW 218i Active Tourer Luxury avec options. 36 loyers de 365 €/mois et avec majoration du premier loyer de 3 300 €.",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}
