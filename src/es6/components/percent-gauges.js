@@ -32,7 +32,12 @@ export function initializePercentGauges() {
 
         checkGauges()
 
-        let targetWindow = inIframe() ? window.parent : window
+        let targetWindow
+        if ('parentIFrame' in window) {
+            targetWindow = parentIFrame
+        } else {
+            targetWindow = window
+        }
         targetWindow.addEventListener('resize', throttle(checkGauges, 300))
         targetWindow.addEventListener('scroll', throttle(checkGauges, 300))
 

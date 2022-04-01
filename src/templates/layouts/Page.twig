@@ -13,6 +13,36 @@
 
         <div id="go-to-footer"></div>
 
+        <script>
+          var parentScroll = 0,
+            parentWindowHeight = 0,
+            parentWindowWidth = 0,
+            parentDocumentWidth = 0,
+            parentDocumentHeight = 0,
+            iframeOffsetTop = 0;
+          window.iFrameResizer = {
+            targetOrigin: '*',
+            onReady: function() {
+              window.parentIFrame.getPageInfo(function(o) {
+                // console.log(o);
+                var scrollDistance = o.scrollTop;
+                iframeOffsetTop = o.offsetTop;
+                parentWindowHeight = o.windowHeight;
+                parentWindowWidth = o.windowWidth;
+                parentDocumentWidth = o.documentWidth;
+                parentDocumentHeight = o.documentHeight;
+
+                if ( scrollDistance < iframeOffsetTop ) {
+                  scrollDistance = iframeOffsetTop;
+                }
+                parentScroll = scrollDistance;
+                document.body.style.setProperty('--scroll-y', scrollDistance + 'px');
+                document.body.style.setProperty('--iframe-offset-top', iframeOffsetTop + 'px');
+                document.body.style.setProperty('--window-height', parentWindowHeight + 'px');
+              });
+            }
+          };
+        </script>
         {#<script src="js/vendor.js"></script>#}
         <script src="js/resizeGuest.js"></script>
         <script src="js/main.js"></script>
