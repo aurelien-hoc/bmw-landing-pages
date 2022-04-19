@@ -45,3 +45,29 @@
     background: $color-white;
   }
 }
+
+@mixin button-block-white-outline {
+  background: transparent;
+  color: $color-white !important;
+  border: 2px solid $color-white;
+
+  &:focus,
+  &:hover {
+    color: #8e8e8e !important;
+    background: transparent;
+    border: 2px solid #8e8e8e;
+  }
+}
+
+@mixin button-block-white-outline {
+  background: transparent;
+  color: $color-white !important;
+  border: 2px solid $color-white;
+
+  &:focus,
+  &:hover {
+    color: #8e8e8e !important;
+    background: transparent;
+    border: 2px solid #8e8e8e;
+  }
+}

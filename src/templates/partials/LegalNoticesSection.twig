@@ -8,7 +8,7 @@
                 {% endfor %}
             </ul>
         {% endif %}
-        <div class="legal-notice-section">
+        <div class="legal-notice-section" {% if data.text_color %} style="color: {{ data.text_color }};"{% endif %}>
             {{ data.html }}
         </div>
     </div>

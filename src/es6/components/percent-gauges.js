@@ -30,11 +30,20 @@ export function initializePercentGauges() {
             })
         }
 
-        checkGauges()
+        // checkGauges()
 
-        let targetWindow = inIframe() ? window.parent : window
-        targetWindow.addEventListener('resize', throttle(checkGauges, 300))
-        targetWindow.addEventListener('scroll', throttle(checkGauges, 300))
+        percentGauges.forEach(gauge => {
+            showGauge(gauge)
+        })
+
+        // let targetWindow
+        // if ('parentIFrame' in window) {
+        //     targetWindow = parentIFrame
+        // } else {
+        //     targetWindow = window
+        // }
+        // targetWindow.addEventListener('resize', throttle(checkGauges, 300))
+        // targetWindow.addEventListener('scroll', throttle(checkGauges, 300))
 
         percentGauges.forEach(gauge => {
 

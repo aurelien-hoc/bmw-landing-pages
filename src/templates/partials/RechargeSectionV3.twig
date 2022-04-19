@@ -1,0 +1,54 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="recharge-section-v3" style="--images-ratio: {{ data.images_ratio }};">
+                <h2>{{ data.title }}</h2>
+                <div class="recharge-switchable-control">
+                    <div class="banner-switchable-button" style="--mobile-button-length: {{ data.mobile_button_length }};">
+                        <button class="active" data-index="0">{{ data.button_1_text }}</button>
+                        <button class="" data-index="1">{{ data.button_2_text }}</button>
+                        <span class="switchable-bg"></span>
+                    </div>
+                </div>
+                <div class="switchable-recharge">
+                    {% for block in data.blocks %}
+                        <div class="switchable-recharge-block{% if loop.first %} active{% endif %}" id="recharge-{{ data.uid }}-block-{{ loop.index -1 }}">
+                            <div class="recharge-block">
+                                <div class="recharge-car">
+                                    <img width="280" height="329" src="{{ block.img_src }}" alt="{{ block.img_alt }}">
+                                </div>
+                                <ul class="recharge-list">
+                                    {% for item in block.list %}
+                                        <li class="recharge-list-switchable {% if loop.first %} active{% endif %}" data-index="{{ loop.index -1 }}">
+                                            <div class="list-gauge">
+                                                <figure>
+                                                    {% import './PercentGauge/PercentGauge.twig' as Gauge %}
+                                                    {{ Gauge.render(item.percent) }}
+                                                    <figcaption>{{ item.time }}</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="list-content">
+                                                <h4 class="icons-{{ item.icons }}">
+                                                    {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                    {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                    {% include './InlineSvgs/EnergyIcon.twig' %}
+                                                    {{ item.title }}
+                                                </h4>
+                                                <p>{{ item.text }}</p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% if data.button_url and data.button_title and data.button_text %}
+            <div class="button-center">
+                <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

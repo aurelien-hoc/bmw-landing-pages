@@ -8,10 +8,10 @@
             <ul class="usp-section">
                 {% for usp in data.usp_list %}
                     <li class="usp-holder">
-                        {% if data.with_navigation %}
+                        {% if data.with_navigation and not usp.no_link %}
                             <a target="_parent" class="usp{% if data.with_plus_icon %} has-plus-icon{% endif %}" href="#{{ usp.id_nav }}">
                         {% else %}
-                            <div class="usp">
+                            <div class="usp{% if usp.no_link %} plus-removed{% endif %}">
                         {% endif %}
                                 <img width="280" height="329" src="{{ usp.image_src }}" alt="{{ usp.image_alt }}">
                                 <div class="usp-content">
@@ -19,10 +19,10 @@
                                     <h3>{{ usp.title }}</h3>
                                     <p>{{ usp.text }}</p>
                                 </div>
-                                {% if data.with_plus_icon %}
+                                {% if data.with_plus_icon and not usp.no_link %}
                                     <span class="plus-icon"></span>
                                 {% endif %}
-                        {% if not data.with_navigation %}
+                        {% if not data.with_navigation or usp.no_link %}
                             </div>
                         {% else %}
                             </a>

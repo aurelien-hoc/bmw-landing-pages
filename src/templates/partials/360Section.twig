@@ -8,7 +8,7 @@
     {% endif %}
 <section id="{{ data.section_id }}">
     <div class="container">
-        <div class="view360 {% if data.mode_xl %} mode-xl{% endif %}">
+        <div class="view360{% if data.mode_xl %} mode-xl{% endif %}{% if data.version %} version-{{ data.version }}{% endif %}">
             <h2{% if data.mode_xl %} class="f-xl"{% endif %}>
                 {% if not data.mode_xl %}<img width="50" height="50" src="{{ data.icon_src }}" alt="{{ data.icon_alt }}">{% endif %}
                 {{ data.title }}

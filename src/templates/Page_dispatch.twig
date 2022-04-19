@@ -60,12 +60,12 @@
             {
                 'icon_name': 'BudgetIcon',
                 'title': 'Prix',
-                'text': 'Dès 585 € par mois <sup>(3)</sup>',
+                'text': 'Dès 645 € par mois <sup>(3)</sup>',
             },
         ],
         'BLUE_CTA_text': 'En savoir plus',
         'BLUE_CTA_title': 'En savoir plus',
-        'BLUE_CTA_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i4/2021/bmw-i4-landing-page.html',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i4/2021/bmw-i4-lp-042022.html',
         'GRAY_CTA_text': 'Demandez une offre',
         'GRAY_CTA_title': 'Demandez une offre',
         'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=G26E-GF',
@@ -100,12 +100,12 @@
             {
                 'icon_name': 'BudgetIcon',
                 'title': 'Prix',
-                'text': 'Dès 86 250 €',
+                'text': 'Dès 86 450 €',
             },
         ],
         'BLUE_CTA_text': 'En savoir plus',
         'BLUE_CTA_title': 'En savoir plus',
-        'BLUE_CTA_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/bmw-ix/2021/bmw-ix-landing-page.html',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/bmw-ix/2021/bmw-ix-lp-042022.html',
         'GRAY_CTA_text': 'Demandez une brochure',
         'GRAY_CTA_title': 'Demandez une brochure',
         'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=11CF',
@@ -147,58 +147,77 @@
     {{ QuestionLinksSection.render(data) }}
 
     {% set data = {
-        'html': "(1) Données provisoires ; mesurées selon le cycle d'essai WLTP
-                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de
-                la procédure d&#39;essai harmonisée pour les véhicules légers (WLTP), procédure d&#39;essai permettant de
-                mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC
-                précédemment utilisée.
-                L'autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du
-                conducteur, les conditions de circulation, les conditions climatiques, la topographie, l'état de la
-                batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par
-                conséquent diminuer ou augmenter soudainement et donc présenter des différences.
-                BMW i4 eDrive40 (1) :
-                Consommation électrique en kWh/100 km (cycle mixte) :19.1-16.1. Émissions de CO 2 en g/km (cycle
-                mixte) : 0
-                BMW i4 M50 (1) :
-                Consommation électrique en kWh/100 km (cycle mixte) :22.5-18 Émissions de CO 2 en g/km (cycle
-                mixte) : 0
-                Les données pour les véhicules identifiés par (1) sont provisoires.
-                Les indications concernant la consommation de carburant et d&#39;énergie électrique ainsi que les
-                émissions de CO 2 ont été déterminées selon la méthode de mesure réglementairement prescrite VO
-                (EU) 715/2007 dans sa version en vigueur. Les valeurs indiquées s&#39;appliquent à un véhicule en
-                équipement de base en en Allemagne, les écarts tiennent compte des différences dans les
-                dimensions des jantes et des pneus choisis et de l'équipement en option sélectionné.
-                Les valeurs se fondent déjà sur la nouvelle loi WLTP. Pour ces véhicules, le calcul des taxes et autres
-                redevances liées au véhicule et également basées sur les émissions de CO 2 pourra prendre pour
-                référence d&#39;autres valeurs que celles mentionnées ici.<br>
+        'text_color': '#000000',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW i4 M50',
+                'src': 'img/i4/i4-M50-A.png',
+                'alt': 'Diagnostique énergie M50'
+            },
+            {
+                'title': 'BMW iX xDrive50',
+                'src': 'img/iX/iX-xDrive50-A.png',
+                'alt': 'Diagnostique énergie xDrive50'
+            }
+        ],
+        'html': "(1) Données provisoires ; mesurées selon le cycle d’essai WLTP. Depuis le 1er septembre 2018,
+                les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai
+                harmonisée pour les véhicules légers (WLTP), procédure d'essai permettant de mesurer la consommation
+                de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée.
+                L'autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur,
+                les conditions de circulation, les conditions climatiques, la topographie, l'état de la batterie,
+                l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent
+                diminuer ou augmenter soudainement et donc présenter des différences. BMW i4 M50** :<br>
+                Consommation électrique en kWh/100 km (cycle mixte) :22.5-18 <br>
+                Émissions de CO2 en g/km (cycle mixte) : 0<br>
+                Les données pour les véhicules identifiés par ** sont provisoires.<br>
+                Les indications concernant la consommation de carburant et d'énergie électrique ainsi que
+                les émissions de CO 2 ont été déterminées selon la méthode de mesure réglementairement prescrite
+                VO (EU) 715/2007 dans sa version en vigueur. Les valeurs indiquées s'appliquent à un véhicule en
+                équipement de base en en Allemagne, les écarts tiennent compte des différences dans les dimensions
+                des jantes et des pneus choisis et de l'équipement en option sélectionné. Les valeurs se fondent
+                déjà sur la nouvelle loi WLTP.<br><br>
+
                 (2) Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute
-                puissance. La puissance de recharge maximale de la BMW i4 est de 205 kW en courant continu.<br>
-                (3) *Exemple pour une BMW i4 40. 36 loyers linéaires de 582,27 €/mois, et avec majoration du
-                premier loyer de 4769,83 €.<br>
-                Location Longue Durée sur 36 mois et pour 30000km incluant l&#39;extension de garantie. Offre réservée
-                aux particuliers pour toute commande d'une BMW i4 40 dans les concessions BMW participantes
-                jusqu&#39;au 31/12/2021 et sous réserve d&#39;acceptation par BMW Finance, SNC au capital de 87 000 000 €
-                - RCS Versailles 343 606 448, inscrit à l'ORIAS sous le n°07 008 883. Consommation mixte combinée :
-                ,0 l/100 km. CO2 combinée : 0 g/km - Norme WLTP. Depuis le 01/09/2018, les véhicules légers neufs
-                sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour ceux-ci (WLTP) de
-                sorte que la mesure de la consommation de carburant et d'émissions de CO² est plus réaliste que
-                celle de l'ex procédure NEDC.
-                Modèle Présenté : BMW i4 M50 avec options à 1 130 €/mois avec majoration du premier loyer de 7
-                900€ (bonus inclus de 2 000€).<br>
-                (4) données mesurées selon le cycle d'essai WLTP.
-                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de
-                la procédure d&#39;essai harmonisée pour les véhicules légers (WLTP), procédure d&#39;essai permettant de
-                mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC
-                précédemment utilisée.
-                L'autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du
-                conducteur, les conditions de circulation, les conditions climatiques, la topographie, l'état de la
-                batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par
-                conséquent diminuer ou augmenter soudainement et donc présenter des différences.
-                Consommation d&#39;énergie électrique de la BMW iX : 19,4 à 23 kWh/100 km. Autonomie en mode
-                électrique : 371 - 630 km. Autonomie en mode électrique en ville : 424 - 722 km.<br>
+                puissance. La puissance de recharge maximale de la BMW i4 est de 205 kW en courant continu.<br><br>
+
+                (3)  Exemple pour une BMW i4 40. 1er loyer de 5452.1 € et 35 loyers de 641.78 €.Après déduction du bonus
+                écologique de 1000 €, sous réserve d’éligibilité conformément au décret en vigueur.
+                Location Longue Durée sur 36 mois et pour 30000 km incluant l'extension de garantie.
+                Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de
+                votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour
+                toute commande d’une BMW i4 40 dans les concessions participantes avant le 30/06/2022 sous réserve
+                d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit
+                à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 16 kWh/km. Autonomie en cycle mixte :
+                590 km ; autonomie en ville : 686 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés
+                en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure
+                d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que
+                la procédure NEDC précédemment utilisée.<br>
+                Modèle Présenté : BMW i4 M50 M Performance avec options à 1 085 €/mois avec majoration
+                du premier loyer de 8 030 €.<br><br>
+
+                (4) Données mesurées selon le cycle d'essai WLTP. Depuis le 1er septembre 2018, les véhicules légers neufs
+                sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP),
+                procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste
+                que la procédure NEDC précédemment utilisée. L'autonomie électrique réelle dépend de nombreux facteurs tels
+                que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques,
+                la topographie, l'état de la batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou
+                du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.<br>
+                Consommation d'énergie électrique de la BMW iX : 19,4 à 23 kWh/100 km.<br>
+                Autonomie en mode électrique : 371 - 630 km.<br>
+                Autonomie en mode électrique en ville : 424 - 722 km.<br><br>
+
                 (5) Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute
                 puissance. La puissance de recharge maximale de la BMW iX eDrive 50 est de 200 kW en courant
-                continu.",
+                continu.<br><br>
+
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965 RCS Versailles - 5 rue des Hérons,
+                78180 Montigny-le-Bretonneux.<br><br>
+
+                <b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+				Pensez à covoiturer. <br>
+				Au quotidien, prenez les transports en commun.<br>
+				#SeDéplacerMoinsPolluer</b><br><br>",
     }%}
     {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
     {{ ProfessionalsSection.render(data) }}

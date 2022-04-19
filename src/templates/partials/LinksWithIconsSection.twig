@@ -1,0 +1,18 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <ul class="links-with-icons">
+                {% for block in data.blocks %}
+                    <li>
+                        <a href="{{ block.link }}" target="_parent">
+                            <div class="links-with-icons-img">
+                                <img loading="lazy" src="{{ block.icon_src }}" alt="{{ block.icon_alt }}" style="--icon-width: {{ block.icon_width }};">
+                            </div>
+                            <h3>{{ block.title }}</h3>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

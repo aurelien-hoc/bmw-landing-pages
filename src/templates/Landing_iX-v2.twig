@@ -1,0 +1,464 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'pull_background_on_mobile': true,
+        'background_position': 'left',
+        'title': 'BMW iX',
+        'subtitle': "L'EXIGENCE DANS LES<br>MOINDRES DÉTAILS.",
+        'logo': 'img/i-logo.svg',
+        'banner': 'img/iX/iX-v2-banner_section_bg.jpg',
+        'banner_mobile': 'img/iX/iX-banner_section_bg.jpg',
+        'banner_alt': 'BMW iX',
+        'TDA_text': "Demandez une brochure",
+        'TDA_title': 'Demandez une brochure',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=11CF',
+        'WHITE_BTN_TEXT': "Réservez votre essai",
+        'WHITE_BTN_TITLE': 'Réservez votre essai',
+        'WHITE_BTN_URL': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+    }%}
+    {% import 'partials/BannerSectionWithGradient.twig' as DispatchBannerSection %}
+    {{ DispatchBannerSection.render(data) }}
+
+    {% set data = {
+        'with_plus_icon': true,
+        'with_navigation': true,
+        'usp_list' : [
+            {
+                'image_src': 'img/iX/iX-usp_prix.jpg',
+                'image_alt': 'Tarif iX',
+                'icon_src': 'img/icon-budget.svg',
+                'icon_alt': 'Tarif',
+                'icon_size': 0.7,
+                'title': 'Tarif',
+                'text': 'Dès 86 450 €',
+                'id_nav': 'section-Tarif',
+                'no_link': true,
+            },
+            {
+                'image_src': 'img/iX/iX-usp_autonomie.jpg',
+                'image_alt': 'Autonomie iX',
+                'icon_src': 'img/icon-car.svg',
+                'icon_alt': 'Autonomie',
+                'icon_size': 0.8,
+                'title': 'Autonomie',
+                'text': "Jusqu'à 630 km<sup>(1)</sup><br>d'autonomie",
+                'id_nav': 'section-autonomie',
+            },
+            {
+                'image_src': 'img/iX/iX-v2-usp_recharge.jpg',
+                'image_alt': 'Recharge iX',
+                'icon_src': 'img/icon-energy.svg',
+                'icon_alt': 'Recharge',
+                'icon_size': 0.8,
+                'title': 'Recharge',
+                'text': "+100 km en<br>6 min <sup>(2)</sup>",
+                'id_nav': 'section-recharge',
+            },
+            {
+                'image_src': 'img/iX/iX-usp_recharge.jpg',
+                'image_alt': 'BMW Charging iX',
+                'icon_src': 'img/icon-recharge-light.svg',
+                'icon_alt': 'BMW Charging',
+                'icon_size': 1,
+                'title': 'BMW Charging',
+                'text': '+ de 28 000 bornes de recharge en France',
+                'id_nav': 'section-bmw-charging',
+            },
+        ]
+    }%}
+    {% import 'partials/UspSection.twig' as UspSection %}
+    {{ UspSection.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'section_id': 'section-vue-360',
+        'version': '2',
+        'title': 'VUE 360°.',
+        'icon_src': 'img/icon-360.svg',
+        'intro_text': "Visualiser et configurer votre BMW iX dès 86 450€.",
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle iX',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/I20/11CF/FSAMY,P0300,S01LF,S0230,S02PA,S02VB,S0330,S0413,S0428,S0494,S04T2,S04U9,S04V1,S0548,S05AC,S05AQ,S05AS,S05AV,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06NX,S0854,S0881,S08R9,S08S3,S08TF,S09T8,S0ZTX,S0ZWP/EI00256F,SE000001',
+        'view360' : {
+            'folder': 'img/iX/360/',
+            'filename': 'iX-a{index}.png',
+            'number_of_images': 36,
+            'interior': 'img/iX/BMW_iX_int_pano.jpg'
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-ionity',
+        'text_position': 'left',
+        'title': 'VOTRE RECHARGE SUR AUTOROUTE ILLIMITÉE SUR LE RÉSEAU IONITY.*',
+        'img_src': 'img/iX/BMW-iX-ionity.jpg',
+        'img_alt': 'Réseau Ionity',
+        'text': 'Rechargez sans limite votre BMW pendant 1 an sur autoroute sur l’ensemble des stations du réseau Ionity en France pour toute activation de votre compte BMW Charging.<br><br>Cette offre est valable pour toute BMW iX achetée neuve à compter du 1er avril 2022 auprès d’un concessionnaire du réseau BMW, sous réserve de la création d’un compte BMW Charging dans les 30 jours suivants la livraison de votre véhicule.',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': 'https://bmw-public-charging.com/web/bmw-fr',
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}
+
+    {% set data = {
+        'section_id': 'details',
+        'unique_id': 1,
+        'title': 'LES APERÇUS DU DESIGN DE LA BMW iX.',
+        'type_white': true,
+        'grid' : [
+            {
+                'img_src': 'img/iX/iX-grid-1.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-1-mobile.jpg',
+                'img_alt': 'Grand écran panoramique incurvé',
+                'title': 'Grand écran panoramique incurvé.',
+                'text': "Avec son grand écran panoramique incurvé BMW Curved Display, vivez une toute nouvelle expérience de conduite et de technologies avec le nouveau système d’exploitation OS8. Découvrez l'innovation de son affichage tête haute et sa navigation en réalité augmentée.",
+                'poppin_image_desktop': "img/iX/iX-grid-1-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-1-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'img_src': 'img/iX/iX-grid-2.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-2-mobile.jpg',
+                'img_alt': 'Matériaux naturels',
+                'title': "Matériaux naturels",
+                'text': "Découvrez la philosophie de la Nouvelle BMW iX 100% électrique : produite exclusivement à partir d'énergies renouvelables et de matériaux naturels ou recyclés, comme le cuir naturel Castanea tanné aux extraits de feuilles d'olivier.",
+                'poppin_image_desktop': "img/iX/iX-grid-2-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-2-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'img_src': 'img/iX/iX-grid-3.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-3-mobile.jpg',
+                'img_alt': 'Habitacle haute couture',
+                'title': 'Habitacle haute couture',
+                'text': "L'habitacle haute couture de la BMW iX est un lieu de détente unique. Toit panoramique auto-occultant, sièges Lounge et technologies discrètes... chaque équipement y est conçu pour apporter une sensation de confort unique à chacun des passagers.",
+                'poppin_image_desktop': "img/iX/iX-grid-3-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-3-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'img_src': 'img/iX/iX-grid-4.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-4-mobile.jpg',
+                'img_alt': "My BMW App",
+                'title': "My BMW App",
+                'text': "Facilitez l’usage quotidien de votre BMW iX avec My BMW App. Grâce à votre smartphone, contrôlez l’état de votre batterie, préchauffez ou climatisez l’habitacle à distance, utilisez les services connectés BMW et planifiez vos trajets depuis votre canapé.",
+                'poppin_image_desktop': "img/iX/iX-grid-4-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-4-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'img_src': 'img/iX/iX-grid-5.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-5-mobile.jpg',
+                'img_alt': 'Expérience sonore',
+                'title': 'Expérience sonore',
+                'text': "Vivez une expérience sonore exceptionnelle avec le système Hi-Fi Bowers & Wilkins Diamond Surround Sound. Avec ses 30 haut-parleurs, sa puissance de 1 615 watts et son système 4D, il vous restitue un son précis et détaillé, comme si vous étiez avec l'artiste en studio.",
+                'poppin_image_desktop': "img/iX/iX-grid-5-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-5-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'img_src': 'img/iX/iX-grid-6.jpg',
+                'img_src_mobile': 'img/iX/iX-grid-6-mobile.jpg',
+                'img_alt': 'Eco-responsable',
+                'title': 'Eco-responsable',
+                'text': "Produite exclusivement avec des énergies renouvelables et des matériaux éco-responsables rigoureusement sélectionnés, la BMW iX combine le plaisir de conduire avec la démarche circulaire de BMW Group.",
+                'poppin_image_desktop': "img/iX/iX-grid-6-poppin.jpg",
+                'poppin_image_mobile': "img/iX/iX-grid-6-poppin-mobile.jpg",
+                'poppin_image_format': "horizontal",
+                'BLUE_CTA_text': 'Demandez une offre',
+                'BLUE_CTA_title': 'Demandez une offre',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+                'GRAY_CTA_text': 'Réservez votre essai',
+                'GRAY_CTA_title': 'Réservez votre essai',
+                'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+        ]
+    }%}
+    {% import 'partials/GridWithPoppins.twig' as GridWithPoppins %}
+    {{ GridWithPoppins.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-autonomie',
+        'title': "Autonomie jusqu'à",
+        'speed': "<span>630 KM<sup>(1)</sup></span>",
+        'blocks_title': 'Quels sont les facteurs qui impactent mon autonomie ?',
+        'img_src': 'img/iX/iX-v2-autonomy.jpg',
+        'img_alt': 'BMW iX - Autonomie',
+        'type_carousel': true,
+        'align_center_on_desktop': true,
+        'BLUE_CTA_text': 'Configurez-la',
+        'BLUE_CTA_title': 'Configurer le modèle iX',
+        'BLUE_CTA_url': 'https://configure.bmw.fr/fr_FR/configure/I20/11CF/FSAMY,P0300,S01LF,S0230,S02PA,S02VB,S0330,S0413,S0428,S0494,S04T2,S04U9,S04V1,S0548,S05AC,S05AQ,S05AS,S05AV,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06NX,S0854,S0881,S08R9,S08S3,S08TF,S09T8,S0ZTX,S0ZWP/EI00256F,SE000001',
+        'blocks' : [
+            {
+                'icon_src': 'img/icon-gauge.svg',
+                'icon_alt': 'Style de conduite',
+                'title': 'Style de<br>conduite',
+                'text': "Comme sur un véhicule à propulsion conventionnelle, une conduite anticipative, fluide et détendue optimise l’autonomie de votre voiture électrique.",
+            },
+            {
+                'icon_src': 'img/icon-climate.svg',
+                'icon_alt': 'Conditions climatiques',
+                'title': 'Conditions<br>climatiques',
+                'text': "Les températures froides ou très chaudes influencent la performance de la batterie. Toutefois, les technologies qui équipent la BMW iX la rendent plus efficiente.",
+            },
+            {
+                'icon_src': 'img/icon-tire.svg',
+                'icon_alt': 'Équipements',
+                'title': 'Équipements',
+                'text': "Les équipements de confort comme le chauffage et la climatisation ont un impact direct sur l’autonomie. Restez modéré lors de leur utilisation.",
+            },
+        ]
+    }%}
+    {% import 'partials/AutonomySection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-recharge',
+        'uid': '01',
+        'title': 'TEMPS DE RECHARGE POUR RÉCUPÉRER UNE AUTONOMIE DE 100 KM.',
+        'button_1_text': 'BMW iX xDrive40',
+        'button_2_text': 'BMW iX xDrive50 / iX M60',
+        'blocks' : [
+            {
+                'img_src': 'img/iX/iX-v2-drive40-recharge.jpg',
+                'img_alt': 'Temps de recharge iX xDrive40',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '8 mn',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge sur autoroute sur une <strong>borne de recharge DC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute puissance. La puissance de recharge maximale de la BMW iX est de 205 kW en courant continu." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01h39',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge sur la voie publique sur une <strong> borne de recharge AC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant alternatif (AC). La puissance de recharge maximale de la BMW iX est de 11 kW en courant alternatif triphasé." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 1,
+                    'time': '02h28',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile sur une <strong> Wallbox </strong> (7,4 kW) <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une Wallbox de 7,4 kW en courant alternatif (AC)." class="info">En savoir plus</button>',
+                },
+            ]
+            },
+            {
+                'img_src': 'img/iX/iX-v2-drive50-recharge.jpg',
+                'img_alt': 'Temps de recharge iX xDrive50',
+                'list' : [
+                {
+                    'icons': 3,
+                    'time': '6 mn',
+                    'percent': 5,
+                    'title': 'Recharge très rapide',
+                    'text': 'Recharge sur autoroute sur une <strong>borne de recharge DC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant continu (DC) très haute puissance. La puissance de recharge maximale de la BMW iX est de 205 kW en courant continu." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 2,
+                    'time': '01h41',
+                    'percent': 68,
+                    'title': 'Recharge rapide',
+                    'text': 'Recharge sur la voie publique sur une <strong> borne de recharge AC </strong> <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une borne de recharge en courant alternatif (AC). La puissance de recharge maximale de la BMW iX est de 11 kW en courant alternatif triphasé." class="info">En savoir plus</button>',
+                },
+                {
+                    'icons': 1,
+                    'time': '02h31',
+                    'percent': 100,
+                    'title': 'Recharge normale',
+                    'text': 'Recharge à domicile sur une <strong> Wallbox </strong> (7,4 kW) <button title="En savoir plus" data-tooltip="Temps de recharge minimal sur une Wallbox de 7,4 kW en courant alternatif (AC)." class="info">En savoir plus</button>',
+                },
+            ]
+            },
+        ]
+    }%}
+    {% import 'partials/RechargeSectionV3.twig' as RechargeSectionV3 %}
+    {{ RechargeSectionV3.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-bmw-charging',
+        'background_position': 'right',
+        'banner': 'img/iX/iX-ionity.jpg',
+        'banner_mobile': 'img/iX/iX-ionity-mobile.jpg',
+        'banner_alt': 'BMW iX',
+        'TDA_text': 'En savoir plus',
+        'TDA_title': 'En savoir plus',
+        'TDA_url': 'https://bmw-public-charging.com/web/bmw-fr',
+        'html_content': "<h2>BMW Charging</h2><p>L’offre de recharge qui vous accompagne au quotidien.</p><h3>Une seule carte</h3><p>Avec votre carte personnelle BMW Charging, vous accédez à + de 30 000 bornes de recharge en France.</p><h3>Une seule application</h3><p>Localisez les bornes de recharge sur votre parcours et planifiez votre itinéraire en toute simplicité grâce à l’application dédiée.</p><h3>Un seul tarif</h3><p>BMW vous offre un an d'abonnement à l'offre Active pour recharger votre BMW iX sur toutes les bornes du réseau au même tarif.
+        (0,30 € / kWh ou 0,30 € / minutes).</p>",
+    }%}
+    {% import 'partials/BannerSectionWithGradient.twig' as DispatchBannerSection %}
+    {{ DispatchBannerSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'professionnals',
+        'title': 'POUR LES PROFESSIONNELS.',
+        'img_src_desktop': 'img/iX/iX-btb.jpg',
+        'img_src_mobile': 'img/iX/iX-btb.jpg',
+        'img_alt': 'Pour les professionnels',
+        'remove_icons': true,
+        'pull_image_on_mobile': true,
+        'GRAY_CTA_text': 'Contactez-nous',
+        'GRAY_CTA_title': 'Contactez-nous',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demande-de-contact.html?product=11CF&activite=VAE',
+        'focus_list': [
+            {
+                'title': "Exonération de la taxe d'immatriculation.",
+                'text': "Vous ne payez pas de taxe d'immatriculation en France et dans de nombreux pays européens, si votre véhicule est utilisé uniquement à des fins professionnelles.",
+                'icon_src': 'img/icon-chat-cs.svg',
+                'icon_alt': "Exonération de la taxe d'immatriculation",
+            },
+            {
+                'title': "TVA récupérable à 100% sur l'électricité.",
+                'text': "La Nouvelle BMW Active Tourer est un véhicule électrique hybride rechargeable, qui vous permet de profiter de la TVA récupérable à 100% sur l'électricité pour les entreprises.",
+                'icon_src': 'img/icon-chat-gas.svg',
+                'icon_alt': "TVA récupérable",
+            },
+            {
+                'title': "Abattement sur les avantages en nature.",
+                'text': "Un professionnel peut bénéficier d'un abattement sur les avantages en nature pour l'achat d'un véhicule éligible.",
+                'icon_src': 'img/icon-chat-price.svg',
+                'icon_alt': "Avantages",
+            },
+        ]
+    }%}
+    {% import 'partials/TextsFocusOnScroll.twig' as TextsFocusOnScroll %}
+    {{ TextsFocusOnScroll.render(data) }}
+
+    {% set data = {
+        'section_id': 'section-links',
+        'title': 'Pour aller plus loin.',
+        'blocks': [
+            {
+                'title': 'Configuration & Prix',
+                'icon_src': 'img/icon-car-front.svg',
+                'icon_alt': 'Configuration & prix BMW iX',
+                'icon_width': '28px',
+                'link': 'https://configure.bmw.fr/fr_FR/configure/I20/11CF/FSAMY,P0300,S01LN,S0230,S02PA,S02VB,S0413,S0428,S0494,S04T2,S04U9,S04V1,S0548,S05AC,S05AQ,S05AS,S05AV,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06NX,S0854,S0881,S08R9,S08S3,S08TF,S0ZTX,S0ZWP/EI00256F,SE000001',
+            },
+            {
+                'title': 'Demandez un essai',
+                'icon_src': 'img/icon-carwheel.svg',
+                'icon_alt': 'Demander un essai BMW iX',
+                'icon_width': '28px',
+                'link': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=11CF',
+            },
+            {
+                'title': 'Demandez votre brochure iX',
+                'icon_src': 'img/icon-book.svg',
+                'icon_alt': 'Brochure BMW iX',
+                'icon_width': '48px',
+                'link': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=11CF',
+            },
+            {
+                'title': 'Demandez une offre',
+                'icon_src': 'img/icon-cars.svg',
+                'icon_alt': 'Demander une offre BMW iX',
+                'icon_width': '38px',
+                'link': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=11CF',
+            }
+        ]
+    }%}
+    {% import 'partials/LinksWithIconsSection.twig' as LinksWithIconsSection %}
+    {{ LinksWithIconsSection.render(data) }}
+
+    {% set data = {
+        'text_color': '#000000',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW iX xDrive40',
+                'src': 'img/iX/iX-xDrive40-A.png',
+                'alt': 'Diagnostique énergie xDrive40',
+            },
+            {
+                'title': 'BMW iX xDrive50',
+                'src': 'img/iX/iX-xDrive50-A.png',
+                'alt': 'Diagnostique énergie xDrive50'
+            }
+        ],
+        'html': "(1) Données mesurées selon le cycle d'essai WLTP. Depuis le 1er septembre 2018, les véhicules légers neufs sont
+                réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP),
+                procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la
+                procédure NEDC précédemment utilisée. L'autonomie électrique réelle dépend de nombreux facteurs tels que le style
+                de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie,
+                l'état de la batterie, l'utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage,
+                et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.<br>
+                Consommation d'énergie électrique de la BMW iX : 19,4 à 23 kWh/100 km.<br>
+                Autonomie en mode électrique : 371 - 630 km.<br>
+                Autonomie en mode électrique en ville : 424 - 722 km.<br><br>
+
+                (2) Temps de recharge minimal sur une borne de recharge en courant continu (DC) très
+                haute puissance. La puissance de recharge maximale de la BMW iX eDrive 50 est de 200
+                kW en courant continu.<br><br>
+
+                (*) Recharge illimitée sur le réseau Ionity, exclusivement en France, à compter de la date
+                d’activation du Compte BMW Charging et ce pour une durée de 12 mois. Offre de BMW France,
+                SA au capital de 2 805 000 € - RCS Versailles 722 000 965, valable pour toute commande d’une
+                BMW i4, BMW iX, BMW iX3 ou BMW i7 neuve auprès d’un Concessionnaire participant du réseau BMW
+                en France, du 01/04/2022 au 31/12/2022, sous réserve de création d’un compte BMW Charging par
+                le client dans les 30 jours suivant la livraison du véhicule.<br>
+                L’offre est strictement réservée au conducteur principal du véhicule, identifié par son identifiant
+                BMW servant à l’activation du compte BMW Charging, et ayant renseigné une adresse e-mail auprès
+                de son Concessionnaire BMW. Dans un délai de 10 jours suivant la livraison de son véhicule
+                neuf le conducteur recevra un code voucher à son adresse e-mail. La présente offre deviendra
+                active à compter du moment où le conducteur saisira son code voucher à la rubrique
+                « bons cadeaux » de son compte BMW Charging.<br>
+                L’offre est réservée à la recharge exclusive du véhicule BMW dont le n° de châssis aura été renseigné
+                lors de la création du compte. La carte BMW Charging est personnelle et ne peut pas être prêtée à un
+                tiers, ni faire l’objet d’un usage commercial. Le bénéfice de l’offre n’est pas cessible ; il reste
+                attaché au porteur du compte et de la carte BMW Charging créé par le client. BMW France se réserve le
+                droit de procéder à tout contrôle afin de vérifier qu’aucune utilisation frauduleuse de la carte
+                BMW Charging n’a été opérée par le client. En cas d’une telle constatation, BMW France mettra un
+                terme au bénéfice de l’offre.<br><br>
+
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965 RCS Versailles - 5 rue des Hérons,
+                78180 Montigny-le-Bretonneux.<br><br>
+
+			   <b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+				Pensez à covoiturer. <br>
+				Au quotidien, prenez les transports en commun.<br>
+				#SeDéplacerMoinsPolluer</b>",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

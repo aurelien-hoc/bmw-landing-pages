@@ -23,6 +23,13 @@
     margin-top: 90px;
   }
 
+  .align-content-desktop & {
+
+    @media (min-width: 769px) {
+      margin-top: 0;
+    }
+  }
+
   h2 {
     text-transform: uppercase;
     margin: 0;
@@ -46,7 +53,9 @@
       }
 
       sup {
-        font-size: 55%;
+        font-size: 20%;
+        position: relative;
+        top: -20px;
       }
     }
   }
@@ -138,5 +147,233 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+}
+
+.glide.autonomy-glide {
+  margin: 0 -20px 65px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+    width: auto;
+  }
+
+  @media (min-width: 769px) {
+    cursor: auto;
+    margin: 0 -7px 30px;
+  }
+
+  .glide__track {
+
+    @media (min-width: 769px) {
+      overflow: visible;
+    }
+  }
+
+  .glide__slides {
+    flex-shrink: 0;
+
+    @media (min-width: 769px) {
+      touch-action: initial;
+      transform: translate3d(0px, 0px, 0px) !important;
+      overflow: visible;
+    }
+  }
+
+  .glide__slide {
+    height: auto;
+    min-height: 100%;
+
+    @media (max-width: 768px) {
+      padding: 0;
+    }
+
+    @media (min-width: 769px) {
+      user-select: initial;
+      padding: 0 7px;
+    }
+
+    .recharge-table-night & {
+
+      &:nth-child(1) {
+
+        @media (min-width: 769px) {
+          padding-left: 0;
+        }
+      }
+    }
+  }
+
+  .glide__arrow {
+    bottom: -40px;
+    top: auto;
+    color: $color-black;
+    transform: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    z-index: 3;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+
+    svg {
+      width: 27px;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+  }
+
+  .glide__arrow--left {
+    left: 20px;
+  }
+
+  .glide__arrow--right {
+    right: 20px;
+  }
+
+  .glide__bullets {
+    align-items: center;
+    height: 14px;
+    bottom: 77px;
+    left: 0;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    top: 100%;
+    margin-top: 20px;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .glide__bullet {
+    box-shadow: none;
+    border-color: #EDEDED;
+    background-color: #EDEDED;
+    height: 14px;
+    width: 14px;
+
+    &--active {
+      border-color: $color-blue;
+      background-color: $color-blue;
+    }
+  }
+}
+
+.glide.autonomy-glide {
+  margin: 0 -20px 65px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+    width: auto;
+  }
+
+  @media (min-width: 769px) {
+    cursor: auto;
+    margin: 0 -7px 30px;
+  }
+
+  .glide__track {
+
+    @media (min-width: 769px) {
+      overflow: visible;
+    }
+  }
+
+  .glide__slides {
+    flex-shrink: 0;
+
+    @media (min-width: 769px) {
+      touch-action: initial;
+      transform: translate3d(0px, 0px, 0px) !important;
+      overflow: visible;
+    }
+  }
+
+  .glide__slide {
+    height: auto;
+    min-height: 100%;
+
+    @media (max-width: 768px) {
+      padding: 0;
+    }
+
+    @media (min-width: 769px) {
+      user-select: initial;
+      padding: 0 7px;
+    }
+
+    .recharge-table-night & {
+
+      &:nth-child(1) {
+
+        @media (min-width: 769px) {
+          padding-left: 0;
+        }
+      }
+    }
+  }
+
+  .glide__arrow {
+    bottom: -40px;
+    top: auto;
+    color: $color-black;
+    transform: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    z-index: 3;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+
+    svg {
+      width: 27px;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+  }
+
+  .glide__arrow--left {
+    left: 20px;
+  }
+
+  .glide__arrow--right {
+    right: 20px;
+  }
+
+  .glide__bullets {
+    align-items: center;
+    height: 14px;
+    bottom: 77px;
+    left: 0;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    top: 100%;
+    margin-top: 20px;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .glide__bullet {
+    box-shadow: none;
+    border-color: #EDEDED;
+    background-color: #EDEDED;
+    height: 14px;
+    width: 14px;
+
+    &--active {
+      border-color: $color-blue;
+      background-color: $color-blue;
+    }
   }
 }

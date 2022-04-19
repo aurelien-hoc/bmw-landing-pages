@@ -9,4 +9,8 @@
   &.button-gray {
     @include button-block-gray;
   }
+
+  &.button-white-outline {
+    @include button-block-white-outline;
+  }
 }

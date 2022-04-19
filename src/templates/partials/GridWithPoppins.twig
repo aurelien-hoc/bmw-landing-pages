@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section id="{{ data.section_id }}" class="section-black grid-with-poppins-section round-black at-bottom">
+<section id="{{ data.section_id }}" class="grid-with-poppins-section{% if not data.type_white %} section-black round-black at-bottom{% endif %}{% if data.type_white %} type-white{% endif %}">
     {% if data.grid %}
     <div class="grid-with-poppins-poppin-container">
         <div class="grid-with-poppins-poppin">

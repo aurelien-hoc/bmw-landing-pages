@@ -49,6 +49,37 @@
     box-shadow: none;
     transform: none;
   }
+
+  &.type-white {
+
+    .poppin-close {
+      margin-bottom: 20px;
+      color: $color-grey-dk;
+      background: $color-white-dk;
+
+      @media (min-width: 769px) {
+        margin-bottom: 42px;
+      }
+
+      path {
+        stroke: $color-grey-dk;
+      }
+    }
+
+    .grid-with-poppins-block {
+
+      @media (min-width: 769px) {
+        width: 33.33334%;
+      }
+    }
+
+    .grid-with-poppins-grid {
+
+      @media (min-width: 769px) {
+        height: 900px;
+      }
+    }
+  }
 }
 
 .grid-with-poppins {
@@ -140,21 +171,29 @@
   width: 100%;
 
   h3 {
-    color: $color-white;
     font-size: 12px;
     font-weight: 400;
     padding-left: 15px;
     position: relative;
+    color: $color-black;
+
+    .section-black & {
+      color: $color-white;
+    }
 
     &::before {
       content: '';
       display: block;
-      background: $color-white;
       height: 1px;
       width: 10px;
       position: absolute;
       top: 6px;
       left: 0;
+      background: $color-black;
+
+      .section-black & {
+        background: $color-white;
+      }
     }
   }
 

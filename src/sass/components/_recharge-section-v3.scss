@@ -1,0 +1,235 @@
+.recharge-section-v3 {
+  padding: 0 0 30px 0;
+  border-bottom: 1px solid $color-grey-lg;
+
+  @media (max-width: 768px) {
+    margin: 0 0 80px;
+  }
+
+  @media (min-width: 769px) {
+    padding: 0 0 60px 0;
+  }
+
+  .banner-switchable-button {
+    align-items: flex-start;
+    flex-direction: column;
+    width: 29px;
+    height: 64px;
+
+    @media (max-width: 768px) {
+      margin-left: 40px;
+    }
+
+    @media (min-width: 769px) {
+      height: 74px;
+    }
+
+    button {
+      color: $color-black;
+      font-size: 22px;
+      padding-right: 0;
+      text-transform: none;
+
+      @media (max-width: 768px) {
+        padding-left: 40px;
+      }
+
+      @media (min-width: 769px) {
+        padding-left: 53px;
+        font-size: 32px;
+        margin-top: -5px;
+      }
+
+      &:not(.active) {
+        color: #CACACA;
+      }
+
+      &.active + .switchable-bg::after {
+
+        @media (max-width: 768px) {
+          top: 37px;
+        }
+
+        @media (min-width: 769px) {
+          top: 47px;
+        }
+      }
+    }
+  }
+
+  .recharge-block {
+    display: flex;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    @media (min-width: 769px) {
+    }
+  }
+
+  .switchable-bg {
+    height: 100%;
+    border-radius: 30px;
+    top: 0;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+      width: 100% !important;
+    }
+
+    @media (min-width: 769px) {
+      //height: 74px;
+      //width: 29px
+    }
+
+    &::after {
+
+      @media (max-width: 768px) {
+        content: '';
+        background: $color-white;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        display: block;
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        transition: top 0.4s ease-in-out;
+      }
+
+      @media (min-width: 769px) {
+        width: 23px;
+        height: 23px;
+      }
+    }
+  }
+
+  .list-content {
+    width: 100%;
+    padding-left: 30px;
+    position: relative;
+  }
+
+  .list-gauge {
+    width: 260px;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin-left: -130px;
+
+    @media (max-width: 768px) {
+    }
+
+    @media (min-width: 769px) {
+      left: 0;
+      top: 50%;
+      margin-left: 0;
+      margin-top: -140px;
+    }
+
+    figcaption {
+      width: 100%;
+      font-size: 70px;
+      font-weight: 300;
+      margin-top: -54px;
+    }
+  }
+
+  .percent-gauge {
+    stroke-width: 2.5px;
+  }
+
+  .recharge-car {
+    margin: 0 0 30px 0;
+
+    @media (max-width: 768px) {
+      text-align: center;
+    }
+
+    @media (min-width: 769px) {
+      margin: 100px 50px 0 0;
+    }
+
+    img {
+      width: 280px;
+      height: auto;
+
+      @media (min-width: 769px) {
+        width: 390px;
+      }
+    }
+  }
+
+  .recharge-list {
+    position: relative;
+    padding-top: 300px;
+
+    @media (max-width: 768px) {
+    }
+
+    @media (min-width: 769px) {
+      padding-top: 0;
+      padding-left: 350px;
+    }
+  }
+}
+
+.switchable-recharge-block  {
+  display: flex;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  @media (min-width: 769px) {
+  }
+
+  &:not(.active) {
+    display: none;
+  }
+}
+
+.recharge-list-switchable {
+
+  &:not(.active) {
+    cursor: pointer;
+
+    .list-gauge,
+    .list-content p {
+      display: none;
+    }
+
+    .list-content {
+      opacity: 0.6;
+    }
+  }
+
+  &.active {
+
+    .list-content::after {
+      content: "";
+      width: 8px;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 4px;
+      background: $color-blue;
+    }
+  }
+}
+
+.recharge-switchable-control {
+  border-top: 1px solid $color-grey-lg;
+  padding-top: 20px;
+  margin-top: 30px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 769px) {
+    padding-top: 60px;
+  }
+}
