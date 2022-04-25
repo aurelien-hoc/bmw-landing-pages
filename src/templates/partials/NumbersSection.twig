@@ -1,0 +1,32 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-numbers section-beige" style="background-image: url({{ data.img_src }});">
+    <div class="container">
+        <div class="section-numbers-content">
+            <h2>{{ data.title }}</h2>
+            {% if data.numbers %}
+                <ul class="section-numbers-list">
+                    {% for number in data.numbers %}
+                        <li>
+                            <p class="section-numbers-list-number">{{ number.number }}</p>
+                            <p class="section-numbers-list-text">{{ number.text }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+                <div class="section-numbers-mobile-img">
+                    <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}">
+                </div>
+            {% if (data.BLUE_CTA_url and data.BLUE_CTA_text) or (data.GRAY_CTA_url and data.GRAY_CTA_text) %}
+                <div class="section-numbers-buttons button-center">
+                    {% if data.BLUE_CTA_url and data.BLUE_CTA_text %}
+                        <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                    {% endif %}
+                    {% if data.GRAY_CTA_url and data.GRAY_CTA_text %}
+                        <a target="_parent" class="button-block button-gray" href="{{ data.GRAY_CTA_url }}" title="{{ data.GRAY_CTA_title }}">{{ data.GRAY_CTA_text }}</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

@@ -1,0 +1,203 @@
+.banner-with-blur {
+  position: relative;
+}
+
+.banner-with-blur-image {
+
+  img {
+    width: 100%;
+
+    &.mobile {
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+
+    &.desktop {
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+}
+
+.banner-with-blur-content {
+
+  @media (min-width: 1251px) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 768px) {
+  }
+
+  .container {
+
+    @media (min-width: 1251px) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      height: 100%;
+    }
+  }
+}
+
+.banner-with-blur-block {
+  position: relative;
+  z-index: 0;
+  padding: 26px 23px;
+  margin: -20px -20px 0;
+
+  @media (min-width: 1251px) {
+    width: 35%;
+    margin: 0;
+  }
+
+  h2,
+  h3 {
+    margin: 0 0 15px;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 27px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+
+    strong {
+      font-size: 22px;
+      color: $color-blue;
+    }
+  }
+
+  h3 {
+    text-transform: uppercase;
+    border-bottom: 1px solid $color-white;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+
+    &.with-icon {
+      position: relative;
+      padding-left: 57px;
+
+      img {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        display: block;
+        top: 50%;
+        margin-top: -29px;
+        left: 0;
+      }
+    }
+  }
+
+  p {
+    font-weight: 300;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    //border-radius: 0 0 8px 8px;
+    border-radius: 10px;
+    //opacity: 0.17;
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(24px);
+    box-shadow: 4px 4px 20px 12px rgba(0, 0, 0, 0.15);
+    //background-image: linear-gradient(272deg, rgba(255, 255, 255, 0.13) 95%, rgba(255, 255, 255, 0.13) -5%);
+  }
+
+  &:not(:last-child) {
+
+    @media (min-width: 1251px) {
+      margin: 0 0 12px;
+    }
+
+    &::before {
+      //border-radius: 8px 8px 0 0;
+    }
+  }
+}
+
+
+.blur-light,
+.blur-dark {
+
+  &::before {
+
+    @media (max-width: 1250px) {
+      border-radius: 17px 17px 0 0;
+    }
+  }
+}
+
+.blur-light {
+
+  &::before {
+    box-shadow: 4px 4px 20px 12px rgba(0, 0, 0, 0.15);
+    background-color: rgba(255, 255, 255, 0.15);
+    //background-image: linear-gradient(272deg, rgba(255, 255, 255, 0.13) 95%, rgba(255, 255, 255, 0.13) -5%);
+
+    @media (max-width: 1250px) {
+      box-shadow: none;
+      background: $color-white;
+    }
+  }
+}
+
+.blur-dark {
+
+  h3,
+  p {
+    color: $color-white;
+  }
+
+  .button-center {
+    margin: 25px auto 10px;
+  }
+
+  &::before {
+    box-shadow: 4px 4px 20px 12px rgba(0, 0, 0, 0.15);
+    background-color: rgba(26, 58, 108, 0.5);
+    //background-image: linear-gradient(272deg, rgba(255, 255, 255, 0.13) 94%, rgba(255, 255, 255, 0.13) -4%); // GRAY
+    //background-image: linear-gradient(249deg, rgba(27, 106, 216, 0.48) 103%, rgba(28, 105, 212, 0.69) 28%);
+    //backdrop-filter: blur(24px) opacity(0.43);
+    backdrop-filter: blur(8px);
+
+    @media (max-width: 1250px) {
+      box-shadow: 4px 4px 20px 12px rgba(0, 0, 0, 0.15);
+      background: #133f7c;
+    }
+  }
+}
+
+.banner-with-blur-pictogram {
+  position: absolute;
+  top: 40px;
+  right: 30px;
+  width: 132px;
+
+  @media (max-width: 1250px) {
+    top: 14px;
+    right: 17px;
+    width: 51px;
+  }
+
+  img {
+
+  }
+}

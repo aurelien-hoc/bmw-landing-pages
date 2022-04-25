@@ -1,6 +1,7 @@
 @import './variables';
 
-@import './mixins/buttons';
+@import './mixins/button';
+@import './mixins/switchable_button';
 
 @import './always/layout';
 @import './always/fonts';
@@ -27,9 +28,12 @@
 @import './components/text-and-title-section';
 
 // LANDING
-@import './components/buttons';
+@import './components/button';
+@import './components/switchable-button';
 @import './components/banner-section';
+@import './components/banner-section-v2';
 @import './components/banner-section-with-gradient';
+@import './components/banner-with-blur';
 @import './components/usp-section';
 @import './components/360-section';
 @import './components/panorama-section';
@@ -37,14 +41,18 @@
 @import './components/recharge-section';
 @import './components/recharge-section-v2';
 @import './components/recharge-section-v3';
+@import './components/recharge-section-v4';
 @import './components/links-block-section';
 @import './components/links-with-icons-section';
 @import './components/professionals-section';
+@import './components/professionals-section-v2';
 @import './components/legal-notices-section';
 @import './components/information-block';
 @import './components/autonomy-section';
+@import './components/autonomy-section-v2';
 @import './components/articles-mobile-carousel-section';
 @import './components/grid-with-poppins';
+@import './components/carousels-with-poppins';
 @import './components/animated-text';
 @import './components/background-wih-cta';
 @import './components/scrollable-video';
@@ -53,4 +61,6 @@
 @import './components/top-ribbon';
 @import './components/menu-nav-section';
 @import './components/text-and-image';
-@import './components/text-and-image';
+@import './components/section-numbers';
+@import './components/usp-and-app';
+@import './components/offer-section';

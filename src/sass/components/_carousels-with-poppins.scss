@@ -1,0 +1,106 @@
+.carousels-with-poppins-section {
+  background-color: #eee4d4;
+  padding-bottom: 50px;
+  margin-bottom: 0;
+
+  .glide__slide {
+    padding: 15px;
+  }
+
+  h2 {
+    margin: 50px 0 35px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .grid-with-poppins-btn {
+    transition: all 0.25s ease-in-out;
+  }
+}
+
+.carousels-with-poppins-poppin-container {
+  margin: 0;
+  background-color: #eee4d4;
+}
+
+.carousels-with-poppins-poppin {
+
+}
+
+.poppin-carousel-list-item-image {
+  overflow: hidden;
+  display: block;
+
+  @media (min-width: 769px) {
+    border-radius: 15px;
+  }
+
+  @media (max-width: 768px) {
+    margin: 0 -15px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .mobile {
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .desktop {
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+.glide[class*="poppin-carousel"] {
+  width: 120vw;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  &:nth-child(1) {
+    margin-left: -10vw;
+  }
+
+  &:nth-child(2) {
+    margin-left: -2vw;
+  }
+
+  &.glide--dragging {
+
+    .grid-with-poppins-btn {
+
+      @media (min-width: 769px) {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  .glide__slides {
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      width: 100% !important;
+      transform: none !important;
+    }
+  }
+
+  .glide__slide {
+
+    @media (max-width: 768px) {
+      width: 100% !important;
+    }
+  }
+}

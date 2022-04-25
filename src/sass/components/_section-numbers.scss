@@ -1,0 +1,135 @@
+.section-numbers {
+  padding: 60px 0;
+
+  @media (min-width: 1051px) {
+    background-position: bottom right;
+    background-size: calc((100vw - ((100vw - 1200px) / 2)) * 0.33);
+    padding: 50px 0 75px;
+    background-repeat: no-repeat;
+  }
+
+  @media (max-width: 1050px) {
+    background-image: none !important;
+  }
+
+  h2 {
+    margin: 0 0 32px;
+  }
+
+  .button-blue {
+
+    @media (min-width: 1051px) {
+      margin-right: 50px;
+    }
+
+    @media (max-width: 1050px) {
+      margin-bottom: 17px;
+    }
+  }
+}
+
+.section-numbers-content {
+
+  @media (min-width: 1051px) {
+    width: calc((100vw - ((100vw - 1200px) / 2)) * 0.62);
+  }
+
+  @media (max-width: 1050px) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.section-numbers-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 55px;
+  text-align: center;
+  display: flex;
+
+  @media (min-width: 1051px) {
+    justify-content: space-between;
+  }
+
+  @media (max-width: 1050px) {
+    flex-wrap: wrap;
+  }
+
+  li {
+
+    @media (min-width: 1051px) {
+      width: 25%;
+    }
+
+    @media (max-width: 1050px) {
+      width: 50%;
+    }
+
+    &:last-child {
+
+      @media (max-width: 1050px) {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.section-numbers-list-number {
+  font-size: 13px;
+  font-weight: 300;
+
+  @media (min-width: 1051px) {
+    font-size: 16px;
+  }
+
+  strong {
+    font-size: 27px;
+    font-weight: 700;
+
+    @media (min-width: 1051px) {
+      font-size: 41px;
+    }
+  }
+
+  &::after {
+    content: '';
+    width: 36px;
+    height: 4px;
+    background: $color-blue;
+    display: block;
+    margin: 0 auto 15px;
+  }
+}
+
+.section-numbers-list-text {
+  font-size: 13px;
+  font-weight: 300;
+
+  @media (min-width: 1051px) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 1050px) {
+    padding: 0 10px;
+  }
+
+  .section-numbers-list li:last-child & {
+
+    @media (max-width: 1050px) {
+      max-width: 50%;
+      margin: 0 auto;
+    }
+  }
+}
+
+.section-numbers-mobile-img {
+  margin: 0 -20px 30px auto;
+  width: 85%;
+
+  @media (min-width: 1051px) {
+    display: none;
+  }
+
+  img {
+  }
+}

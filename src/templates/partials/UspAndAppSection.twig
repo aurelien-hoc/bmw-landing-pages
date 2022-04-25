@@ -1,0 +1,35 @@
+{% macro render(data) %}{% spaceless %}
+<section class="usp-and-app-section">
+    <div class="container">
+        <div class="usp-and-app">
+            <div class="usp-and-app-usp">
+                {% if data.usp_title %}
+                    <h2>{{ data.usp_title }}</h2>
+                {% endif %}
+                {% if data.usp_list %}
+                    <ul class="usp-small-list">
+                        {% for usp in data.usp_list %}
+                            <li class="usp-small-holder">
+                                <div class="usp-small">
+                                    <div class="usp-small-content">
+                                        <img width="50" height="50" src="{{ usp.icon_src }}" alt="{{ usp.icon_alt}}"{% if usp.icon_size %} style="transform: scale({{ usp.icon_size }});"{% endif %}>
+                                        <p>{{ usp.text }}</p>
+                                    </div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            <div class="usp-and-app-app">
+                {% if data.app_title %}
+                    <h2>{{ data.app_title }}</h2>
+                {% endif %}
+                <a href="{{ data.app_url }}" title="{{ data.app_url_title }}" target="_blank">
+                    <img class="img-fluid" src="{{ data.app_src }}" alt="{{ data.app_alt }}" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

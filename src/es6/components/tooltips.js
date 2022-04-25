@@ -9,6 +9,7 @@ export function initializeTooltips() {
 
       tippy('.info', {
         content: (reference) => reference.getAttribute('data-tooltip'),
+        allowHTML: true,
       })
 
     }

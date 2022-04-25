@@ -1,0 +1,53 @@
+@mixin switchable-button {
+  height: 30px;
+  background: rgba(10, 9, 9, 0.82);
+  border-radius: 13.5px;
+  pointer-events: all;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+
+  button {
+    color: $color-white;
+    border: 0;
+    background: 0;
+    height: 100%;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+    text-transform: uppercase;
+    font-weight: 300;
+    width: var(--word-length);
+    text-align: center;
+    white-space: nowrap;
+
+    &.active {
+      font-weight: 700;
+
+      + .switchable-bg::after {
+      }
+    }
+
+    &:not(.active) {
+      cursor: pointer;
+    }
+  }
+}
+
+@mixin switchable-button-bg {
+  background: $color-blue;
+  display: block;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  border-radius: 13.5px;
+  left: 0;
+  height: 100%;
+  width: var(--word-1-length);
+  transition: left 0.5s ease-in-out, width 0.3s ease-in-out;
+
+  .active + & {
+    left: var(--word-1-length);
+    width: var(--word-2-length);
+  }
+}

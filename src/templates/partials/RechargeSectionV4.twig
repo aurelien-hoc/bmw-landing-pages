@@ -1,0 +1,69 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-gray-light round-gray-light at-inner at-top nm">
+        <div class="container">
+            <div class="recharge-section-v3 recharge-section-v4" style="--images-ratio: {{ data.images_ratio }};">
+                <h2>{{ data.title }}</h2>
+                <div class="recharge-switchable-control">
+                    <div class="switchable-button" style="--word-1-length: {{ data.button_1_length }}; --word-2-length: {{ data.button_2_length }};">
+                        <button class="active" data-index="0" style="--word-length: {{ data.button_1_length }};">{{ data.button_1_text }}</button>
+                        <button class="" data-index="1" style="--word-length: {{ data.button_2_length }};">{{ data.button_2_text }}</button>
+                        <span class="switchable-button-bg"></span>
+                    </div>
+                </div>
+                <div class="switchable-recharge">
+                    {% for block in data.blocks %}
+                        <div class="switchable-recharge-block{% if loop.first %} active{% endif %}" id="recharge-{{ data.uid }}-block-{{ loop.index -1 }}">
+                            <div class="recharge-block">
+                                <h3>{{ block.title }}</h3>
+                                <div class="recharge-numbers">
+                                    <div class="recharge-number-black">
+                                        <p><strong>{{ block.number_black }}</strong>{{ block.text_black }}</p>
+                                    </div>
+                                    <div class="recharge-number-blue">
+                                        <p><strong>{{ block.number_blue }}</strong>{{ block.text_blue }}</p>
+                                    </div>
+                                    <ul class="recharge-list">
+                                        {% for item in block.list %}
+                                            <li class="">
+                                                <p><strong>{{ item.time }}</strong>{{ item.text }}</p>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="recharge-animation-container">
+                                    <div class="recharge-animation">
+                                        <img class="img-fluid" src="{{ block.animation_src }}" alt="{% if loop.first %}{{ data.button_1_text }}{% else %}{{ data.button_2_text }}{% endif %}">
+                                    </div>
+                                    <div class="recharge-animation-content">
+                                        <ul>
+                                            <li class="{% if loop.first %} active{% endif %}">{{ data.button_1_text }}</li>
+                                            <li class="{% if loop.last %} active{% endif %}">{{ data.button_2_text }}</li>
+                                        </ul>
+                                        <button class="accordion-trigger" aria-expanded="false">
+                                            <img src="img/icon-chevron-down-white.svg" alt="Déplier">
+                                        </button>
+                                        <div class="recharge-animation-content-accordion">
+                                            <div class="recharge-animation-separator"></div>
+                                            <p><strong>{{ block.text_bold }}</strong></p>
+                                            <p>{{ block.text_normal }}</p>
+                                            {% if block.BLUE_CTA_url and block.BLUE_CTA_text %}
+                                                <div class="button-center">
+                                                    <a target="_parent" class="button-block button-white-outline" href="{{ block.BLUE_CTA_url }}" title="{{ block.BLUE_CTA_title }}">{{ block.BLUE_CTA_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% if data.button_url and data.button_title and data.button_text %}
+            <div class="button-center">
+                <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

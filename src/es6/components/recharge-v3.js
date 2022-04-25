@@ -11,7 +11,7 @@ export function initializeRechargeV3() {
   if (switchableRecharge.length > 0) {
 
     switchableRecharge.forEach(banner => {
-      const switchHolder = banner.querySelector('.banner-switchable-button'),
+      const switchHolder = banner.querySelector('.switchable-button'),
             switchButtons = switchHolder.querySelectorAll('button'),
             switchSections = switchHolder.closest('.recharge-section-v3').querySelectorAll('.switchable-recharge-block')
 
