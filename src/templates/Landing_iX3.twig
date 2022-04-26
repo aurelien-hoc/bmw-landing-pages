@@ -333,6 +333,8 @@
 
     {# Note : 36 ou 72 pour le nombre d'images #}
     {% set data = {
+        'type_360_v2': true,
+        'background_text': 'BMW iX3',
         'section_id': 'section-vue-360',
         'title': 'VUE 360°.',
         'icon_src': 'img/icon-360.svg',
@@ -343,8 +345,8 @@
         'view360' : {
             'folder': 'img/iX3/360/',
             'filename': 'iX3-a{index}.png',
-            'number_of_images': 36,
-            'interior': 'img/iX3/iX3-int-pano.png'
+            'number_of_images': 72,
+            'interior': 'img/iX3/iX3-int-pano.png',
         }
     }%}
     {% import 'partials/360Section.twig' as View360Section %}
