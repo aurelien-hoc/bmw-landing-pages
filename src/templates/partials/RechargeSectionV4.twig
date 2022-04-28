@@ -32,12 +32,13 @@
                                 </div>
                                 <div class="recharge-animation-container">
                                     <div class="recharge-animation">
-                                        <img class="img-fluid" src="{{ block.animation_src }}" alt="{% if loop.first %}{{ data.button_1_text }}{% else %}{{ data.button_2_text }}{% endif %}">
+                                        <img class="img-fluid desktop" src="{{ block.animation_src }}" alt="{% if loop.first %}{{ data.button_1_text }}{% else %}{{ data.button_2_text }}{% endif %}">
+                                        <img class="img-fluid mobile" src="{{ block.animation_src_mobile }}" alt="{% if loop.first %}{{ data.button_1_text }}{% else %}{{ data.button_2_text }}{% endif %}">
                                     </div>
                                     <div class="recharge-animation-content">
                                         <ul>
-                                            <li class="{% if loop.first %} active{% endif %}">{{ data.button_1_text }}</li>
-                                            <li class="{% if loop.last %} active{% endif %}">{{ data.button_2_text }}</li>
+                                            <li class="active">{{ data.button_1_text }}</li>
+                                            <li class="">{{ data.button_2_text }}</li>
                                         </ul>
                                         <button class="accordion-trigger" aria-expanded="false">
                                             <img src="img/icon-chevron-down-white.svg" alt="Déplier">

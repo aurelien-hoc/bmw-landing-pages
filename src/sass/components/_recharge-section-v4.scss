@@ -161,6 +161,10 @@
     white-space: nowrap;
     display: block;
     line-height: 1.2;
+
+    @media (max-width: 420px) {
+      font-size: 62px;
+    }
   }
 
   &:nth-child(1) {
@@ -209,6 +213,20 @@
 }
 
 .recharge-animation {
+
+  .mobile {
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .desktop {
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
 
   img {
     width: 100%;
@@ -259,6 +277,7 @@
 
       &:not(.active) {
         opacity: 0.5;
+        cursor: pointer;
 
         &::before {
           width: 8px;
@@ -270,7 +289,7 @@
 
   p {
     color: $color-white;
-    font-size: 17px;
+    font-size: 14px;
     line-height: 1.4;
 
     @media (max-width: 768px) {

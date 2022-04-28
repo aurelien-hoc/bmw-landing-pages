@@ -14,10 +14,10 @@ export function initializeAutonomyV2() {
             btns = parent.querySelectorAll('.autonomy-switch-button')
 
       imgs.forEach(img => {
-        img.style.display = 'none'
+        // img.style.display = 'none'
         img.classList.remove('active')
       })
-      img.style.display = 'block'
+      // img.style.display = 'block'
       img.classList.add('active')
 
       btns.forEach(btn => {

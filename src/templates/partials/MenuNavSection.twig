@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<nav class="section-black nm menu-nav-section" style="--number-of-items: {{ data.menu_links.length }}">
+<nav class="section-black nm menu-nav-section{% if data.extra_class %} {{ data.extra_class }}{% endif %}" style="--number-of-items: {{ data.menu_links.length }}">
     <div class="container">
         {% if data.menu_links %}
             <ul class="menu-nav" data-simplebar data-simplebar-auto-hide="false">

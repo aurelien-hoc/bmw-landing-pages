@@ -11,9 +11,11 @@
                     {% endif %}
                 </div>
                 <div class="autonomy-top-img">
-                    {% for img in data.switchable_imgs %}
-                        <img class="img-fluid{% if loop.first %} active{% endif %}" src="{{ img.src }}" alt="{{ img.alt }}" data-target="autonomy-switch-{{ data.unique_id }}-{{ loop.index }}">
-                    {% endfor %}
+                    <div class="autonomy-top-img-container">
+                        {% for img in data.switchable_imgs %}
+                            <img class="img-fluid{% if loop.first %} active{% endif %}" src="{{ img.src }}" alt="{{ img.alt }}" data-target="autonomy-switch-{{ data.unique_id }}-{{ loop.index }}">
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
             <ul class="autonomy-switch-buttons">

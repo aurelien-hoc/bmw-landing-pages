@@ -28,9 +28,13 @@
 
   p {
     margin: 0 0 40px;
+    color: #1d1d1d;
+    font-size: 17px;
+    font-weight: 700;
 
     @media (min-width: 769px) {
       width: 54%;
+      font-size: 24px;
     }
 
     @media (max-width: 768px) {
@@ -78,7 +82,7 @@
       font-size: 22px;
     }
 
-    .button-block,
+    //.button-block,
     .wrapper-360,
     h2,
     p,
@@ -385,12 +389,13 @@
   p {
     position: absolute;
     margin: 3rem 0 0 12rem;
-    font-size: 180px;
+    font-size: 180px !important;
     font-weight: bold;
     color: $color-grey-lg;
+    white-space: nowrap;
 
     @media (max-width: 768px) {
-      font-size: 15vw;
+      font-size: 15vw !important;
       margin: 2rem 0 0 3rem;
     }
   }

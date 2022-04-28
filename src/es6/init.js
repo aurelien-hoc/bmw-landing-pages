@@ -18,6 +18,7 @@ import {initializeRechargeV4} from './components/recharge-v4'
 import {initializeAutonomyCarousels} from './components/autonomy-carousel'
 import {initializeCarouselsWithPoppins} from './components/carousels-with-poppins'
 import {initializeAutonomyV2} from './components/autonomy-v2'
+import {initializeOfferSection} from './components/offer-section'
 // import {initializeAnimatedTexts} from './components/animated-text'
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -42,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeRechargeV4()
   initializeAutonomyCarousels()
   initializeAutonomyV2()
+  initializeOfferSection()
 
   if (document.querySelector('.cloudimage-360')) {
     window.CI360.init();

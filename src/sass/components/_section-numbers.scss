@@ -89,6 +89,13 @@
     @media (min-width: 1051px) {
       font-size: 41px;
     }
+
+    sup {
+      font-size: 25%;
+      position: relative;
+      top: -4px;
+      font-weight: 300;
+    }
   }
 
   &::after {

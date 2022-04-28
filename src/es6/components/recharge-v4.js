@@ -47,5 +47,4 @@ export function initializeRechargeV4() {
       })
     })
   }
-
 }

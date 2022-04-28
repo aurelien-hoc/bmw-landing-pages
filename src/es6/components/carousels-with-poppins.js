@@ -34,10 +34,10 @@ export function initializeCarouselsWithPoppins() {
     }
 
     const openPoppin = (grid, poppin, targetPoppin) => {
-      console.log("grid:")
-      console.log(grid)
-      console.log("grid prev element:")
-      console.log(grid.previousElementSibling.previousElementSibling)
+      // console.log("grid:")
+      // console.log(grid)
+      // console.log("grid prev element:")
+      // console.log(grid.previousElementSibling.previousElementSibling)
       addMask(grid.previousElementSibling.previousElementSibling)
       targetPoppin.classList.add('open')
       setTimeout(() => {
@@ -137,7 +137,7 @@ export function initializeCarouselsWithPoppins() {
         gap: 0,
       })
 
-      console.log(allCarousels)
+      // console.log(allCarousels)
       let allCarouselsQty = 0
       allCarousels.forEach(carousel => {
         allCarouselsQty++

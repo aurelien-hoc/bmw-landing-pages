@@ -19,6 +19,22 @@
   .grid-with-poppins-btn {
     transition: all 0.25s ease-in-out;
   }
+
+  .poppin-list-item-content {
+
+    h3 {
+      font-size: 24px;
+      font-weight: 700;
+
+      @media (min-width: 769px) {
+        font-size: 26px;
+      }
+    }
+  }
+
+  .glide__track {
+    transition: all $duration linear;
+  }
 }
 
 .carousels-with-poppins-poppin-container {
