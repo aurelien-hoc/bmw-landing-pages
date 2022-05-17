@@ -46,6 +46,18 @@
   }
 }
 
+@mixin button-block-black-af {
+  background: $color-black-af;
+  color: $color-white !important;
+  border: 1px solid $color-black-af;
+
+  &:focus,
+  &:hover {
+    color: $color-black-af !important;
+    background: $color-white;
+  }
+}
+
 @mixin button-block-white-outline {
   background: transparent;
   color: $color-white !important;

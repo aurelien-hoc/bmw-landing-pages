@@ -10,6 +10,10 @@
     @include button-block-gray;
   }
 
+  &.button-black-af {
+    @include button-block-black-af;
+  }
+
   &.button-white-outline {
     @include button-block-white-outline;
   }

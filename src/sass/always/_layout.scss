@@ -60,8 +60,20 @@ section {
   background: $color-black-af;
 }
 
+.section-beige {
+  background: #EEE4D4;
+}
+
 .section-gray {
   background: $color-gray-af;
+}
+
+.section-gray-light {
+  background: #f5f6f7;
+}
+
+.section-gray-dark {
+  background: $color-black-af-2;
 }
 
 .button-center {
@@ -107,6 +119,14 @@ section {
     }
   }
 
+  &.at-inner {
+    padding-bottom: 40px;
+
+    @media (min-width: 1240px) {
+      padding-bottom: 80px;
+    }
+  }
+
   &.at-inner::before,
   &.at-inner::after {
     margin-top: -40px;
@@ -140,6 +160,14 @@ section {
     }
   }
 
+  &.at-inner {
+    padding-top: 40px;
+
+    @media (min-width: 1240px) {
+      padding-top: 80px;
+    }
+  }
+
   &.at-inner::before,
   &.at-inner::after {
     margin-bottom: -40px;
@@ -159,6 +187,8 @@ section {
 }
 
 .round-black,
+.round-gray-light,
+.round-gray-dark,
 .round-white {
   position: relative;
 
@@ -200,5 +230,34 @@ section {
 
   &::after {
     background: $color-black-af;
+  }
+}
+
+.round-gray-dark {
+
+  &::before {
+    background: $color-white;
+  }
+
+  &::after {
+    background: $color-black-af-2;
+  }
+}
+
+.round-gray-light {
+
+  &::before {
+    background: $color-white;
+  }
+
+  &::after {
+    background: #f5f6f7;
+  }
+}
+
+.bg-from-beige {
+
+  &::before {
+    background: #eee4d4;
   }
 }

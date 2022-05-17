@@ -11,6 +11,10 @@
         <div class="legal-notice-section" {% if data.text_color %} style="color: {{ data.text_color }};"{% endif %}>
             {{ data.html }}
         </div>
+        {% if data.diagnostic_src %}
+            <br><br>
+            <img class="diagnostic img-fluid" src="{{ data.diagnostic_src }}" alt="{{ data.diagnostic_alt }}"/>
+        {% endif %}
     </div>
 </section>
 {% endspaceless %}{% endmacro %}

@@ -1,0 +1,31 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}">
+        <div class="container">
+            <div class="professionals-section-v2">
+                <div class="professionals-v2-content">
+                    <div class="professionals-v2-image-mobile">
+                        <img class="img-fluid mobile" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                        <div class="professionals-v2-image-mobile-content">
+                            <h2>{{ data.title }}</h2>
+                            <h3>{{ data.subtitle }}</h3>
+                        </div>
+                    </div>
+                    <p>{{ data.text }}</p>
+                    <ul class="professionals-v2-list">
+                        {% for item in data.list %}
+                            <li class="professionals-v2-list-item">
+                                {% include './InlineSvgs/BlueCheckIcon.twig' %}<p>{{ item.text }}</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-gray" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                    </div>
+                </div>
+                <div class="professionals-v2-image">
+                    <img class="img-fluid desktop" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

@@ -21,21 +21,34 @@
     transition: height 0.4s ease-in-out;
   }
 
-  .glide__arrows {
-    display: flex;
-    justify-content: space-between;
-    margin: 20px 0 0;
-    width: calc(100% + 36px);
-    left: -18px;
-    position: absolute;
+  &.type-white {
 
-    @media (max-width: 768px) {
-      padding: 0 20px;
-      bottom: 30%;
+    .poppin-close {
+      margin-bottom: 20px;
+      color: $color-grey-dk;
+      background: $color-white-dk;
+
+      @media (min-width: 769px) {
+        margin-bottom: 42px;
+      }
+
+      path {
+        stroke: $color-grey-dk;
+      }
     }
 
-    @media (min-width: 769px) {
-      top: 50%;
+    .grid-with-poppins-block {
+
+      @media (min-width: 769px) {
+        width: 33.33334%;
+      }
+    }
+
+    .grid-with-poppins-grid {
+
+      @media (min-width: 769px) {
+        top: 50%;
+      }
     }
   }
 
@@ -241,6 +254,35 @@
   //&:not(.poppin-open) {
   //  display: none;
   //}
+
+  .glide__arrows {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 0;
+    width: calc(100% + 36px);
+    left: -18px;
+    position: absolute;
+
+    @media (max-width: 768px) {
+      padding: 0 20px;
+      bottom: 30%;
+    }
+
+    @media (min-width: 769px) {
+      top: 50%;
+    }
+  }
+
+  .glide__arrow {
+    left: auto;
+    right: auto;
+    top: auto;
+    position: static;
+    padding: 5px 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 .poppin-list {

@@ -1,0 +1,64 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-autonomy-v2 section-gray-dark round-gray-dark bg-from-beige round-inner at-top at-inner">
+        <div class="container">
+            <div class="autonomy-top">
+                <div class="autonomy-top-texts">
+                    {% if data.title %}
+                        <h2>{{ data.title }}</h2>
+                    {% endif %}
+                    {% if data.number %}
+                        <p>{{ data.number }}</p>
+                    {% endif %}
+                </div>
+                <div class="autonomy-top-img">
+                    <div class="autonomy-top-img-container">
+                        {% for img in data.switchable_imgs %}
+                            <img class="img-fluid{% if loop.first %} active{% endif %}" src="{{ img.src }}" alt="{{ img.alt }}" data-target="autonomy-switch-{{ data.unique_id }}-{{ loop.index }}">
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <ul class="autonomy-switch-buttons">
+                {% for img in data.switchable_imgs %}
+                    <li class="autonomy-switch-li"><button class="autonomy-switch-button{% if loop.first %} active{% endif %}" data-target="autonomy-switch-{{ data.unique_id }}-{{ loop.index }}"><img width="45" height="45" src="{{ img.img_color_src }}" alt="{{ img.img_color_alt }}"></button></li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="autonomy-bottom">
+            <div class="container">
+                {% if data.title_blocks %}
+                    <h3 class="autonomy-subtitle">{{ data.title_blocks }}</h3>
+                {% endif %}
+                <div class="autonomy-content">
+                    {% if data.blocks %}
+                        <div class="glide autonomy-glide">
+                            <div class="glide__track" data-glide-el="track">
+                                <ul class="glide__slides recharge-table-list">
+                                    {% for item in data.blocks %}
+                                        <li class="glide__slide autonomy-list-item">
+                                            <div class="autonomy-list-item-inner"><div class="autonomy-list-item-top"><h3>{{ item.title }}</h3></div><p>{{ item.text }}</p></div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="glide__arrows" data-glide-el="controls">
+                                <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% include './InlineSvgs/LeftIcon.twig' %}</button>
+                                <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% include './InlineSvgs/RightIcon.twig' %}</button>
+                            </div>
+                            <div class="glide__bullets" data-glide-el="controls[nav]">
+                                <button class="glide__bullet" data-glide-dir="=0"></button>
+                                <button class="glide__bullet" data-glide-dir="=1"></button>
+                                <button class="glide__bullet" data-glide-dir="=2"></button>
+                            </div>
+                        </div>
+                    {% endif %}
+                    {% if data.BLUE_CTA_url and data.BLUE_CTA_text %}
+                        <div class="button-center">
+                            <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

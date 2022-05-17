@@ -17,7 +17,11 @@
             {% if data.intro_text %}<p>{{ data.intro_text }}</p>{% endif %}
             <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
 
-            <div class="wrapper-tabs-360">
+            <div class="wrapper-tabs-360 {% if data.type_360_v2 %} wrapper-bg-360 {% endif %}">
+
+            {% if data.background_text %}
+                <p>{{ data.background_text }}</p>
+            {% endif %}
 
             {% if data.view360_2 %}
                 <div class="view360-switchable-control">
@@ -41,8 +45,13 @@
                                      data-folder="{{ data.view360.folder }}"
                                      data-filename="{{ data.view360.filename }}"
                                      data-amount="{{ data.view360.number_of_images }}"
-                                     data-bottom-circle
-                                     data-spin-reverse
+                                        {% if data.type_360_v2 %}
+                                            data-stop-at-edge
+                                            data-spin-reverse
+                                        {% else %}
+                                            data-spin-reverse
+                                            data-bottom-circle
+                                        {% endif %}
                                 ></div>
                             </div>
                         </div>
@@ -69,11 +78,20 @@
                     </li>
                 </ul>
 
-                <ul class="tabs-360-navigation">
-                    <li><button data-target="tab-outside" class="active">{% include './InlineSvgs/CarIcon.twig' %}Extérieur</button></li>
-                    <li><button data-target="tab-inside">{% include './InlineSvgs/CarSeatIcon.twig' %}Intérieur</button></li>
-                </ul>
-
+                {% if data.type_360_v2 %}
+                    <div class="tabs-360-navigation switchable-navigation">
+                        <div class="switchable-button">
+                            <button class="active" data-target="tab-outside">Vue extérieure</button>
+                            <button class="" data-target="tab-inside">Vue intérieure</button>
+                            <span class="switchable-button-bg"></span>
+                        </div>
+                    </div>
+                {% else %}
+                    <ul class="tabs-360-navigation tabs-navigation">
+                        <li><button data-target="tab-outside" class="active">{% include './InlineSvgs/CarIcon.twig' %}Extérieur</button></li>
+                        <li><button data-target="tab-inside">{% include './InlineSvgs/CarSeatIcon.twig' %}Intérieur</button></li>
+                    </ul>
+                {% endif %}
             </div>
             {% endif %}
         </div>

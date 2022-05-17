@@ -1,0 +1,28 @@
+{% macro render(data) %}{% spaceless %}
+<section id="{{ data.section_id }}">
+    <div class="banner-with-blur">
+        <div class="banner-with-blur-image">
+            <img class="img-fluid desktop" src="{{ data.banner_desktop }}" alt="{{ data.banner_alt }}"/>
+            <img class="img-fluid mobile" src="{{ data.banner_mobile }}" alt="{{ data.banner_alt }}"/>
+        </div>
+        <div class="banner-with-blur-content">
+            <div class="container">
+                <div class="banner-with-blur-block blur-light">
+                    <h2>{{ data.title }}</h2>
+                    <p>{{ data.block_1_text }}</p>
+                </div>
+                <div class="banner-with-blur-block blur-dark">
+                    <h3 {% if data.block_2_title_icon %}class="with-icon"{% endif %}>{% if data.block_2_title_icon %}<img src="{{ data.block_2_title_icon }}" alt="{{ data.block_2_title }}">{% endif %}{{ data.block_2_title }}</h3>
+                    <p>{{ data.block_2_text }}</p>
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-white-outline" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-with-blur-pictogram">
+                <img class="img-fluid" src="{{ data.picto_src }}" alt="{{ data.picto_alt }}" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

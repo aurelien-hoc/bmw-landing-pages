@@ -8,6 +8,14 @@
   scrollbar-width: thin;
   scrollbar-color: $color-blue transparent;
 
+  &.no-border {
+    border: 0;
+  }
+
+  &.dark-medium {
+    background: #212121;
+  }
+
   @media (min-width: 769px) {
     border-top: 1px solid $color-white;
   }

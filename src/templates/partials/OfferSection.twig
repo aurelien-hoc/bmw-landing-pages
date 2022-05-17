@@ -1,0 +1,68 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-offer">
+        <div class="container">
+            {% if data.title %}
+                <h2>{{ data.title }}</h2>
+            {% endif %}
+            {% if data.subtitle %}
+                <p>{{ data.subtitle }}</p>
+            {% endif %}
+            <div class="offer-content">
+                <div class="offer-image">
+                    <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}">
+                    <div class="offer-pictogram">
+                        <img class="img-fluid" src="{{ data.picto_src }}" alt="{{ data.picto_alt }}" loading="lazy">
+                    </div>
+                </div>
+                {% if data.blocks %}
+                    <div class="offer-glide-container">
+                        <div class="glide offer-glide">
+                            <div class="glide__track" data-glide-el="track">
+                                <ul class="glide__slides">
+                                    {% for item in data.blocks %}
+                                        <li class="glide__slide offer-list-item{% if loop.first %} active{% endif %}">
+                                            <h3>{{ item.title }}</h3>
+                                            <ul>
+                                                {% for elem in item.list %}
+                                                    <li>{% include './InlineSvgs/BlueCheckIcon.twig' %}{{ elem.text }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                            <div class="offer-block-bottom">
+                                                <div class="offer-price">
+                                                    <p>{{ item.price_first_line }}</p>
+                                                    <p>{{ item.price_second_line }}</p>
+                                                </div>
+                                                {% if item.bonus_text %}
+                                                    <div class="offer-bonus">
+                                                        {% if item.bonus_icon %}
+                                                            <img src="{{ item.bonus_icon }}" alt="{{ item.bonus_text }}">
+                                                        {% endif %}
+                                                        <p>{{ item.bonus_text }}</p>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+        {#                    <div class="glide__arrows" data-glide-el="controls">#}
+        {#                        <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% include './InlineSvgs/LeftIcon.twig' %}</button>#}
+        {#                        <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% include './InlineSvgs/RightIcon.twig' %}</button>#}
+        {#                    </div>#}
+        {#                    <div class="glide__bullets" data-glide-el="controls[nav]">#}
+        {#                        <button class="glide__bullet" data-glide-dir="=0"></button>#}
+        {#                        <button class="glide__bullet" data-glide-dir="=1"></button>#}
+        {#                        <button class="glide__bullet" data-glide-dir="=2"></button>#}
+        {#                    </div>#}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if data.GRAY_CTA_url and data.GRAY_CTA_text %}
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-black-af" href="{{ data.GRAY_CTA_url }}" title="{{ data.GRAY_CTA_title }}">{{ data.GRAY_CTA_text }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}
