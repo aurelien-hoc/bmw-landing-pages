@@ -76,10 +76,22 @@
     }
   }
 
+  &.button-at-bottom {
+
+    > p {
+      width: 100%;
+    }
+  }
+
   &.version-2 {
 
     p {
       font-size: 22px;
+
+      img {
+        max-width: 80%;
+        margin: 20% auto 0;
+      }
     }
 
     //.button-block,
@@ -101,6 +113,18 @@
 
       @media (max-width: 768px) {
         margin-bottom: 20px;
+      }
+    }
+  }
+
+  + .button-center {
+    margin-top: 35px;
+
+    a {
+      margin: 17px;
+
+      @media (min-width: 769px) {
+        margin-bottom: 0;
       }
     }
   }
@@ -405,7 +429,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 0 10px 0;
+    margin: -7px 0 17px 0;
 
     @media (max-width: 768px) {
       width: 100%;

@@ -1,7 +1,10 @@
 {% macro render(data) %}
-<section id="{{ data.section_id }}" class="section-black round-white at-inner at-top nm">
+<section id="{{ data.section_id }}" class="{% if not data.background_light %}section-black round-white at-inner at-top{% endif%} nm{% if data.background_light %} animated-text-light-bg{% endif%}">
     <div class="container">
         <div class="animated-text fs-xxl {{ data.type }}">{{ data.content|raw }}</div>
+        {% if data.arrow_bottom_src %}
+            <img class="arrow-bottom" src="{{ data.arrow_bottom_src }}" alt="arrow bottom">
+        {% endif%}
     </div>
 </section>
 {% endmacro %}

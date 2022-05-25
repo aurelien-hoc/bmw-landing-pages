@@ -213,6 +213,10 @@
     width: 21px;
   }
 
+  @media (max-width: 768px) {
+    border: 3px solid rgba(10, 9, 9, 0.60);
+  }
+
   button {
     color: $color-white;
     border: 0;
@@ -295,5 +299,85 @@
 
   &:not(.active) {
     display: block;
+  }
+}
+
+.banner-switchable-v2 {
+
+  .banner-switchable-content {
+
+    .container {
+
+      @media (min-width: 769px) {
+        position: relative;
+      }
+    }
+
+    img {
+
+      @media (min-width: 769px) {
+        width: 258px;
+      }
+    }
+  }
+
+  h1,
+  .banner-switchable-subtitle {
+
+    @media (min-width: 769px) {
+      position: absolute;
+      left: 300px;
+      top: 64px;
+      margin: 0;
+    }
+  }
+
+  .banner-switchable-subtitle {
+
+    @media (min-width: 769px) {
+      top: 92px;
+    }
+  }
+
+  .banner-switchable-buttons {
+
+    @media (min-width: 769px) {
+      top: 150px;
+      text-align: left;
+      left: 300px;
+    }
+
+    @media (max-width: 768px) {
+      margin-bottom: 20px;
+    }
+  }
+
+  .banner-switchable-control {
+
+    @media (min-width: 769px) {
+      top: 150px;
+    }
+
+    .container {
+
+      @media (min-width: 769px) {
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  .banner-switchable-button {
+
+    @media (min-width: 769px) {
+      align-items: flex-start;
+    }
+
+    button {
+
+      @media (min-width: 769px) {
+        padding-right: 0;
+        padding-left: 36px;
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section class="nm" id="{{ data.section_id }}">
+<section class="nm{% if data.version %} {{ data.version }}{% endif %}" id="{{ data.section_id }}">
     <div class="banner-switchable">
         <div class="banner-switchable-image">
             <div class="first active">

@@ -42,3 +42,45 @@
   top: 50%;
   margin-top: -15px;
 }
+
+.blue-ribbon {
+  background-image: linear-gradient(268deg, #14243a 98%, #162539 4%);
+
+  .top-ribbon {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .top-ribbon-content {
+
+    p {
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.07px;
+      color: $color-white;
+
+      svg {
+        vertical-align: middle;
+        width: 6px;
+        height: auto;
+        margin: -3px 0 0 7px;
+
+        @media (max-width: 768px) {
+          width: 10px;
+        }
+      }
+    }
+
+    br {
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+  }
+
+  > a {
+    text-decoration: none;
+    display: block;
+  }
+}

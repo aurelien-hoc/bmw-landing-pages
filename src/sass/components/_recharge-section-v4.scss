@@ -12,6 +12,10 @@
     margin: 0 0 90px;
   }
 
+  .no-switch-button & {
+    margin: 0;
+  }
+
   .switchable-button {
 
     button {
@@ -65,10 +69,18 @@
       text-align: center;
       border: 0;
     }
+
+    .no-switch-button & {
+      display: none;
+    }
   }
 
   .switchable-recharge {
     clear: both;
+
+    .no-switch-button & {
+      padding-top: 10px;
+    }
   }
 
   .switchable-button {
@@ -104,6 +116,7 @@
   .recharge-list {
     padding: 0;
     display: none; // backup
+    order: 3;
 
     @media (min-width: 769px) {
       flex-shrink: 1;
@@ -133,10 +146,12 @@
 
 .recharge-numbers {
   margin: 0 0 40px;
+  display: flex;
+  flex-direction: column;
 
   @media (min-width: 769px) {
-    display: flex;
     margin: 0 0 60px;
+    flex-direction: row;
   }
 }
 
@@ -150,9 +165,33 @@
     text-align: center;
   }
 
+  .reverse-stats & {
+
+    &:nth-child(1) {
+
+      @media (max-width: 768px) {
+        margin-bottom: 0;
+      }
+    }
+
+    &:nth-child(2) {
+
+      @media (max-width: 768px) {
+        margin-bottom: 40px;
+      }
+    }
+  }
+
   p {
     font-size: 22px;
     text-transform: uppercase;
+
+    .smaller-numbers & {
+
+      @media (max-width: 420px) {
+        font-size: 17px;
+      }
+    }
   }
 
   strong {
@@ -165,6 +204,26 @@
     @media (max-width: 420px) {
       font-size: 62px;
     }
+
+    .smaller-numbers & {
+      font-size: 72px;
+
+      @media (max-width: 1240px) {
+        font-size: 6.5vw;
+      }
+
+      @media (max-width: 768px) {
+        font-size: 47px;
+      }
+
+      @media (max-width: 420px) {
+        font-size: 27px;
+      }
+    }
+
+    img {
+      vertical-align: top;
+    }
   }
 
   &:nth-child(1) {
@@ -176,6 +235,7 @@
 }
 
 .recharge-number-black {
+  order: 1;
 
   @media (min-width: 769px) {
     margin-right: 8%;
@@ -184,9 +244,14 @@
   p {
     color: $color-black-af-2;
   }
+
+  .reverse-stats & {
+    order: 2;
+  }
 }
 
 .recharge-number-blue {
+  order: 2;
 
   @media (min-width: 769px) {
     margin-right: 9%;
@@ -194,6 +259,10 @@
 
   p {
     color: $color-blue;
+  }
+
+  .reverse-stats & {
+    order: 1;
   }
 }
 
@@ -209,6 +278,13 @@
     display: flex;
     flex-direction: column-reverse;
     margin: 0 -20px;
+  }
+
+  .no-switch-button & {
+
+    @media (min-width: 769px) {
+      margin: 0 0 75px;
+    }
   }
 }
 

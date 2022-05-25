@@ -1,8 +1,18 @@
 {% macro render(data) %}{% spaceless %}
-<section class="section-black nm">
-    <div class="container top-ribbon">
-        <div class="top-ribbon-content">{{ data.content|raw }}</div>
-        <button class="ribbon-close">x</button>
-    </div>
+<section class="section-black{% if not data.margin %} nm{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+    {% if data.link %}
+        <a href="{{ data.link }}" target="_parent">
+    {% endif %}
+        <div class="container top-ribbon">
+            <div class="top-ribbon-content">
+                {{ data.content|raw }}
+            </div>
+            {% if not data.not_closable %}
+                <button class="ribbon-close">x</button>
+            {% endif %}
+        </div>
+    {% if data.link %}
+        </a>
+    {% endif %}
 </section>
 {% endspaceless %}{% endmacro %}

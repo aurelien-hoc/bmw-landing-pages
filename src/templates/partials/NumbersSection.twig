@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section class="section-numbers section-beige" style="background-image: url({{ data.img_src }});">
+<section class="section-numbers section-beige{% if not data.img_src %} without-image{% endif %}" {% if data.img_src %}style="background-image: url({{ data.img_src }});"{% endif %}>
     <div class="container">
         <div class="section-numbers-content">
             <h2>{{ data.title }}</h2>

@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-gray-light round-gray-light at-inner at-top nm">
+    <section id="{{ data.section_id }}" class="{% if not data.background_white %}section-gray-light round-gray-light at-inner at-top{% endif %} nm{% if data.no_switch_button %} no-switch-button{% endif %}{% if data.reverse_stats %} reverse-stats{% endif %}{% if data.smaller_numbers %} smaller-numbers{% endif %}">
         <div class="container">
             <div class="recharge-section-v3 recharge-section-v4" style="--images-ratio: {{ data.images_ratio }};">
                 <h2>{{ data.title }}</h2>
@@ -20,7 +20,7 @@
                                         <p><strong>{{ block.number_black }}</strong>{{ block.text_black }}</p>
                                     </div>
                                     <div class="recharge-number-blue">
-                                        <p><strong>{{ block.number_blue }}</strong>{{ block.text_blue }}</p>
+                                        <p><strong>{{ block.number_blue }}{% if block.icon_blue %}<img src="{{ block.icon_blue }}" alt="{{ block.icon_alt_blue }}">{% endif %}</strong>{{ block.text_blue }}</p>
                                     </div>
                                     <ul class="recharge-list">
                                         {% for item in block.list %}

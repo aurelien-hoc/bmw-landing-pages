@@ -1,0 +1,456 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {#    {% set data = {#}
+    {#        'content': '<p>Bénéficiez de toute la technologie et du confort BMW <a href="#" target="_parent">à partir de 295 €/mois<sup>(1)</sup></a></p>',#}
+    {#    }%}#}
+    {#    {% import 'partials/TopRibbon.twig' as TopRibbon %}#}
+    {#    {{ TopRibbon.render(data) }}#}
+
+    {% set data = {
+        'version': 'banner-switchable-v2',
+        'section_id': 'active-2-tourer',
+        'title': "La Nouvelle BMW Série 2 Active Tourer.",
+        'subtitle': "Le nouveau crossover compact familial.",
+        'subtitle_2': "Vivez une expérience électrique inédite.",
+        'logo': 'img/u06/u06-the-active-2-tourer.png',
+        'banner_1_desktop': 'img/u06/u06-banner-01-desktop.jpg',
+        'banner_1_mobile': 'img/u06/u06-banner-01-mobile.jpg',
+        'banner_1_alt': 'BMW u06 Hybride Rechargeable',
+        'banner_2_desktop': 'img/u06/u06-banner-02-desktop.jpg',
+        'banner_2_mobile': 'img/u06/u06-banner-02-mobile.jpg',
+        'banner_2_alt': 'BMW u06 Thermique',
+        'button_1_text': 'Hybride Rechargeable',
+        'button_2_text': 'Thermique',
+        'button_1_length': '207px',
+        'button_2_length': '118px',
+        'TDA_text': 'Réservez votre essai',
+        'TDA_title': 'Réservez votre essai',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06-ST',
+        'KMI_text': 'Demandez une offre',
+        'KMI_title': 'Demandez une offre',
+        'KMI_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+    }%}
+    {% import 'partials/BannerSwitchable.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'extra_class': 'no-border dark-medium',
+        'menu_links' : [
+            {
+                'text': 'En détails',
+                'id_nav': 'details',
+            },
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'view-360',
+            },
+            {
+                'text': 'Notre offre',
+                'id_nav': 'offer',
+            },
+            {
+                'text': 'Pour les pros',
+                'id_nav': 'professionnals',
+            },
+            {
+                'text': 'Classes énergétiques',
+                'id_nav': 'professionnals',
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'details',
+        'unique_id': 1,
+        'title': 'DANS LES MOINDRES DÉTAILS.',
+        'type_white': true,
+        'carousels' : [
+            [
+                {
+                    'img_src': 'img/iX3/iX3-desktop-grid01.jpg',
+                    'img_src_mobile': 'img/iX3/iX3-mobile-grid01.jpg',
+                    'img_alt': 'Disponible en version Hybride Rechargeable',
+                    'title': 'Habitacle High-tech.',
+                    'poppin_image_desktop': "img/iX3/iX3-grid-poppin-desktop01.jpg",
+                    'poppin_image_mobile': "img/iX3/iX3-grid-poppin-mobile01.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "Confortablement installé dans les sièges Advanced de série, profitez du poste de conduite BMW Live Cockpit Pro combinant un écran d’instruments entièrement numérique de 12,3’’ et un Control Display tactile de 12,3’’. Dialoguez avec votre Assistant Personnel Intelligent BMW et commandez vocalement les diverses fonctions de votre BMW iX3, y compris les applications de votre smartphone via l’intégration d’Android Auto et Google CarPlay.",
+                    'BLUE_CTA_text': 'Demandez une brochure',
+                    'BLUE_CTA_title': 'Demandez une brochure',
+                    'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=G08-GF',
+                    'GRAY_CTA_text': 'Réservez votre essai',
+                    'GRAY_CTA_title': 'Réservez votre essai',
+                    'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+                },
+                {
+                    'img_src': 'img/iX3/iX3-desktop-grid02.jpg',
+                    'img_src_mobile': 'img/iX3/iX3-mobile-grid02.jpg',
+                    'img_alt': 'Votre recharge sur autoroute illimitée pendant un an sur le réseau IONITY  (1)',
+                    'title': 'Votre recharge sur autoroute illimitée pendant un an sur le réseau IONITY <sup>(2)</sup>.',
+                    'poppin_image_desktop': "img/iX3/iX3-grid-poppin-desktop02.jpg",
+                    'poppin_image_mobile': "img/iX3/iX3-grid-poppin-mobile02.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "Avec l’achat de votre BMW iX3 neuve chez votre concessionnaire BMW, vous bénéficiez d’un an de recharge illimitée sur autoroute offert dans l'ensemble des stations du réseau IONITY. Dès l’activation de votre compte BMW Charging, vous pourrez profiter de 100% du réseau IONITY partout en France lors de vos trajets longues distances.",
+                    'BLUE_CTA_text': 'En savoir plus',
+                    'BLUE_CTA_title': 'En savoir plus',
+                    'BLUE_CTA_url': ' https://bmw-public-charging.com/web/bmw-fr/tariffs',
+                },
+                {
+                    'img_src': 'img/iX3/iX3-desktop-grid03.jpg',
+                    'img_src_mobile': 'img/iX3/iX3-mobile-grid03.jpg',
+                    'img_alt': 'Nouveau design sportif',
+                    'title': 'Nouveau design sportif.',
+                    'poppin_image_desktop': "img/iX3/iX3-grid-poppin-desktop03.jpg",
+                    'poppin_image_mobile': "img/iX3/iX3-grid-poppin-mobile03.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "La BMW iX3 se révèle plus sportive et exclusive que jamais : nouvelle double calandre, phares avant adaptatifs à LED affinés, arrière repensé avec des feux tridimensionnels à LED, Kit M Sport de série avec équipements exclusifs. Avec sa silhouette à la fois athlétique et élégante, il émane de la nouvelle BMW iX3 un charisme dynamique qui ne laisse personne indifférent.",
+                    'BLUE_CTA_text': 'Demandez une brochure',
+                    'BLUE_CTA_title': 'Demandez une brochure',
+                    'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=G08-GF',
+                    'GRAY_CTA_text': 'Réservez votre essai',
+                    'GRAY_CTA_title': 'Réservez votre essai',
+                    'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF ',
+                },
+                {
+                    'img_src': 'img/iX3/iX3-desktop-grid04.jpg',
+                    'img_src_mobile': 'img/iX3/iX3-mobile-grid04.jpg',
+                    'img_alt': 'Ecoresponsable de bout en bout.',
+                    'title': "Écoresponsable de bout en bout.",
+                    'subtitle': ' *Pilotage semi automatique | Disponible sur la version Thermique & Hybride Rechargeable',
+                    'poppin_image_desktop': "img/iX3/iX3-grid-poppin-desktop04.jpg",
+                    'poppin_image_mobile': "img/iX3/iX3-grid-poppin-mobile04.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "Produite exclusivement avec de l’électricité verte et des matériaux revalorisés et écoresponsables, la BMW iX3 combine le plaisir de conduire propre à BMW et la volonté de la marque de préserver l'environnement. Par exemple, son moteur électrique utilisant la technologie BMW eDrive de cinquième génération ne présente aucune terre rare.",
+                    'BLUE_CTA_text': 'Demandez une brochure',
+                    'BLUE_CTA_title': 'Demandez une brochure',
+                    'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=G08-GF',
+                    'GRAY_CTA_text': 'Réservez votre essai',
+                    'GRAY_CTA_title': 'Réservez votre essai',
+                    'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+                },
+                {
+                    'img_src': 'img/iX3/iX3-desktop-grid05.jpg',
+                    'img_src_mobile': 'img/iX3/iX3-mobile-grid05.jpg',
+                    'img_alt': "Profitez à 100% de votre BMW iX3 avec My BMW App.",
+                    'title': "Profitez à 100% de votre BMW iX3 avec My BMW App.",
+                    'poppin_image_desktop': "img/iX3/iX3-grid-poppin-desktop05.jpg",
+                    'poppin_image_mobile': "img/iX3/iX3-grid-poppin-mobile05.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "Grâce à My BMW App, vous pouvez gérer tous les aspects de votre BMW iX3 depuis le confort de votre smartphone. Vous pouvez préchauffer ou climatiser l’habitacle avant un départ, définir des créneaux de charge pour optimiser vos dépenses d’énergie, planifier vos itinéraires, (dé)verrouiller les portes à distance, localiser votre voiture et bien plus encore.",
+                    'BLUE_CTA_text': 'En savoir plus',
+                    'BLUE_CTA_title': 'En savoir plus',
+                    'BLUE_CTA_url': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-digital-services-and-connectivity/my-bmw-app.html',
+                },
+            ],
+        ]
+    }%}
+    {% import 'partials/CarouselsWithPoppinsV2.twig' as CarouselsWithPoppinsV2 %}
+    {{ CarouselsWithPoppinsV2.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'type_360_v2': true,
+        'version': '2',
+        'background_text': '<img class="img-fluid" src="img/u06/u06-logo_360.png" alt="The 2 Active Tourer">',
+        'section_id': 'vue-360',
+        'title': 'VUE 360°',
+        'icon_src': 'img/icon-360.svg',
+        'intro_text': "Visualiser et configurer la BMW iX3.",
+        'button_at_bottom': true,
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle iX',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/G08/41DU/FKHSW,P0416,S01VA,S0223,S0230,S02PA,S02VB,S02VC,S0302,S03MC,S0413,S0423,S0430,S0431,S0481,S0494,S04LU,S04T2,S04U0,S04U9,S04UR,S0534,S0548,S0552,S05AC,S05AL,S05AU,S05DA,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06NW,S06P1,S06U3,S06UX,S06WD,S0710,S0715,S0760,S0775,S07EY,S0854,S0881,S08R9,S08S3,S08TF,S08TR,S0925,S0ZEY,S0ZTX,S0ZWP/EI00256F,SE000001?expanded=true',
+        'second_button_text': 'Configurez-la',
+        'second_button_title': 'Configurer votre modèle iX',
+        'second_button_url': 'https://configure.bmw.fr/fr_FR/configure/G08/41DU/FKHSW,P0416,S01VA,S0223,S0230,S02PA,S02VB,S02VC,S0302,S03MC,S0413,S0423,S0430,S0431,S0481,S0494,S04LU,S04T2,S04U0,S04U9,S04UR,S0534,S0548,S0552,S05AC,S05AL,S05AU,S05DA,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06NW,S06P1,S06U3,S06UX,S06WD,S0710,S0715,S0760,S0775,S07EY,S0854,S0881,S08R9,S08S3,S08TF,S08TR,S0925,S0ZEY,S0ZTX,S0ZWP/EI00256F,SE000001?expanded=true',
+        'view360' : {
+            'folder': 'img/u06/360/',
+            'filename': 'u06-v2-a{index}.png',
+            'number_of_images': 72,
+            'interior': 'img/u06/u06-panoramique-interieur.jpg',
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set data = {
+        'section_id': 'offer',
+        'type': 'letter-by-letter',
+        'background_light': true,
+        'arrow_bottom_src': 'img/u06/light-arrow-bottom.svg',
+        'content': '<h2><span class="line"><span>La</span><span>&nbsp;</span><span>Nouvelle</span><span>&nbsp;</span><span>BMW</span></span><span class="line"><span>Série</span><span>&nbsp;</span><span>2</span><span>&nbsp;</span><span>Active</span><span>&nbsp;</span><span>Tourer</span><span>.</span></span></h2><p><span class="line"><span>Dès</span><span>&nbsp;</span><span>295€/mois<sup><span>(</span><span>1</span><span>)</span></sup></span></span></p>',
+    }%}
+    {% import 'partials/AnimatedText.twig' as AnimatedTextSection %}
+    {{ AnimatedTextSection.render(data) }}
+
+    {% set data = {
+        'title': 'BMW Série 2 Active Tourer',
+        'subtitle': 'Dès 295€/mois<sup>(1)</sup>',
+        'bonus': '+ Entretien <br> + extension de garantie inclus',
+        'text': 'Optez pour la sérénité en louant votre BMW Série 2 Active Tourer dès 295 €/mois sur 36 mois et pour 30 000 km. Par exemple, pour une BMW 218i Active Tourer, vous versez 36 loyers de 295 €/mois avec majoration du premier loyer de 2 936 €.',
+        'video_src': 'img/u06/u06-rewind.mp4',
+        'video_src_mobile': 'img/u06/u06-rewind-mobile-2.mp4',
+        'BLUE_CTA_text': 'Profitez de cette offre',
+        'BLUE_CTA_title': 'Profitez de cette offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'mode_image': true,
+        'img_src_desktop': 'img/u06/u06-bloc-offre-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-offre-mobile.jpg',
+        'img_alt': 'BMW u06 - Offre',
+    }%}
+    {% import 'partials/ScrollableVideoV2.twig' as ScrollableVideoV2 %}
+    {{ ScrollableVideoV2.render(data) }}
+
+    {% set chevronRightIcon %}
+        {% include './partials/InlineSvgs/ChevronRightWhiteIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'extraClasses': 'blue-ribbon',
+        'not_closable': true,
+        'margin': true,
+        'link': '#',
+        'content': '<p>Vous êtes professionnel ?<br> Découvrez toutes les offres dédiées aux entreprises avec votre concessionnaire.' ~ chevronRightIcon ~ '</p>',
+    }%}
+    {% import 'partials/TopRibbon.twig' as TopRibbon %}
+    {{ TopRibbon.render(data) }}
+
+    {% set data = {
+        'section_id': 'recharge',
+        'uid': '0165418',
+        'title': 'LA RECHARGE DE LA BMW iX3',
+        'no_switch_button': true,
+        'background_white': true,
+        'reverse_stats': true,
+        'button_1_text': 'Trajets quotidiens',
+        'button_2_text': 'Longues distances',
+        'button_1_length': '182px',
+        'button_2_length': '170px',
+        'blocks' : [
+            {
+                'title': 'Recharge sur une Wallbox (11kW). <sup data-tooltip="Temps de recharge minimum sur Wallbox et avec chargeur BMW Flexible Charger de 11 kW, tension d\'alimentation de 400 V, courant de 16 A (triphasé). Lors d’une recharge avec une Wallbox, il s’agit d’une recharge AC avec un niveau de charge 0-100% de 11 kW." class="info"></sup>',
+                'img_src': 'img/i4/i4-recharge-v2.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'number_black': '100 km',
+                'text_black': "DE TRAJET EN VILLE",
+                'number_blue': '1h37 min',
+                'text_blue': 'De temps de recharge',
+                'icon_blue': 'img/u06/picto-electromobilite.svg',
+                'icon_alt_blue': 'Électromobilité',
+                'list' : [
+                {
+                    'time': '1h37',
+                    'text': 'sur une Wallbox (11kW)',
+                },
+                {
+                    'time': '2h25',
+                    'text': 'sur une Wallbow (7,4kW)',
+                },
+                {
+                    'time': '10h37 - ',
+                    'text': 'sur une prise domestique avec le BMW Flexible Charger (1,8kW)',
+                },
+            ],
+                'animation_src': 'img/iX3/iX3-map_1_desktop.gif',
+                'animation_src_mobile': 'img/iX3/iX3-map_1_mobile.gif',
+                'text_bold': "",
+                'text_normal': "
+            Où que vous alliez, la BMW iX3 vous accompagne pour tous vos trajets du quotidien. <br>
+            <strong>À la maison,</strong> rechargez sur ma borne de recharge 7kW installée par nos partenaires.<br>
+				<strong>Au travail,</strong> rechargez grâce à la borne mis à disposition par votre employeur. <br>
+            <strong>Pour vos courses,</strong> rechargez grâce à la carte BMW Charging sur les bornes en supermarchés ou en voirie. <br>
+            <strong>Au restaurant,</strong> rechargez à destination grâce à la carte BMW Charging sur les bornes publiques.",
+                'BLUE_CTA_text': 'Réservez un essai',
+                'BLUE_CTA_title': 'Réservez un essai',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+            },
+            {
+                'title': 'Recharge sur une borne Haute Puissance (150kW). <sup data-tooltip="Temps de recharge minimal sur une borne publique DC d\'une puissance maximale de 350 kW. Sur une borne de recharge haute puissance du réseau IONITY par exemple, vous pouvez recharger votre véhicule avec la puissance de recharge maximale pour votre véhicule. Il s’agit d’une recharge DC avec niveau de charge 10-80%." class="info"></sup>',
+                'img_src': 'img/i4/i4-recharge-v2.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'number_black': '700 km',
+                'text_black': "DE TRAJET",
+                'number_blue': '49 min',
+                'text_blue': 'De temps de recharge',
+                'icon_blue': 'img/u06/picto-electromobilite.svg',
+                'icon_alt_blue': 'Électromobilité',
+                'list' : [
+                {
+                    'time': '49 min - ',
+                    'text': 'sur une borne de recharge DC sur autoroute (150kW)',
+                },
+                {
+                    'time': '2h20 min - ',
+                    'text': 'sur une borne de recharge rapide (50kW)',
+                },
+                {
+                    'time': '11h37 - ',
+                    'text': 'sur une borne de recharge AC sur la voie publique (11kW)',
+                },
+            ],
+                'animation_src': 'img/u06/u06-map_2_desktop.gif',
+                'animation_src_mobile': 'img/u06/u06-map_2_mobile.gif',
+                'text_normal': "Avec une puissance de recharge maximale de 150 kW, la BMW iX3 vous garantit des temps de recharge réduits pour tous vos trajets longues distances.<br>  Entrez la destination dans la navigation de votre BMW iX3 pour planifier votre itinéraire et retrouvez facilement vos points de recharge sur la route.<br><br>Que vous partiez en vacances ou pour vos déplacements professionnels, la BMW iX3 se prête à tous vos trajets, peu importe la distance.",
+                'BLUE_CTA_text': 'Réservez un essai',
+                'BLUE_CTA_title': 'Réservez un essai',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+            },
+        ]
+    }%}
+    {% import 'partials/RechargeSectionV4.twig' as RechargeSectionV4 %}
+    {{ RechargeSectionV4.render(data) }}
+
+    {% set data = {
+        'section_id': 'professionnels',
+        'title': 'POUR LES PROFESSIONNELS',
+        'subtitle': 'Des avantages pour vos entreprises',
+        'img_src': 'img/u06/u06-v2-b2b-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
+        'img_alt': 'Pour les professionnels',
+        'image_left': true,
+        'light_background': true,
+        'dark_image': true,
+        'text': "Profitez de la BMW iX3 et de son autonomie allant jusqu'à 461 km<sup>(3)</sup> dès 495€ /mois<sup>(1)</sup> . Avec sa connectivité à bord et son espace optimal, ce SUV 100% électrique vous garantit un maximum de plaisir au volant.",
+        'list' : [
+            {
+                'text': "Profitez de la TVA récupérable à 100% sur l’électricité",
+            },
+            {
+                'text': '1000 € de bonus écologique',
+            },
+            {
+                'text': "Exonération de la taxe sur les émissions de CO2",
+            },
+        ],
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demande-de-contact.html?product=G08&activite=VAE',
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': 'en-quelques-chiffres',
+        'title': 'BMW iX3 EN QUELQUES CHIFFRES',
+        'numbers': [
+            {
+                'number': '<strong>495 €</strong>/mois<sup>(1)</sup>',
+                'text': "Accédez à toute la technologie et au confort de la BMW iX3 dès 495 €/mois<sup>(1)</sup>.",
+            },
+            {
+                'number': '<strong>461 km<sup>(3)</sup></strong>',
+                'text': "Bénéficiez même d’une autonomie de 574 km pour vos trajets en ville.",
+            },
+            {
+                'number': '<strong>07 min<sup>(4)</sup></strong>',
+                'text': "Rechargez 100 km d’autonomie en 7 minutes sur une borne Haute Puissance.",
+            }
+        ],
+        'BLUE_CTA_text': 'Demandez une offre',
+        'BLUE_CTA_title': 'Demandez une offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=G08-GF',
+        'GRAY_CTA_text': 'Réservez votre essai',
+        'GRAY_CTA_title': 'Réservez votre essai',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+    }%}
+    {% import 'partials/NumbersSection.twig' as NumbersSection %}
+    {{ NumbersSection.render(data) }}
+
+    {% set data = {
+        'BLUE_CTA_text': "Téléchargez l'app",
+        'BLUE_CTA_title': "Téléchargez l'app",
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=G08-GF',
+        'slides' : [
+            {
+                'title': "AVEC MY BMW APP,<br><strong>CONNECTEZ-VOUS<br> À L'UNIVERS DE BMW.</strong>",
+                'text': 'Découvrez nos dernières actualités, nos évènements exclusifs et des conseils pour l’utilisation de votre BMW.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_alt': 'BMW App',
+            },
+            {
+                'title': "AVEC MY BMW APP SLIDE 2,<br><strong>CONNECTEZ-VOUS<br> À L'UNIVERS DE BMW.</strong>",
+                'text': 'Test découvrez nos dernières actualités, test nos évènements exclusifs et des conseils pour l’utilisation de votre BMW.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_alt': 'BMW App',
+            },
+            {
+                'title': "AVEC MY BMW APP SLIDE 2,<br><strong>CONNECTEZ-VOUS<br> À L'UNIVERS DE BMW.</strong>",
+                'text': 'Test découvrez nos dernières actualités, test nos évènements exclusifs et des conseils pour l’utilisation de votre BMW.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-mobile-1.png',
+                'img_alt': 'BMW App',
+            },
+        ]
+    }%}
+    {% import 'partials/CarouselApp.twig' as CarouselApp %}
+    {{ CarouselApp.render(data) }}
+
+    {% set data = {
+        'type': 'gray-dark-bg nm',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW Série 2 Active Tourer 218i',
+                'src': 'img/u06/U06_ML_Gradient_Gauche.png',
+                'alt': 'Diagnostique énergie',
+            },
+            {
+                'title': 'BMW Série 2 Active Tourer 230e xDrive',
+                'src': 'img/u06/U06_ML_Gradient_Droite.png',
+                'alt': 'Diagnostique énergie'
+            }
+        ],
+        'html': "Consommation mixte combinée de la BMW Série 2 Active Tourer selon
+                motorisations : 4,8 à 6,6 l/100 km. Émissions de CO2 combinées : 125 à
+                150 g/km.<br><br>
+                Depuis le 1er septembre 2018, les véhicules légers neufs
+                sont réceptionnés en Europe sur la base de la procédure d'essai
+                harmonisée pour les véhicules légers (WLTP), procédure d'essai
+                permettant de mesurer la consommation de carburant et les émissions de
+                CO2, plus réaliste que la procédure NEDC précédemment utilisée. Les
+                valeurs indiquées s'appliquent à un véhicule en équipement de base en
+                Allemagne, les écarts tiennent compte des différences dans les dimensions
+                des jantes et des pneus choisis et de l’équipement en option
+                sélectionné.<br><br>
+                Les valeurs officielles de consommation et d'autonomie
+                électrique ont été déterminées selon la méthode de mesure prescrite et
+                correspondent au VO (UE) 715/2007. Indication dans la procédure WLTP de
+                toutes les options. Pour les véhicules nouvellement homologués depuis le
+                01/01/2021, les données officielles n’existent plus qu’après WLTP. Vous
+                trouverez de plus amples informations sur les méthodes de mesure NEFZ
+                et WLTP à l’adressewww.bmw.com/wltp.<br><br>
+                Les valeurs de consommation électrique sont données pour
+                une température ambiante et de batterie de 23 degrés sans activation
+                des consommateurs auxiliaires d’énergie électrique tels que chauffage de
+                siège, écrans, climatisation. La consommation individuelle peut varier
+                (profil de conduite, température, conditions ambiantes). La consommation
+                est basée sur le WLTP Best Case.<br><br>
+                Pour ces véhicules, le calcul des taxes et autres
+                redevances liées au véhicule et également basées sur les émissions de
+                CO2 pourra prendre pour référence d'autres valeurs que celles
+                mentionnées ici.<br><br>
+                Vous trouverez de plus amples informations sur les
+                méthodes de mesure WLTP et NEDC à l’adresse:
+                https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html<br><br>
+                Pour de plus amples renseignements sur la consommation
+                de carburant officielle et les émissions de CO2 des nouvelles voitures
+                particulières, veuillez consulter le guide pratique (intitulé «
+                Consommations conventionnelles de carburant et émissions de gaz
+                carbonique ») disponiblegratuitement dans tous les points de vente ou
+                auprès de l’ADEME (Agence de l’Environnement et de la Maîtrise de
+                l’Énergie), Éditions, 2 square Lafayette, BP 406, F-49004 Angers Cedex
+                01).<br><br>
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
+                RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
+                ¹ Exemple pour une BMW 218i Active Tourer. 36 loyers de 295 €/mois, et avec majoration du premier loyer de 3000 €. Location Longue Durée sur 36 mois et pour 30000km incluant Entretien** et extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier. Offre réservée aux particuliers pour toute commande d’une BMW 218i Active Tourer  dans les concessions BMW participantes jusqu'au 31/03/2022 et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation mixte combinée : 6,2 - 6,6 l/100 km. CO2 combinée : 140 - 150 g/km - Norme WLTP.   Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour ceux-ci (WLTP) de sorte que la mesure de la consommation de carburant et d’émissions de CO² est plus réaliste que celle de l’ex procédure NEDC.**Hors pièces d'usure.<br><br>
+                Modèle présenté : BMW 230xe Active Tourer M Sport avec options. 36 loyers de 685 €/mois et avec majoration du premier loyer de 4 500 €.<br><br>
+                Modèle présenté : BMW 218i Active Tourer Luxury avec options. 36 loyers de 365 €/mois et avec majoration du premier loyer de 3 300 €.",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

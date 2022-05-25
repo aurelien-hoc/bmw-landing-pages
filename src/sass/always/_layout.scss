@@ -261,3 +261,17 @@ section {
     background: #eee4d4;
   }
 }
+
+.only-desktop {
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.only-mobile {
+
+  @media (min-width: 769px) {
+    display: none;
+  }
+}
