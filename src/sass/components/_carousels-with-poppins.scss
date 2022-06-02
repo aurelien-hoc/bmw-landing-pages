@@ -97,7 +97,8 @@
   }
 }
 
-.carousels-with-poppins-section:not(.carousels-with-poppins-v2) {
+//.carousels-with-poppins-section:not(.carousels-with-poppins-v2) {
+.carousels-with-poppins-section {
 
   .glide[class*="poppin-carousel"] {
 
@@ -141,44 +142,44 @@
 
   .glide[class*="poppin-carousel"] {
 
-    @media (max-width: 768px) {
-      width: 90vw;
-      margin: 0 0 0 5vw;
-    }
-
-    .glide__track {
-
-      @media (max-width: 768px) {
-        overflow: visible;
-      }
-    }
-
+  //  @media (max-width: 768px) {
+  //    width: 90vw;
+  //    margin: 0 0 0 5vw;
+  //  }
+  //
+  //  .glide__track {
+  //
+  //    @media (max-width: 768px) {
+  //      overflow: visible;
+  //    }
+  //  }
+  //
     .glide__slides {
       align-items: center;
     }
-
-    .glide__slide {
-
-      @media (max-width: 768px) {
-        padding: 0;
-      }
-    }
-
-    &.glide--dragging {
-
-      .grid-with-poppins-btn {
-
-        @media (max-width: 768px) {
-          transform: scale(0.95);
-        }
-      }
-    }
+  //
+  //  .glide__slide {
+  //
+  //    @media (max-width: 768px) {
+  //      padding: 0;
+  //    }
+  //  }
+  //
+  //  &.glide--dragging {
+  //
+  //    .grid-with-poppins-btn {
+  //
+  //      @media (max-width: 768px) {
+  //        transform: scale(0.95);
+  //      }
+  //    }
+  //  }
   }
 
-  .poppin-carousel-list-item-image {
-
-    @media (max-width: 768px) {
-      border-radius: 15px;
-    }
-  }
+  //.poppin-carousel-list-item-image {
+  //
+  //  @media (max-width: 768px) {
+  //    border-radius: 15px;
+  //  }
+  //}
 }

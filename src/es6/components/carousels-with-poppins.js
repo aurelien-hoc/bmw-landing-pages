@@ -150,7 +150,8 @@ export function initializeCarouselsWithPoppins() {
             breakpoints: {
               768: {
                 perView: 1,
-                gap: 13,
+                // gap: 13 background si carousel mobile,
+                gap: 0,
                 startAt: 2,
               }
             }

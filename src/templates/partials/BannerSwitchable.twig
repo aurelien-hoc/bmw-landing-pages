@@ -14,7 +14,12 @@
         <div class="banner-switchable-content">
             <div class="container">
                 <img width="390" src="{{ data.logo }}" alt="{{ data.title }}"/>
-                <h1>{{ data.title }}</h1>
+                {% if data.switchable_subtitle %}
+                    {% if data.title %}<h1 class="banner-switchable-title active">{{ data.title }}</h1>{% endif %}
+                    {% if data.title_2 %}<h1 class="banner-switchable-title">{{ data.title_2 }}</h1>{% endif %}
+                {% else %}
+                    <h1>{{ data.title }}</h1>
+                {% endif %}
                 {% if data.subtitle %}<p class="banner-switchable-subtitle active">{{ data.subtitle }}</p>{% endif %}
                 {% if data.subtitle_2 %}<p class="banner-switchable-subtitle">{{ data.subtitle_2 }}</p>{% endif %}
                 <div class="banner-switchable-buttons">
