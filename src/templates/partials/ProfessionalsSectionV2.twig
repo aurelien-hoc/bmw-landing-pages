@@ -16,8 +16,12 @@
                             </a>
                         {% endif %}
                         <div class="professionals-v2-image-mobile-content">
-                            <h2>{{ data.title }}</h2>
-                            <h3>{{ data.subtitle }}</h3>
+                            {% if data.title %}
+                                <h2>{{ data.title }}</h2>
+                            {% endif %}
+                            {% if data.subtitle %}
+                                <h3>{{ data.subtitle }}</h3>
+                            {% endif %}
                         </div>
                     </div>
                     <p>{{ data.text }}</p>

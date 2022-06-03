@@ -1,7 +1,7 @@
 {% macro render(data) %}{% spaceless %}
 <section class="section-black{% if not data.margin %} nm{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
     {% if data.link %}
-        <a href="{{ data.link }}" target="_parent">
+        <a href="{{ data.link }}" target="{% if data.target_blank %}_blank{% else %}_parent{% endif %}">
     {% endif %}
         <div class="container top-ribbon">
             <div class="top-ribbon-content">
