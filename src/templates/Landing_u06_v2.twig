@@ -49,10 +49,6 @@
                 'id_nav': 'vue-360',
             },
             {
-                'text': "L'offre",
-                'id_nav': 'offer',
-            },
-            {
                 'text': 'Votre électromobilité',
                 'id_nav': 'electromobility',
             },
@@ -153,39 +149,6 @@
     }%}
     {% import 'partials/360Section.twig' as View360Section %}
     {{ View360Section.render(data) }}
-
-    {% set data = {
-        'section_id': 'offer',
-        'type': 'letter-by-letter',
-        'background_light': true,
-        'arrow_bottom_src': 'img/u06/light-arrow-bottom.svg',
-        'content': '<h2>
-                      <span class="line"><span>La</span><span>&nbsp;</span><span>Nouvelle</span><span>&nbsp;</span><span>BMW</span><span>&nbsp;</span><span>Série</span><span>&nbsp;</span><span>2</span><span>&nbsp;</span><span>Active</span><span>&nbsp;</span><span>Tourer</span></span>
-                      <span class="line"><span>Hybride</span><span>&nbsp;</span><span>Rechargeable</span></span>
-                      <span class="line"><span>Finition M Sport ou Luxury.</span></span>
-                    </h2>
-                    <p><span>À 495€/mois sans aucun apport.<sup>(1)</sup><span>',
-    }%}
-    {% import 'partials/AnimatedText.twig' as AnimatedTextSection %}
-    {{ AnimatedTextSection.render(data) }}
-
-    {% set data = {
-        'title': 'BMW Série 2 Active Tourer Hybride Rechargeable Finition M Sport ou Luxury.',
-        'subtitle': 'À 495€/mois sans aucun apport.<sup>(1)</sup>',
-        'bonus': '',
-        'text': 'BMW Série 2 Active Tourer Hybride Rechargeable offrant plus de 93 km d’autonomie en mode électrique. Équipement complet incluant :<br>+ la peinture métallisée<br>+ l’écran panoramique tactile BMW Curved Display et son système de navigation connectée<br>+ la recharge sans fil par induction pour votre smartphone<br>+ l’accès confort<br>+ les projecteurs Full LED<br>+ le système d’aide au stationnement avec caméra de recul.',
-        'video_src': 'img/u06/u06-rewind.mp4',
-        'video_src_mobile': 'img/u06/u06-rewind-mobile-2.mp4',
-        'BLUE_CTA_text': 'Personnalisez cette offre avec votre concessionnaire',
-        'BLUE_CTA_title': 'Personnalisez cette offre avec votre concessionnaire',
-        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
-        'mode_image': true,
-        'img_src_desktop': 'img/u06/u06-bloc-offre-desktop.jpg',
-        'img_src_mobile': 'img/u06/u06-bloc-offre-mobile.png',
-        'img_alt': 'BMW u06 - Offre',
-    }%}
-    {% import 'partials/ScrollableVideoV2.twig' as ScrollableVideoV2 %}
-    {{ ScrollableVideoV2.render(data) }}
 
     {% set chevronRightIcon %}
         {% include './partials/InlineSvgs/ChevronRightWhiteIcon.twig' %}
@@ -327,10 +290,6 @@
             {
                 'number': '<strong>326 ch<sup>**</sup></strong>',
                 'text': "Profitez d'une dynamique de conduite exaltante jusqu'à 326 ch.",
-            },
-            {
-                'number': '<strong>495 €</strong>/mois sans apport<sup>1</sup>',
-                'text': "Accédez à toute la technologie et au confort de la BMW Série 2 Active Tourer Hybride Rechargeable M Sport ou Luxury à 495 €/mois¹ sans aucun apport.",
             }
         ],
         'BLUE_CTA_text': 'Demandez une offre',
@@ -404,8 +363,6 @@
 
                 BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
                 RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
-
-                ¹ Exemple pour une BMW 225e xDrive Active Tourer finition Luxury ou M Sport avec options (Pack Premium et peinture métalisée). 36 loyers 495 €/mois composé de 463 € (loyer hors assurance) et de 32 € de Protection Perte Financière. Sans apport. Location Longue Durée sur 36 mois et pour 30000 km incluant l'entretien(1), l'extension de garantie et la Protection Perte Financière(2). Bonus écologique de 5000€ déduit(3). Offre réservée aux particuliers pour toute commande d’une BMW Série 2 Active Tourer 225e xDrive M Sport dans les concessions participantes avant le 30/06/2022 sous réserve d'acceptation par BMW Finance, SNC - au capital de 87 000 000 € - ayant son siège social au 5 rue des Hérons 78180 Montigny-le-Bretonneux, courtier en Assurances inscrit à l’ORIAS sous le n°07 008 883 (www.orias.fr), détails sur BMW.fr. Modèle présenté : BMW 230e xDrive Active Tourer finition M Sport avec options aux mêmes contions. 36 loyers 715 €/mois composé de 674 € (loyer hors assurance) et de 41 € de Protection Perte Financière. (1)Hors pièces d'usure. (2)La protection Perte Financière est une assurance proposée par BMW Finance et liée à la souscription d’un Contrat de LLD, ne pouvant être acquises séparément. Elle est accordée selon les conditions prévues au contrat n° 8424823 souscrit auprès de MMA IARD Assurances Mutuelles, société d’assurance mutuelle à cotisations fixes, siège social: 14 bld Marie et Alexandre Oyon, 72030 Le Mans Cedex 9, 775 652 126 RCS Le Mans, et MMA IARD, SA au capital de 537 052 368 €, siège social : 14 bld Marie et Alexandre Oyon, 72030 Le Mans Cedex 9, 440 048 882 RCS Le Mans, sociétés appartenant au groupe COVEA et régies par le Code des assurances. MMA et BMW Finance SNC sont soumis au contrôle de l’Autorité de Contrôle Prudentiel et de Résolution - 4 Place de Budapest CS 92459 75436 Paris Cedex 09. (3) Sous réserve d’éligibilité, conditions sur service-public.fr.<br><br>
 
 				<b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
 				Pensez à covoiturer. <br>
