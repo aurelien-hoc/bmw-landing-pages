@@ -26,6 +26,14 @@
       margin-bottom: 17px;
     }
   }
+
+  &.without-image {
+    margin-bottom: 0;
+
+    @media (min-width: 1051px) {
+      margin-bottom: 55px;
+    }
+  }
 }
 
 .section-numbers-content {
@@ -38,6 +46,10 @@
     display: flex;
     flex-direction: column;
   }
+
+  .without-image & {
+    width: 100%;
+  }
 }
 
 .section-numbers-list {
@@ -48,7 +60,7 @@
   display: flex;
 
   @media (min-width: 1051px) {
-    justify-content: space-between;
+    justify-content: center;
   }
 
   @media (max-width: 1050px) {
@@ -63,6 +75,13 @@
 
     @media (max-width: 1050px) {
       width: 50%;
+    }
+
+    .without-image & {
+
+      @media (min-width: 1051px) {
+        width: 32%;
+      }
     }
 
     &:last-child {

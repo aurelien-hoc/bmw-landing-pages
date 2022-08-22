@@ -1,0 +1,209 @@
+.section-carousel-app {
+
+  @media (min-width: 769px) {
+  }
+
+  .container {
+
+    @media (max-width: 768px) {
+      padding: 0;
+    }
+  }
+}
+
+.carousel-app {
+  position: relative;
+  background: #f1f1f1;
+
+  @media (min-width: 769px) {
+    padding-left: 100px;
+    padding-bottom: 35px;
+    padding-top: 20px;
+  }
+
+  @media (max-width: 768px) {
+    padding-bottom: 55px;
+    padding-left: 20px;
+    padding-top: 20px;
+  }
+
+  .button-center {
+    width: 65%;
+    margin-bottom: 32px;
+
+    @media (max-width: 768px) {
+      padding-right: 20px;
+    }
+
+    @media (min-width: 769px) {
+      width: 80%;
+      margin-bottom: 0;
+    }
+
+    .button-block {
+
+      @media (max-width: 768px) {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+.carousel-app-glide {
+  position: static;
+
+  .glide__track {
+    overflow: visible;
+  }
+
+  .glide__slides {
+    transform:none !important;
+    width:auto !important;
+    display: grid;
+    grid-template-areas: 'slide';  //create a 1x1 grid where the single cell is called slide
+    overflow: visible;
+  }
+
+  .glide__slide {
+    margin: 0 !important;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    grid-area: slide;  //assign all child slides to the cell
+  }
+
+  .glide__slide--active {
+    z-index:1;
+    opacity:1;
+  }
+
+  .glide__arrows {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+
+    @media (min-width: 769px) {
+      flex-direction: column;
+      height: 100%;
+      width: 100px;
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: row-reverse;
+    }
+
+    button {
+      width: 50%;
+      height: 100%;
+      background: $color-black-af-2;
+      border: 0;
+      outline: 0;
+      border-radius: 0;
+      left: 0;
+      right: 0;
+      top: 0;
+      transform: none;
+      position: static;
+
+      @media (min-width: 769px) {
+        width: 100%;
+        height: 50%;
+      }
+
+      + button {
+
+        @media (min-width: 769px) {
+          border-top: 1px solid #F1F1F1;
+        }
+
+        @media (max-width: 768px) {
+          border-right: 1px solid #F1F1F1;
+        }
+      }
+    }
+  }
+}
+
+.carousel-app-item {
+  display: flex;
+}
+
+.carousel-app-left {
+
+  @media (max-width: 768px) {
+    width: 65%;
+  }
+
+  @media (min-width: 769px) {
+    width: 80%;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.25;
+
+    @media (min-width: 769px) {
+      font-size: 31px;
+      line-height: 1.23;
+      margin: 30px 0 20px 45px;
+    }
+
+    strong {
+      display: block;
+    }
+
+    br {
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+  }
+
+  p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #212020;
+
+    @media (max-width: 768px) {
+      //max-width: 65%;
+      margin-bottom: 50px;
+    }
+
+    @media (min-width: 769px) {
+      font-size: 16px;
+      margin: 0 0 0 45px;
+    }
+  }
+}
+
+.carousel-app-right {
+  margin-top: auto;
+  margin-bottom: -80px;
+
+  @media (max-width: 768px) {
+    width: 35%;
+  }
+
+  @media (min-width: 769px) {
+    width: 20%;
+    margin-bottom: -83px;
+  }
+
+  img {
+    width: auto;
+    height: 228px;
+
+    @media (min-width: 769px) {
+      height: 285px;
+    }
+
+    @media (max-width: 768px) {
+      float: right;
+    }
+  }
+}

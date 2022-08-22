@@ -122,3 +122,69 @@
     }
   }
 }
+
+.scrollable-video-v2 {
+
+  .scrollable-video-layer {
+
+    @media (max-width: 768px) {
+      position: static;
+      padding: 0;
+      height: auto;
+      width: auto;
+    }
+
+    .container {
+
+      @media (max-width: 768px) {
+        padding: 0;
+      }
+    }
+  }
+
+  .scrollable-video-content {
+    position: relative;
+    z-index: 0;
+
+    @media (min-width: 769px) {
+      margin-right: 0;
+      margin-left: auto;
+      background: transparent;
+    }
+
+    @media (max-width: 768px) {
+      margin-top: -15px;
+      border-radius: 17px 17px 0 0;
+      background: $color-white;
+      padding-top: 25px;
+    }
+
+    &::before {
+
+      @media (min-width: 769px) {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        backdrop-filter: blur(9px);
+        box-shadow: 4px 4px 20px 12px rgba(0, 0, 0, 0.15);
+        background-image: linear-gradient(216deg, rgba(202, 207, 255, 0.48) 93%, rgba(168, 210, 255, 0.49) 3%);
+      }
+    }
+
+    p,
+    span,
+    strong,
+    h2 {
+
+      @media (min-width: 769px) {
+        color: $color-white;
+        border-color: $color-white;
+      }
+    }
+  }
+}

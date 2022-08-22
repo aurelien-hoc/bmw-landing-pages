@@ -1,13 +1,27 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}">
+    <section id="{{ data.section_id }}" class="{% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}">
         <div class="container">
             <div class="professionals-section-v2">
                 <div class="professionals-v2-content">
                     <div class="professionals-v2-image-mobile">
-                        <img class="img-fluid mobile" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                        {% if data.clickable_image %}
+                            <a class="only-mobile" href="{{ data.button_url }}" target="_parent">
+                        {% else %}
+                            <div class="professionals-v2-image only-mobile">
+                        {% endif %}
+                                <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                        {% if not data.clickable_image %}
+                            </div>
+                        {% else %}
+                            </a>
+                        {% endif %}
                         <div class="professionals-v2-image-mobile-content">
-                            <h2>{{ data.title }}</h2>
-                            <h3>{{ data.subtitle }}</h3>
+                            {% if data.title %}
+                                <h2>{{ data.title }}</h2>
+                            {% endif %}
+                            {% if data.subtitle %}
+                                <h3>{{ data.subtitle }}</h3>
+                            {% endif %}
                         </div>
                     </div>
                     <p>{{ data.text }}</p>
@@ -22,9 +36,17 @@
                         <a target="_parent" class="button-block button-gray" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                     </div>
                 </div>
-                <div class="professionals-v2-image">
-                    <img class="img-fluid desktop" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
-                </div>
+                {% if data.clickable_image %}
+                    <a class="professionals-v2-image only-desktop" href="{{ data.button_url }}" target="_parent">
+                {% else %}
+                    <div class="professionals-v2-image only-desktop">
+                {% endif %}
+                        <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                {% if not data.clickable_image %}
+                    </div>
+                {% else %}
+                    </a>
+                {% endif %}
             </div>
         </div>
     </section>

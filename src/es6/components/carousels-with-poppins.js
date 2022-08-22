@@ -141,17 +141,39 @@ export function initializeCarouselsWithPoppins() {
       let allCarouselsQty = 0
       allCarousels.forEach(carousel => {
         allCarouselsQty++
-        let glide = new Glide('.poppin-carousel-' + moduleUniqueId + '-' + allCarouselsQty, {
-          perView: 3,
-          gap: 0,
-          rewind: true,
-          startAt: 1,
-          // peek: {
+        if (carousel.classList.contains('poppin-carousel-v2')) {
+          let glide = new Glide('.poppin-carousel-' + moduleUniqueId + '-' + allCarouselsQty, {
+            perView: 5,
+            gap: 0,
+            rewind: true,
+            startAt: 1,
+            breakpoints: {
+              768: {
+                perView: 1,
+                // gap: 13 background si carousel mobile,
+                gap: 0,
+                startAt: 2,
+              }
+            }
+            // peek: {
             // before: 50,
-          //   after: 50
-          // }
-        })
-        glide.mount()
+            //   after: 50
+            // }
+          })
+          glide.mount()
+        } else {
+          let glide = new Glide('.poppin-carousel-' + moduleUniqueId + '-' + allCarouselsQty, {
+            perView: 3,
+            gap: 0,
+            rewind: true,
+            startAt: 1,
+            // peek: {
+            // before: 50,
+            //   after: 50
+            // }
+          })
+          glide.mount()
+        }
       })
 
       glide.on('build.after', () => {

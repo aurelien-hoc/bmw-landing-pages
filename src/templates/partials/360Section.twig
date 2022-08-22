@@ -8,14 +8,16 @@
     {% endif %}
 <section id="{{ data.section_id }}">
     <div class="container">
-        <div class="view360{% if data.mode_xl %} mode-xl{% endif %}{% if data.version %} version-{{ data.version }}{% endif %}">
+        <div class="view360{% if data.mode_xl %} mode-xl{% endif %}{% if data.version %} version-{{ data.version }}{% endif %}{% if data.button_at_bottom %} button-at-bottom{% endif %}">
             <h2{% if data.mode_xl %} class="f-xl"{% endif %}>
                 {% if not data.mode_xl %}<img width="50" height="50" src="{{ data.icon_src }}" alt="{{ data.icon_alt }}">{% endif %}
                 {{ data.title }}
             </h2>
             {% if data.subtitle %}<p class="f-xl-subtitle">{{ data.subtitle }}</p>{% endif %}
             {% if data.intro_text %}<p>{{ data.intro_text }}</p>{% endif %}
-            <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            {% if not data.button_at_bottom %}
+                <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+            {% endif %}
 
             <div class="wrapper-tabs-360 {% if data.type_360_v2 %} wrapper-bg-360 {% endif %}">
 
@@ -95,6 +97,12 @@
             </div>
             {% endif %}
         </div>
+        {% if data.button_at_bottom %}
+            <div class="button-center">
+                <a target="_parent" class="button-block button-blue" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                <a target="_parent" class="button-block button-gray" href="{{ data.second_button_url }}" title="{{ data.second_button_title }}">{{ data.second_button_text }}</a>
+            </div>
+        {% endif %}
     </div>
 </section>
 {% endspaceless %}{% endmacro %}

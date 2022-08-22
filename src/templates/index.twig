@@ -3,49 +3,66 @@
         'name': 'Page dispatch',
         'file': 'Page_dispatch_iframe.html',
         'status': 'Terminé',
+        'progress': '100',
         'role': 'Page de dispatch',
     },
     {
         'name': 'Landing i4',
         'file': 'Landing_i4_iframe.html',
         'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle i4',
     },
     {
         'name': 'Landing i4 - V2',
         'file': 'Landing_i4-v2_iframe.html',
-        'status': 'En cours',
+        'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle i4 - Seconde version',
     },
     {
         'name': 'Landing i3',
         'file': 'Landing_i3_iframe.html',
         'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle i3',
     },
     {
         'name': 'Landing iX',
         'file': 'Landing_iX_iframe.html',
         'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle iX',
     },
     {
         'name': 'Landing iX - V2',
         'file': 'Landing_iX-v2_iframe.html',
-        'status': 'En cours',
+        'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle iX - Seconde version',
     },
     {
         'name': 'Landing iX3',
         'file': 'Landing_iX3_iframe.html',
-        'status': 'En cours',
+        'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle iX3',
     },
     {
         'name': 'Landing U06',
         'file': 'Landing_u06_iframe.html',
         'status': 'Terminé',
+        'progress': '100',
         'role': 'Gabarit pour le modèle u06',
+    },
+    {
+        'name': 'Landing U06 - V2',
+        'file': 'Landing_u06_v2_iframe.html',
+        'status': 'En cours',
+        'progress': '5',
+        'role': 'Gabarit pour le modèle u06 - Seconde version',
+        'zeplin_desktop': 'https://app.zeplin.io/project/5ed0e098b46696b4e09743ce/screen/6281103c07cba61632b7860e',
+        'zeplin_mobile': 'https://app.zeplin.io/project/5ed0e098b46696b4e09743ce/screen/62835d3158b0701577612fe8',
     },
 ]) %}
 <!DOCTYPE html>
@@ -67,6 +84,7 @@
             <tr>
                 <th>Nom de la page</th>
                 <th>État</th>
+                <th>Progression</th>
                 <th>Rôle</th>
                 <th>Liens Zeplin</th>
             </tr>
@@ -77,6 +95,9 @@
                 <tr>
                     <th><a href="{{ PageData.file }}" target="_blank">{{ PageData.name }}</a></th>
                     <td>{{ PageData.status }}</td>
+                    <td>
+                        <progress max="100" value="{{ PageData.progress }}"> {{ PageData.progress }}% </progress>
+                    </td>
                     <td>{{ PageData.role }}</td>
                     <td>
                         {% if PageData.zeplin_desktop is defined %}<a href="{{ PageData.zeplin_desktop }}" target="_blank">Zeplin

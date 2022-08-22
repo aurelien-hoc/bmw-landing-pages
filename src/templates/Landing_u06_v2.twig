@@ -1,0 +1,375 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {#    {% set data = {#}
+    {#        'content': '<p>Bénéficiez de toute la technologie et du confort BMW <a href="#" target="_parent">à 495 €/mois sans aucun apport<sup>(1)</sup></a></p>',#}
+    {#    }%}#}
+    {#    {% import 'partials/TopRibbon.twig' as TopRibbon %}#}
+    {#    {{ TopRibbon.render(data) }}#}
+
+    {% set data = {
+        'version': 'banner-switchable-v2',
+        'section_id': 'active-2-tourer',
+        'switchable_subtitle': true,
+        'title': "Nouvelle BMW Série 2 Active Tourer.",
+        'title_2': "Nouvelle BMW Série 2 Active Tourer Hybride Rechargeable.",
+        'subtitle': "Le nouveau crossover compact familial.",
+        'subtitle_2': "Vivez une expérience électrique inédite.",
+        'logo': 'img/u06/u06-the-active-2-tourer.png',
+        'banner_1_desktop': 'img/u06/u06-banner-02-desktop.jpg',
+        'banner_1_mobile': 'img/u06/u06-banner-02-mobile.jpg',
+        'banner_1_alt': 'BMW u06 Thermique',
+        'banner_2_desktop': 'img/u06/u06-banner-01-desktop.jpg',
+        'banner_2_mobile': 'img/u06/u06-banner-01-mobile.jpg',
+        'banner_2_alt': 'BMW u06 Hybride Rechargeable',
+        'button_1_text': 'Thermique',
+        'button_2_text': 'Hybride Rechargeable',
+        'button_1_length': '118px',
+        'button_2_length': '207px',
+        'TDA_text': 'Demandez une offre',
+        'TDA_title': 'Demandez une offre',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'KMI_text': 'Réservez votre essai',
+        'KMI_title': 'Réservez votre essai',
+        'KMI_url': 'https://bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06',
+    }%}
+    {% import 'partials/BannerSwitchable.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'extra_class': 'no-border dark-medium',
+        'menu_links' : [
+            {
+                'text': 'Les détails',
+                'id_nav': 'details',
+            },
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'vue-360',
+            },
+            {
+                'text': 'Votre électromobilité',
+                'id_nav': 'electromobility',
+            },
+            {
+                'text': 'Réservez en ligne',
+                'id_nav': 'online-booking',
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'details',
+        'unique_id': 1,
+        'title': 'DANS LES MOINDRES DÉTAILS.',
+        'type_white': true,
+        'carousels' : [
+            [
+                {
+                    'img_src': 'img/u06/u06-v2-grid-1-desktop.jpg',
+                    'img_src_mobile': 'img/u06/u06-v2-grid-1-desktop.jpg',
+                    'img_alt': "Affichage tête haute avec réalité augmentée dans l'écran central.",
+                    'title': "Affichage tête haute avec réalité augmentée dans l'écran central.",
+                    'poppin_image_desktop': "img/u06/u06-v2-grid-1-mobile.jpg",
+                    'poppin_image_mobile': "img/u06/u06-v2-grid-1-mobile.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "Avec l'affichage avec réalité augmentée dans l'écran central, vous restez concentré sur la circulation tout en obtenant les informations relatives à votre trajet projetées en couleurs dans votre champ de vision direct. Par exemple, vous savez à tout moment quelle route emprunter, les limitations de vitesse ainsi que votre vitesse instantanée et êtes averti des risques de collision en temps réel.",
+                },
+                {
+                    'img_src': 'img/u06/u06-v2-grid-2-desktop.png',
+                    'img_src_mobile': 'img/u06/u06-v2-grid-2-desktop.png',
+                    'img_alt': 'My BMW App',
+                    'title': 'My BMW App.',
+                    'poppin_image_desktop': "img/u06/u06-v2-grid-2-mobile.png",
+                    'poppin_image_mobile': "img/u06/u06-v2-grid-2-mobile.png",
+                    'poppin_image_format': "horizontal",
+                    'text': "Restez connecté à votre BMW grâce à My BMW App. L'application vous permet de planifier vos trajets et d'envoyer directement votre destination à votre voiture depuis votre canapé. Vous pouvez également contrôler à distance l'autonomie restante, climatiser ou préchauffer l'habitacle, verrouiller/déverrouiller les portières et bien plus encore.",
+                },
+                {
+                    'img_src': 'img/u06/u06-v2-grid-3-desktop.jpg',
+                    'img_src_mobile': 'img/u06/u06-v2-grid-3-desktop.jpg',
+                    'img_alt': "Le système d'aide à la conduite Drive Assist Pro",
+                    'title': "Le système d'aide à la conduite Drive Assist Pro.",
+                    'poppin_image_desktop': "img/u06/u06-v2-grid-3-mobile.jpg",
+                    'poppin_image_mobile': "img/u06/u06-v2-grid-3-mobile.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "L'assistant de pilotage semi-automatique Drive Assist Pro vous aide rester serein dans toutes les situations de conduite, y compris dans les embouteillages. Il maintient les distances de sécurité et réagit en un éclair en cas de danger grâce à ses nombreuses technologies de pointe : régulateur de vitesse actif ACC+ avec fonction Stop&Go, avertisseur de risque de collision, système de freinage automatique...",
+                },
+                {
+                    'img_src': 'img/u06/u06-v2-grid-4-desktop.jpg',
+                    'img_src_mobile': 'img/u06/u06-v2-grid-4-desktop.jpg',
+                    'img_alt': "Jusqu'à 1455 litres de chargement.",
+                    'title': "Jusqu'à 1455 litres de chargement.",
+                    'poppin_image_desktop': "img/u06/u06-v2-grid-4-mobile.jpg",
+                    'poppin_image_mobile': "img/u06/u06-v2-grid-4-mobile.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "La modularité et la grande capacité de chargement allant jusqu'à 1 455 litres une fois les sièges rabattus font de la Nouvelle BMW Série 2 Active Tourer Hybride Rechargeable Finition M Sport un allié idéal pour les vacances. En ajoutant les accessoires d'origine BMW tels que le porte-vélos arrière et le coffre de toit, vous êtes bien équipé et fin prêt à sillonner les routes pour de nouvelles aventures.",
+                },
+                {
+                    'img_src': 'img/u06/u06-v2-grid-5-desktop.jpg',
+                    'img_src_mobile': 'img/u06/u06-v2-grid-5-desktop.jpg',
+                    'img_alt': "Design revisité.",
+                    'title': "Design revisité.",
+                    'poppin_image_desktop': "img/u06/u06-v2-grid-5-mobile.jpg",
+                    'poppin_image_mobile': "img/u06/u06-v2-grid-5-mobile.jpg",
+                    'poppin_image_format': "horizontal",
+                    'text': "La calandre affirmée et le design résolument sportif de la BMW Série 2 Active Tourer Hybride Rechargeable Finition M Sport en font un véhicule à l'allure remarquable. Les poignées de portes affleurantes intégrées soulignent la pureté de son design. Les vitres latérales, leur graphisme élancé et la précision des lignes confèrent à sa silhouette un contour empreint de dynamisme."
+                },
+            ],
+        ]
+    }%}
+    {% import 'partials/CarouselsWithPoppinsV2.twig' as CarouselsWithPoppinsV2 %}
+    {{ CarouselsWithPoppinsV2.render(data) }}
+
+    {# Note : 36 ou 72 pour le nombre d'images #}
+    {% set data = {
+        'type_360_v2': true,
+        'button_at_bottom': true,
+        'version': '2',
+        'background_text': '<img class="img-fluid" src="img/u06/u06-logo_360.png" alt="The 2 Active Tourer">',
+        'section_id': 'vue-360',
+        'title': 'VUE 360°',
+        'icon_src': 'img/icon-360.svg',
+        'intro_text': "Visualiser et configurer la BMW Série 2 Active Tourer.",
+        'button_text': 'Configurez-la',
+        'button_title': 'Configurer votre modèle Série 2 Active Tourer',
+        'button_url': 'https://configure.bmw.fr/fr_FR/configure/U06/21EA/FBLAT,P0668,S01CB,S01DF,S01LQ,S0230,S02PA,S02TE,S02VB,S0428,S0478,S04GN,S04T2,S04U9,S0548,S05AV,S05DM,S0654,S06AE,S06AF,S06AK,S06C4,S06WC,S0710,S0854,S0881,S08KA,S08R9,S08TF,S0ZC1,S0ZTX/EI00256F,SE000034?expanded=true',
+        'second_button_text':'Demandez une offre',
+        'second_button_title':'Demandez une offre',
+        'second_button_url':'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'view360' : {
+            'folder': 'img/u06/360/',
+            'filename': 'u06-v2-a{index}.png',
+            'number_of_images': 72,
+            'interior': 'img/u06/u06-panoramique-interieur.jpg',
+        }
+    }%}
+    {% import 'partials/360Section.twig' as View360Section %}
+    {{ View360Section.render(data) }}
+
+    {% set chevronRightIcon %}
+        {% include './partials/InlineSvgs/ChevronRightWhiteIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'extraClasses': 'blue-ribbon',
+        'not_closable': true,
+        'margin': true,
+        'target_blank': true,
+        'link': 'https://www.bmw.fr/fr/contact/campagne-vae/demande-de-contact-b2b.html ',
+        'content': '<p>Vous êtes professionnel ?<br> Découvrez toutes les offres dédiées aux entreprises avec votre concessionnaire.' ~ chevronRightIcon ~ '</p>',
+    }%}
+    {% import 'partials/TopRibbon.twig' as TopRibbon %}
+    {{ TopRibbon.render(data) }}
+
+    {% set data = {
+        'section_id': 'electromobility',
+        'uid': '0165418',
+        'title': 'VOTRE ÉLECTROMOBILITÉ.',
+        'no_switch_button': true,
+        'background_white': true,
+        'reverse_stats': true,
+        'smaller_numbers': true,
+        'button_1_text': 'Trajets quotidiens',
+        'button_2_text': 'Longues distances',
+        'button_1_length': '182px',
+        'button_2_length': '170px',
+        'blocks' : [
+            {
+                'title': 'Des trajets quotidiens avec la BMW Série 2 Active Tourer Hybride Rechargeable.',
+                'img_src': 'img/i4/i4-recharge-v2.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'number_black': '100%',
+                'text_black': "Avec le moteur électrique",
+                'number_blue': '110km',
+                'text_blue': 'En ville',
+                'icon_blue': 'img/u06/picto-electromobilite.svg',
+                'icon_alt_blue': 'Électromobilité',
+                'list' : [
+                    {
+                        'time': '1h37',
+                        'text': 'sur une Wallbox (11kW)',
+                    },
+                    {
+                        'time': '2h25',
+                        'text': 'sur une Wallbow (7,4kW)',
+                    },
+                    {
+                        'time': '10h37 - ',
+                        'text': 'sur une prise domestique avec le BMW Flexible Charger (1,8kW)',
+                    },
+                ],
+                'animation_src': 'img/iX3/iX3-map_1_desktop.gif',
+                'animation_src_mobile': 'img/iX3/iX3-map_1_mobile.gif',
+                'text_bold': "Avec la BMW Série 2 Active Tourer Hybride Rechargeable, vous pouvez rouler jusqu’à 110 km en ville en 100% électrique.",
+                'text_normal': "En cycle mixte, vous disposez d’une autonomie allant jusqu’à 93 km avant que le moteur thermique prenne le relais.",
+                'BLUE_CTA_text': 'Réservez un essai',
+                'BLUE_CTA_title': 'Réservez un essai',
+                'BLUE_CTA_url': 'https://bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06',
+            },
+            {
+                'title': "Des longues distances avec la BMW Série 2 Active Tourer Hybride Rechargeable.",
+                'img_src': 'img/i4/i4-recharge-v2.png',
+                'img_alt': 'Temps de recharge i4 eDrive40',
+                'number_black': 'Un trajet plus long ?',
+                'text_black': "Le thermique prend le relais",
+                'number_blue': '93km',
+                'text_blue': 'en cycle mixte',
+                'icon_blue': 'img/u06/picto-electromobilite.svg',
+                'icon_alt_blue': 'Électromobilité',
+                'list' : [
+                    {
+                        'time': '49 min - ',
+                        'text': 'sur une borne de recharge DC sur autoroute (150kW)',
+                    },
+                    {
+                        'time': '2h20 min - ',
+                        'text': 'sur une borne de recharge rapide (50kW)',
+                    },
+                    {
+                        'time': '11h37 - ',
+                        'text': 'sur une borne de recharge AC sur la voie publique (11kW)',
+                    },
+                ],
+                'animation_src': 'img/u06/u06-map_2_desktop.gif',
+                'animation_src_mobile': 'img/u06/u06-map_2_mobile.gif',
+                'text_bold': "Avec la BMW Série 2 Active Tourer Hybride Rechargeable, vous pouvez rouler jusqu’à 110 km en ville en 100% électrique.",
+                'text_normal': "En cycle mixte, vous disposez d’une autonomie allant jusqu’à 93 km avant que le moteur thermique prenne le relais.",
+                'BLUE_CTA_text': 'Réservez un essai',
+                'BLUE_CTA_title': 'Réservez un essai',
+                'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=G08-GF',
+            },
+        ]
+    }%}
+    {% import 'partials/RechargeSectionV4.twig' as RechargeSectionV4 %}
+    {{ RechargeSectionV4.render(data) }}
+
+    {% set data = {
+        'section_id': 'online-booking',
+        'title': false,
+        'subtitle': 'VOTRE BMW IMMÉDIATEMENT DISPONIBLE.',
+        'img_src': 'img/u06/u06-v2-b2b-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
+        'img_alt': 'Réservez en ligne',
+        'image_left': true,
+        'light_background': true,
+        'dark_image': true,
+        'clickable_image': true,
+        'text': "Gagnez du temps et achetez votre prochaine BMW directement en ligne. Consultez la liste des BMW neuves en stock et immédiatement disponibles dans l'ensemble du réseau de concessionnaires BMW et réservez celle qui vous correspond.",
+        'list' : [
+            {
+                'text': "Choisissez un modèle immédiatement disponible.",
+            },
+            {
+                'text': 'Réservez votre BMW en ligne.',
+            },
+            {
+                'text': "Finalisez l’achat directement avec votre concessionnaire.",
+            },
+            {
+                'text': "Votre BMW vous est livrée clé en main chez vous ou en concession.",
+            },
+        ],
+        'button_text': 'Voir les stocks disponibles',
+        'button_title': 'Voir les stocks disponibles',
+        'button_url': 'https://www.bmw.fr/fr/voiture-neuve.html#/results?modelRange=U06',
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': 'en-quelques-chiffres',
+        'title': 'BMW SÉRIE 2 ACTIVE TOURER HYBRIDE RECHARGEABLE EN QUELQUES CHIFFRES&nbsp:',
+        'numbers': [
+            {
+                'number': "<strong>Jusqu'à 110 km<sup>*</sup></strong>",
+                'text': "Bénéficiez d'une autonomie allant jusqu'à 110km pour vos trajets en ville.",
+            },
+            {
+                'number': '<strong>326 ch<sup>**</sup></strong>',
+                'text': "Profitez d'une dynamique de conduite exaltante jusqu'à 326 ch.",
+            }
+        ],
+        'BLUE_CTA_text': 'Demandez une offre',
+        'BLUE_CTA_title': 'Demandez une offre',
+        'BLUE_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'GRAY_CTA_text': 'Demandez une brochure',
+        'GRAY_CTA_title': 'Demandez une brochure',
+        'GRAY_CTA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-brochure.html?product=U06-ST',
+    }%}
+    {% import 'partials/NumbersSection.twig' as NumbersSection %}
+    {{ NumbersSection.render(data) }}
+
+    {% set data = {
+        'BLUE_CTA_text': "Téléchargez l'App",
+        'BLUE_CTA_title': "Téléchargez l'App",
+        'BLUE_CTA_url': ' http://b.mw/mybmwapp',
+        'slides' : [
+            {
+                'title': "AVEC MY BMW APP,<br><strong>CONNECTEZ-VOUS<br> À L'UNIVERS DE BMW.</strong>",
+                'text': 'Découvrez nos dernières actualités, nos évènements exclusifs et des conseils pour l’utilisation de votre BMW.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-01-desktop.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-01-mobile.png',
+                'img_alt': 'BMW App',
+            },
+            {
+                'title': "AVEC MY BMW APP,<br><strong>GARDEZ UN OEIL SUR VOTRE BMW</strong>",
+                'text': 'Suivez votre autonomie et programmez les recharges de votre BMW.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-03-desktop.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-03-mobile.png',
+                'img_alt': 'BMW App',
+            },
+            {
+                'title': "AVEC MY BMW APP,<br><strong>ACCÉDEZ À TOUS LES SERVICES BMW.</strong>",
+                'text': 'Suivez vos opérations de maintenance en atelier ou encore consultez votre espace BMW Finance.',
+                'img_src_desktop': 'img/u06/u06-carousel-app-02-desktop.png',
+                'img_src_mobile': 'img/u06/u06-carousel-app-02-mobile.png',
+                'img_alt': 'BMW App',
+            },
+        ]
+    }%}
+    {% import 'partials/CarouselApp.twig' as CarouselApp %}
+    {{ CarouselApp.render(data) }}
+
+    {% set data = {
+        'bigger_bold_texts': true,
+        'type': 'gray-dark-bg nm',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW 218i Active Tourer',
+                'src': 'img/u06/bmw_serie_2_active_tourer_218i_cat_d_150.png',
+                'alt': 'Diagnostique énergie',
+            },
+            {
+                'title': 'BMW 230e xDrive Active Tourer',
+                'src': 'img/u06/bmw_serie_2_active_tourer_230e xdrive_cat_a_30.png',
+                'alt': 'Diagnostique énergie'
+            },
+            {
+                'title': 'BMW 225e xDrive Active Tourer',
+                'src': 'img/u06/bmw_serie_2_active_tourer_225e_xdrive_cat_a_30.png',
+                'alt': 'Diagnostique énergie'
+            }
+        ],
+        'html': "Consommation mixte combinée de la BMW Série 2 Active Tourer selon motorisations : 0,6 à 6,6 l/100 km. Émissions de CO2 combinées : 14 à 150 g/km.<br><br>
+                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP), procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée. Les valeurs indiquées s'appliquent à un véhicule en équipement de base en Allemagne, les écarts tiennent compte des différences dans les dimensions des jantes et des pneus choisis et de l’équipement en option sélectionné..<br><br>
+                Les valeurs officielles de consommation et d'autonomie électrique ont été déterminées selon la méthode de mesure prescrite et correspondent au VO (UE) 715/2007. Indication dans la procédure WLTP de toutes les options. Pour les véhicules nouvellement homologués depuis le 01/01/2021, les données officielles n’existent plus qu’après WLTP. Vous trouverez de plus amples informations sur les méthodes de mesure NEFZ et WLTP à l’adressewww.bmw.com/wltp.<br><br>
+                Pour ces véhicules, le calcul des taxes et autres redevances liées au véhicule et également basées sur les émissions de CO2 pourra prendre pour référence d'autres valeurs que celles mentionnées ici.<br><br>
+                L’autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie, l’état de la batterie, l’utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.<br><br>
+                Vous trouverez de plus amples informations sur les méthodes de mesure WLTP et NEDC à l’adresse: https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html<br><br>
+                Pour de plus amples renseignements sur la consommation de carburant officielle et les émissions de CO2 des nouvelles voitures particulières, veuillez consulter le guide pratique (intitulé « Consommations conventionnelles de carburant et émissions de gaz carbonique ») disponiblegratuitement dans tous les points de vente ou auprès de l’ADEME (Agence de l’Environnement et de la Maîtrise de l’Énergie), Éditions, 2 square Lafayette, BP 406, F-49004 Angers Cedex 01).<br><br>
+
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
+                RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
+
+				<b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+				Pensez à covoiturer. <br>
+				Au quotidien, prenez les transports en commun.<br>
+				#SeDéplacerMoinsPolluer</b>"
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

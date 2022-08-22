@@ -2,8 +2,13 @@
   font-weight: 300;
   color: $color-grey;
   word-break: break-word;
-  .lom{
+
+  .lom {
     color: #000000;
+  }
+
+  &.bigger-bold-texts b {
+    font-size: 130%;
   }
 }
 
@@ -25,7 +30,8 @@
   }
 }
 
-.gray-bg {
+.gray-bg,
+.gray-dark-bg {
   background: $color-grey-lg;
   padding: 40px 0;
 
@@ -37,5 +43,14 @@
     color: $color-gray;
     font-size: 12px;
     line-height: 1.5;
+  }
+}
+
+.gray-dark-bg {
+  background: #272525;
+
+  .diagnostics li,
+  .legal-notice-section {
+    color: $color-white;
   }
 }

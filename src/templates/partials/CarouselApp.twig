@@ -1,0 +1,37 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-carousel-app">
+        <div class="container">
+            <div class="carousel-app">
+                {% if data.slides %}
+                    <div class="glide carousel-app-glide">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides">
+                                {% for item in data.slides %}
+                                    <li class="glide__slide carousel-app-item">
+                                        <div class="carousel-app-left">
+                                            <h3>{{ item.title }}</h3>
+                                            <p>{{ item.text }}</p>
+                                        </div>
+                                        <div class="carousel-app-right">
+                                            <img class="img-fluid only-desktop" src="{{ item.img_src_desktop }}" alt="{{ item.img_alt }}">
+                                            <img class="img-fluid only-mobile" src="{{ item.img_src_mobile }}" alt="{{ item.img_alt }}">
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="glide__arrows" data-glide-el="controls">
+                            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% include './InlineSvgs/ChevronRightWhiteIcon.twig' %}</button>
+                            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% include './InlineSvgs/ChevronLeftWhiteIcon.twig' %}</button>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if data.BLUE_CTA_url and data.BLUE_CTA_text %}
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

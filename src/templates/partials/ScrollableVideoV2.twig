@@ -1,0 +1,25 @@
+{% macro render(data) %}{% spaceless %}
+    <section class="nm"{% if data.section_id %} id="{{ data.section_id }}"{% endif%}>
+        <div class="scrollable-video scrollable-video-v2">
+            {% if data.mode_image %}
+                <img class="img-fluid desktop" src="{{ data.img_src_desktop }}" alt="{{ data.img_alt }}"/>
+                <img class="img-fluid mobile" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}"/>
+            {% else %}
+                <video class="desktop" src="{{ data.video_src }}" playsinline autoplay loop muted></video>
+                <video class="mobile" src="{{ data.video_src_mobile }}" playsinline autoplay loop muted></video>
+            {% endif %}
+            <div class="scrollable-video-layer">
+                <div class="container">
+                    <div class="scrollable-video-content">
+                        <h2>{{ data.title }} <span>{{ data.subtitle }}</span></h2>
+                        <p><strong>{{ data.bonus }}</strong></p>
+                        <p>{{ data.text }}</p>
+                        <div class="button-center">
+                            <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}">{{ data.BLUE_CTA_text }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

@@ -10,7 +10,8 @@ export function initializeBannerSwitchables() {
     switchableBanners.forEach(banner => {
       const switchHolder = banner.querySelector('.banner-switchable-button'),
             switchButtons = switchHolder.querySelectorAll('button'),
-            switchableTitles = banner.querySelectorAll('.banner-switchable-subtitle'),
+            switchableTitles = banner.querySelectorAll('.banner-switchable-title'),
+            switchableSubtitles = banner.querySelectorAll('.banner-switchable-subtitle'),
             switchableContent = banner.querySelectorAll('.banner-switchable-image .first, .banner-switchable-image .second')
 
       switchButtons.forEach(switchButton => {
@@ -21,6 +22,7 @@ export function initializeBannerSwitchables() {
             switchButtons.forEach(elem => { elem.classList.toggle('active') })
             switchableContent.forEach(elem => { elem.classList.toggle('active') })
             switchableTitles.forEach(elem => { elem.classList.toggle('active') })
+            switchableSubtitles.forEach(elem => { elem.classList.toggle('active') })
 
             if (switchButton.getAttribute('data-index') === '1') {
               switchButtons[0].focus()

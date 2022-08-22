@@ -1,0 +1,112 @@
+{% macro render(data) %}{% spaceless %}
+<section id="{{ data.section_id }}" class="carousels-with-poppins-section carousels-with-poppins-v2{% if not data.type_white %} section-black round-black at-bottom{% endif %}{% if data.type_white %} type-white{% endif %}" data-id="{{ data.unique_id }}">
+    {% if data.carousels %}
+    <div class="grid-with-poppins-poppin-container carousels-with-poppins-poppin-container">
+        <div class="carousels-with-poppins-poppin">
+            <button class="poppin-close">{% include 'InlineSvgs/ArrowLeftWhiteIcon.twig' %}Retour</button>
+            <div class="container">
+                <div class="glide poppin-list-{{ data.unique_id }}">
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides poppin-list">
+                            {% set loopTotalCount = 0 %}
+                            {% for carousel in data.carousels %}
+                                {% set currentLoopCount = 0 %}
+                                {% for block in carousel %}
+                                    {% set currentLoopCount = currentLoopCount + 1 %}
+                                <li class="glide__slide poppin-list-item {{ block.poppin_image_format }}" data-poppin="{{ loop.index + loopTotalCount }}">
+                                    <div class="poppin-list-image">
+                                        <img class="img-fluid desktop" src="{{ block.poppin_image_desktop }}" alt="{{ block.img_alt }}">
+                                        <img class="img-fluid mobile" src="{{ block.poppin_image_mobile }}" alt="{{ block.img_alt }}">
+                                    </div>
+                                    <div class="poppin-list-item-content">
+                                        <h3>{{ block.title }}</h3>
+                                        <p>{{ block.text }}</p>
+                                        {% if (block.BLUE_CTA_url and block.BLUE_CTA_text) or (block.GRAY_CTA_url and block.GRAY_CTA_text) %}
+                                            <div class="poppin-list-item-buttons">
+                                                {% if block.BLUE_CTA_url and block.BLUE_CTA_text %}
+                                                    <div class="button-center">
+                                                        <a target="_parent" class="button-block button-blue" href="{{ block.BLUE_CTA_url }}" title="{{ block.BLUE_CTA_title }}">{{ block.BLUE_CTA_text }}</a>
+                                                    </div>
+                                                {% endif %}
+                                                {% if block.GRAY_CTA_url and block.GRAY_CTA_text %}
+                                                    <div class="button-center">
+                                                        <a target="_parent" class="button-block button-gray" href="{{ block.GRAY_CTA_url }}" title="{{ block.GRAY_CTA_title }}">{{ block.GRAY_CTA_text }}</a>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </li>
+                                {% endfor %}
+                                {% set loopTotalCount = loopTotalCount + currentLoopCount %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="glide__arrows" data-glide-el="controls">
+                        <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% include './InlineSvgs/ChevronLeftIcon.twig' %}</button>
+                        <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% include './InlineSvgs/ChevronRightIcon.twig' %}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    <div class="grid-mask"><div></div></div>
+    <div class="container">
+        <h2>{{ data.title }}</h2>
+    </div>
+    <div class="carousels-with-poppins">
+        {% if data.carousels %}
+            <div class="carousels-with-poppins-container">
+                {% set loopTotalCount = 0 %}
+                {% for carousel in data.carousels %}
+                    <div class="glide poppin-carousel-{{ data.unique_id }}-{{ loop.index }} poppin-carousel-v2">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides">
+                                <li class="glide__slide"></li>
+                                {% set currentLoopCount = 0 %}
+                                {% for block in carousel %}
+                                    {% set currentLoopCount = currentLoopCount + 1 %}
+                                    <li class="glide__slide carousels-with-poppins-block" data-poppin="{{ loop.index + loopTotalCount }}">
+                                        <button class="grid-with-poppins-btn carousels-with-poppins-btn">
+                                            <span class="poppin-carousel-list-item-image">
+                                                <img class="img-fluid desktop" src="{{ block.img_src }}" alt="{{ block.img_alt }}">
+                                                <img class="img-fluid mobile" src="{{ block.img_src_mobile }}" alt="{{ block.img_alt }}">
+                                            </span>
+                                            <h3>{{ block.title }}</h3>
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                                {% set loopTotalCount = loopTotalCount + currentLoopCount %}
+                            </ul>
+                        </div>
+{#                        <div class="glide__arrows" data-glide-el="controls">#}
+{#                            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% include './InlineSvgs/ChevronLeftIcon.twig' %}</button>#}
+{#                            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% include './InlineSvgs/ChevronRightIcon.twig' %}</button>#}
+{#                        </div>#}
+                    </div>
+
+
+
+
+{#                    <li class="grid-with-poppins-block" data-poppin="{{ loop.index }}">#}
+{#                        <div class="grid-with-poppins-inner">#}
+{#                            <button class="grid-with-poppins-btn">#}
+{#                                <span class="grid-with-poppins-image">#}
+{#                                    <img class="img-fluid desktop" src="{{ block.img_src }}" alt="{{ block.img_alt }}" loading="lazy" >#}
+{#                                    <img class="img-fluid mobile" src="{{ block.img_src_mobile }}" alt="{{ block.img_alt }}" loading="lazy">#}
+{#                                </span>#}
+{#                                <h3>{{ block.title }}</h3>#}
+{#                            </button>#}
+{#                        </div>#}
+{#                    </li>#}
+
+
+
+
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

@@ -55,10 +55,6 @@
     border-radius: 15px;
   }
 
-  @media (max-width: 768px) {
-    margin: 0 -15px;
-  }
-
   img {
     width: 100%;
     height: auto;
@@ -82,11 +78,6 @@
 .glide[class*="poppin-carousel"] {
   width: 120vw;
 
-  @media (max-width: 768px) {
-    width: 100%;
-    margin: 0 !important;
-  }
-
   &:nth-child(1) {
     margin-left: -10vw;
   }
@@ -104,20 +95,91 @@
       }
     }
   }
+}
 
-  .glide__slides {
+//.carousels-with-poppins-section:not(.carousels-with-poppins-v2) {
+.carousels-with-poppins-section {
+
+  .glide[class*="poppin-carousel"] {
 
     @media (max-width: 768px) {
-      flex-direction: column;
-      width: 100% !important;
-      transform: none !important;
+      width: 100%;
+      margin: 0 !important;
+    }
+
+    .glide__slides {
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        width: 100% !important;
+        transform: none !important;
+      }
+    }
+
+    .glide__slide {
+
+      @media (max-width: 768px) {
+        width: 100% !important;
+      }
     }
   }
 
-  .glide__slide {
+  .poppin-carousel-list-item-image {
 
     @media (max-width: 768px) {
-      width: 100% !important;
+      margin: 0 -15px;
     }
   }
+}
+
+.carousels-with-poppins-v2 {
+  background: #f2f6ff;
+  margin-bottom: 48px;
+
+  @media (min-width: 769px) {
+    margin-bottom: 60px;
+  }
+
+  .glide[class*="poppin-carousel"] {
+
+  //  @media (max-width: 768px) {
+  //    width: 90vw;
+  //    margin: 0 0 0 5vw;
+  //  }
+  //
+  //  .glide__track {
+  //
+  //    @media (max-width: 768px) {
+  //      overflow: visible;
+  //    }
+  //  }
+  //
+    .glide__slides {
+      align-items: center;
+    }
+  //
+  //  .glide__slide {
+  //
+  //    @media (max-width: 768px) {
+  //      padding: 0;
+  //    }
+  //  }
+  //
+  //  &.glide--dragging {
+  //
+  //    .grid-with-poppins-btn {
+  //
+  //      @media (max-width: 768px) {
+  //        transform: scale(0.95);
+  //      }
+  //    }
+  //  }
+  }
+
+  //.poppin-carousel-list-item-image {
+  //
+  //  @media (max-width: 768px) {
+  //    border-radius: 15px;
+  //  }
+  //}
 }
