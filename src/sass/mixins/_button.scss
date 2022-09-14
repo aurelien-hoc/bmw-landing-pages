@@ -71,15 +71,15 @@
   }
 }
 
-@mixin button-block-white-outline {
+@mixin button-block-black-outline {
   background: transparent;
-  color: $color-white !important;
-  border: 2px solid $color-white;
+  color: $color-black !important;
+  border: 2px solid $color-black;
 
   &:focus,
   &:hover {
-    color: #8e8e8e !important;
-    background: transparent;
-    border: 2px solid #8e8e8e;
+    color: #FFFFFF !important;
+    background: $color-black;
+    border: 2px solid $color-black;
   }
 }

@@ -72,12 +72,115 @@ section {
   background: #f5f6f7;
 }
 
+.section-gray-lg {
+  background: $color-grey-lg;
+}
+
 .section-gray-dark {
   background: $color-black-af-2;
 }
 
+.section-radial-dark {
+  background-image: radial-gradient(circle at 44% 83%, #2a5d3a, #000, #616971, #69727b 0%, #152320 99%, #30312b 99%);
+}
+
+.s-padding-50 {
+  padding: 30px 0;
+
+  @media (min-width: 769px) {
+    padding: 50px 0;
+  }
+}
+
+.s-padding-60 {
+  padding: 40px 0;
+
+  @media (min-width: 769px) {
+    padding: 60px 0;
+  }
+}
+
+.s-padding-70 {
+  padding: 40px 0;
+
+  @media (min-width: 769px) {
+    padding: 70px 0;
+  }
+}
+
+.s-padding-80 {
+  padding: 50px 0;
+
+  @media (min-width: 769px) {
+    padding: 80px 0;
+  }
+}
+
+.s-padding-90 {
+  padding: 50px 0;
+
+  @media (min-width: 769px) {
+    padding: 90px 0;
+  }
+}
+
+.s-padding-100 {
+  padding: 60px 0;
+
+  @media (min-width: 769px) {
+    padding: 100px 0;
+  }
+}
+
+.text-light {
+  font-weight: 300;
+}
+
+.text-black {
+  color: $color-black;
+}
+
+.text-white {
+  color: $color-white;
+}
+
+.h2-35 {
+
+  h2 {
+    font-size: 35px;
+    font-weight: 300;
+    line-height: 1.29;
+    letter-spacing: 0.88px;
+    margin: 0 0 32px;
+  }
+}
+
+.h3-24 {
+
+  h3 {
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 0.96;
+  }
+}
+
+.h2-uppercase {
+
+  h2 {
+    text-transform: uppercase;
+  }
+}
+
 .button-center {
   text-align: center;
+}
+
+.button-left {
+  text-align: left;
+}
+
+.button-right {
+  text-align: right;
 }
 
 .nm {
@@ -101,6 +204,24 @@ section {
 
   @media (min-width: 769px) {
     font-size: 18px;
+  }
+}
+
+.image-round img {
+  border-radius: 6px;
+}
+
+.image-round-desktop img {
+
+  @media (min-width: 769px) {
+    border-radius: 6px;
+  }
+}
+
+.image-round-mobile img {
+
+  @media (max-width: 768px) {
+    border-radius: 6px;
   }
 }
 

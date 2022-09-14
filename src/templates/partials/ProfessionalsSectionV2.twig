@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="{% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}">
+    <section id="{{ data.section_id }}" class="section-professionals-section-v2 {% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
         <div class="container">
             <div class="professionals-section-v2">
                 <div class="professionals-v2-content">
@@ -16,6 +16,9 @@
                             </a>
                         {% endif %}
                         <div class="professionals-v2-image-mobile-content">
+                            {% if data.subtitle_before %}
+                                <h3>{{ data.subtitle_before }}</h3>
+                            {% endif %}
                             {% if data.title %}
                                 <h2>{{ data.title }}</h2>
                             {% endif %}
@@ -28,12 +31,14 @@
                     <ul class="professionals-v2-list">
                         {% for item in data.list %}
                             <li class="professionals-v2-list-item">
-                                {% include './InlineSvgs/BlueCheckIcon.twig' %}<p>{{ item.text }}</p>
+                                {% if data.list_custom_icon %}{{ data.list_custom_icon }}{% else %}{% include './InlineSvgs/BlueCheckIcon.twig' %}{% endif %}<p>{{ item.text }}</p>
                             </li>
                         {% endfor %}
                     </ul>
                     <div class="button-center">
-                        <a target="_parent" class="button-block button-gray" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        {% if data.button_url %}
+                            <a target="_parent" class="button-block button-gray" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        {% endif %}
                     </div>
                 </div>
                 {% if data.clickable_image %}

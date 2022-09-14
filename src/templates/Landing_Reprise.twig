@@ -1,0 +1,114 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'version': 'banner-switchable-v2',
+        'section_id': 'active-2-tourer',
+        'switchable_subtitle': true,
+        'title': "Nouvelle BMW Série 2 Active Tourer.",
+        'title_2': "Nouvelle BMW Série 2 Active Tourer Hybride Rechargeable.",
+        'subtitle': "Le nouveau crossover compact familial.",
+        'subtitle_2': "Vivez une expérience électrique inédite.",
+        'logo': 'img/u06/u06-the-active-2-tourer.png',
+        'banner_1_desktop': 'img/u06/u06-banner-02-desktop.jpg',
+        'banner_1_mobile': 'img/u06/u06-banner-02-mobile.jpg',
+        'banner_1_alt': 'BMW u06 Thermique',
+        'banner_2_desktop': 'img/u06/u06-banner-01-desktop.jpg',
+        'banner_2_mobile': 'img/u06/u06-banner-01-mobile.jpg',
+        'banner_2_alt': 'BMW u06 Hybride Rechargeable',
+        'button_1_text': 'Thermique',
+        'button_2_text': 'Hybride Rechargeable',
+        'button_1_length': '118px',
+        'button_2_length': '207px',
+        'TDA_text': 'Demandez une offre',
+        'TDA_title': 'Demandez une offre',
+        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
+        'KMI_text': 'Réservez votre essai',
+        'KMI_title': 'Réservez votre essai',
+        'KMI_url': 'https://bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06',
+    }%}
+    {% import 'partials/BannerSwitchable.twig' as BannerSection %}
+    {{ BannerSection.render(data) }}
+
+    {% set data = {
+        'extra_class': 'no-border dark-medium',
+        'menu_links' : [
+            {
+                'text': 'Les détails',
+                'id_nav': 'details',
+            },
+            {
+                'text': 'Vue 360°',
+                'id_nav': 'vue-360',
+            },
+            {
+                'text': 'Votre électromobilité',
+                'id_nav': 'electromobility',
+            },
+            {
+                'text': 'Réservez en ligne',
+                'id_nav': 'online-booking',
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'online-booking',
+        'title': false,
+        'subtitle': 'VOTRE BMW IMMÉDIATEMENT DISPONIBLE.',
+        'img_src': 'img/u06/u06-v2-b2b-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
+        'img_alt': 'Réservez en ligne',
+        'image_left': true,
+        'light_background': true,
+        'dark_image': true,
+        'clickable_image': true,
+        'text': "Gagnez du temps et achetez votre prochaine BMW directement en ligne. Consultez la liste des BMW neuves en stock et immédiatement disponibles dans l'ensemble du réseau de concessionnaires BMW et réservez celle qui vous correspond.",
+        'list' : [
+            {
+                'text': "Choisissez un modèle immédiatement disponible.",
+            },
+            {
+                'text': 'Réservez votre BMW en ligne.',
+            },
+            {
+                'text': "Finalisez l’achat directement avec votre concessionnaire.",
+            },
+            {
+                'text': "Votre BMW vous est livrée clé en main chez vous ou en concession.",
+            },
+        ],
+        'button_text': 'Voir les stocks disponibles',
+        'button_title': 'Voir les stocks disponibles',
+        'button_url': 'https://www.bmw.fr/fr/voiture-neuve.html#/results?modelRange=U06',
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+
+    {% set data = {
+        'bigger_bold_texts': true,
+        'type': 'gray-dark-bg nm',
+        'html': "Consommation mixte combinée de la BMW Série 2 Active Tourer selon motorisations : 0,6 à 6,6 l/100 km. Émissions de CO2 combinées : 14 à 150 g/km.<br><br>
+                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP), procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée. Les valeurs indiquées s'appliquent à un véhicule en équipement de base en Allemagne, les écarts tiennent compte des différences dans les dimensions des jantes et des pneus choisis et de l’équipement en option sélectionné..<br><br>
+                Les valeurs officielles de consommation et d'autonomie électrique ont été déterminées selon la méthode de mesure prescrite et correspondent au VO (UE) 715/2007. Indication dans la procédure WLTP de toutes les options. Pour les véhicules nouvellement homologués depuis le 01/01/2021, les données officielles n’existent plus qu’après WLTP. Vous trouverez de plus amples informations sur les méthodes de mesure NEFZ et WLTP à l’adressewww.bmw.com/wltp.<br><br>
+                Pour ces véhicules, le calcul des taxes et autres redevances liées au véhicule et également basées sur les émissions de CO2 pourra prendre pour référence d'autres valeurs que celles mentionnées ici.<br><br>
+                L’autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie, l’état de la batterie, l’utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.<br><br>
+                Vous trouverez de plus amples informations sur les méthodes de mesure WLTP et NEDC à l’adresse: https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html<br><br>
+                Pour de plus amples renseignements sur la consommation de carburant officielle et les émissions de CO2 des nouvelles voitures particulières, veuillez consulter le guide pratique (intitulé « Consommations conventionnelles de carburant et émissions de gaz carbonique ») disponiblegratuitement dans tous les points de vente ou auprès de l’ADEME (Agence de l’Environnement et de la Maîtrise de l’Énergie), Éditions, 2 square Lafayette, BP 406, F-49004 Angers Cedex 01).<br><br>
+
+                BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
+                RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
+
+				<b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+				Pensez à covoiturer. <br>
+				Au quotidien, prenez les transports en commun.<br>
+				#SeDéplacerMoinsPolluer</b>"
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

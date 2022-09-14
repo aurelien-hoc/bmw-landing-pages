@@ -9,10 +9,16 @@
                 <div class="container">
                     <h1>{{ data.title }}</h1>
                     <p>{{ data.subtitle }}</p>
+                    {% if data.blue_CTA_url or data.gray_CTA_url %}
                     <div class="banner-v2-buttons">
-                        <a target="_parent" class="button-block button-blue" href="{{ data.blue_CTA_url }}" title="{{ data.blue_CTA_title }}">{{ data.blue_CTA_text }}</a>
-                        <a target="_parent" class="button-block button-gray" href="{{ data.gray_CTA_url }}" title="{{ data.gray_CTA_title }}">{{ data.gray_CTA_text }}</a>
+                        {% if data.blue_CTA_url %}
+                            <a target="_parent" class="button-block button-blue" href="{{ data.blue_CTA_url }}" title="{{ data.blue_CTA_title }}">{{ data.blue_CTA_text }}</a>
+                        {% endif %}
+                        {% if data.gray_CTA_url %}
+                            <a target="_parent" class="button-block button-gray" href="{{ data.gray_CTA_url }}" title="{{ data.gray_CTA_title }}">{{ data.gray_CTA_text }}</a>
+                        {% endif %}
                     </div>
+                    {% endif %}
                     <img class="diagnostic img-fluid" src="{{ data.diagnostic_src }}" alt="{{ data.diagnostic_alt }}"/>
                     <div class="banner-v2-pictogram">
                         <img class="img-fluid" src="{{ data.picto_src }}" alt="{{ data.picto_alt }}" loading="lazy">

@@ -20,6 +20,67 @@
     border-top: 1px solid $color-white;
   }
 
+  &.menu-white {
+    background: $color-white;
+    border-bottom: 1px solid #e8e8e8;
+
+    a {
+      color: #707070;
+      font-size: 13px;
+
+      &:hover,
+      &:focus {
+        color: $color-black;
+      }
+    }
+  }
+
+  &.separator-after-first {
+
+
+    li:first-child {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: -20px;
+        bottom: 10px;
+        top: 10px;
+        width: 1px;
+        background: #ffffff;
+
+        @media (min-width: 769px) {
+          right: 0;
+        }
+      }
+    }
+
+    &.menu-white {
+
+      li:first-child {
+
+        &::after {
+          background: #e8e8e8;
+        }
+      }
+    }
+  }
+
+  &.text-13 {
+
+    a {
+      font-size: 13px;
+    }
+  }
+
+  &.normal-case {
+
+    a {
+      text-transform: none;
+    }
+  }
+
   &::-webkit-scrollbar {
     width: 5px;
     height: 5px;
