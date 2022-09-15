@@ -36,18 +36,20 @@ export function initializeAccordions() {
     }
 
     const closeAccordion = (accordionButton, options) => {
-      let accordion = accordionButton.nextElementSibling
-      accordion.style.height = accordion.scrollHeight + 'px'
-      accordion.style.opacity = '1'
-      accordionButton.setAttribute('aria-expanded', 'false')
-      accordionButton.classList.remove('accordion-button-open')
-      accordion.setAttribute('tabindex', '-1')
-      accordion.classList.remove('accordion-open')
+      if (accordionButton.classList.contains('accordion-button-open')) {
+        let accordion = accordionButton.nextElementSibling
+        accordion.style.height = accordion.scrollHeight + 'px'
+        accordion.style.opacity = '1'
+        accordionButton.setAttribute('aria-expanded', 'false')
+        accordionButton.classList.remove('accordion-button-open')
+        accordion.setAttribute('tabindex', '-1')
+        accordion.classList.remove('accordion-open')
 
-      setTimeout(() => {
-        accordion.style.height = '0px'
-        accordion.style.opacity = '0'
-      }, 20)
+        setTimeout(() => {
+          accordion.style.height = '0px'
+          accordion.style.opacity = '0'
+        }, 20)
+      }
     }
 
     accordionButtons.forEach(accordionButton => {
@@ -55,8 +57,6 @@ export function initializeAccordions() {
       const options = {
         closeSiblings: accordionButton.getAttribute('data-close-siblings')
       }
-
-      console.log(options)
 
       accordionButton.addEventListener('click', () => {
         if (accordionButton.getAttribute('aria-expanded') === 'false') {
