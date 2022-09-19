@@ -3,110 +3,102 @@
 {% block content %}
 
     {% set data = {
-        'version': 'banner-switchable-v2',
-        'section_id': 'active-2-tourer',
-        'switchable_subtitle': true,
-        'title': "Nouvelle BMW Série 2 Active Tourer.",
-        'title_2': "Nouvelle BMW Série 2 Active Tourer Hybride Rechargeable.",
-        'subtitle': "Le nouveau crossover compact familial.",
-        'subtitle_2': "Vivez une expérience électrique inédite.",
-        'logo': 'img/u06/u06-the-active-2-tourer.png',
-        'banner_1_desktop': 'img/u06/u06-banner-02-desktop.jpg',
-        'banner_1_mobile': 'img/u06/u06-banner-02-mobile.jpg',
-        'banner_1_alt': 'BMW u06 Thermique',
-        'banner_2_desktop': 'img/u06/u06-banner-01-desktop.jpg',
-        'banner_2_mobile': 'img/u06/u06-banner-01-mobile.jpg',
-        'banner_2_alt': 'BMW u06 Hybride Rechargeable',
-        'button_1_text': 'Thermique',
-        'button_2_text': 'Hybride Rechargeable',
-        'button_1_length': '118px',
-        'button_2_length': '207px',
-        'TDA_text': 'Demandez une offre',
-        'TDA_title': 'Demandez une offre',
-        'TDA_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demander-une-offre.html?product=U06-ST',
-        'KMI_text': 'Réservez votre essai',
-        'KMI_title': 'Réservez votre essai',
-        'KMI_url': 'https://bmw.fr/fr/contact/toute-la-gamme/reserver-un-essai.html?product=U06',
-    }%}
-    {% import 'partials/BannerSwitchable.twig' as BannerSection %}
-    {{ BannerSection.render(data) }}
-
-    {% set data = {
-        'extra_class': 'no-border dark-medium',
-        'menu_links' : [
-            {
-                'text': 'Les détails',
-                'id_nav': 'details',
-            },
-            {
-                'text': 'Vue 360°',
-                'id_nav': 'vue-360',
-            },
-            {
-                'text': 'Votre électromobilité',
-                'id_nav': 'electromobility',
-            },
-            {
-                'text': 'Réservez en ligne',
-                'id_nav': 'online-booking',
-            },
-        ]
-    }%}
-    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
-    {{ MenuNavSection.render(data) }}
-
-    {% set data = {
-        'section_id': 'online-booking',
-        'title': false,
-        'subtitle': 'VOTRE BMW IMMÉDIATEMENT DISPONIBLE.',
-        'img_src': 'img/u06/u06-v2-b2b-desktop.jpg',
-        'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
-        'img_alt': 'Réservez en ligne',
-        'image_left': true,
-        'light_background': true,
-        'dark_image': true,
-        'clickable_image': true,
-        'text': "Gagnez du temps et achetez votre prochaine BMW directement en ligne. Consultez la liste des BMW neuves en stock et immédiatement disponibles dans l'ensemble du réseau de concessionnaires BMW et réservez celle qui vous correspond.",
+        'section_id': '',
+        'extraClasses': 'nm h2-35 text-light s-padding-50 style-icons-round-blue',
+        'title': '3 BONNES RAISONS DE FAIRE REPRENDRE VOTRE VOITURE PAR BMW.',
+        'with_check_icons': true,
+        'check_icon_src': 'img/reprise/reprise-check.svg',
+        'check_icon_alt': '',
         'list' : [
             {
-                'text': "Choisissez un modèle immédiatement disponible.",
+                'title': "Estimation rapide et précise",
+                'text': "Recevez rapidement une estimation précise de votre voiture après avoir rempli le formulaire en ligne.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Estimation rapide et précise",
             },
             {
-                'text': 'Réservez votre BMW en ligne.',
+                'title': "Reprise immédiate sans obligation d’achat*",
+                'text': "Laissez-vous accompagner pour la reprise de votre voiture. Si vous n‘avez pas encore défini de futur projet d’achat, nous nous occupons alors du paiement immédiat.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Reprise immédiate sans obligation d’achat",
             },
             {
-                'text': "Finalisez l’achat directement avec votre concessionnaire.",
-            },
-            {
-                'text': "Votre BMW vous est livrée clé en main chez vous ou en concession.",
+                'title': "Accompagnement personnalisé et démarche administratives gérées intégralement par le concessionnaire",
+                'text': "En effectuant la reprise de votre voiture par un professionnel, vous aurez la garantie que cette opération se déroulera en toute sérénité.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Accompagnement personnalisé",
             },
         ],
-        'button_text': 'Voir les stocks disponibles',
-        'button_title': 'Voir les stocks disponibles',
-        'button_url': 'https://www.bmw.fr/fr/voiture-neuve.html#/results?modelRange=U06',
     }%}
-    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
-    {{ ProfessionalsSectionV2.render(data) }}
-
+    {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
+    {{ ListWithIconsSection.render(data) }}
 
     {% set data = {
-        'bigger_bold_texts': true,
-        'type': 'gray-dark-bg nm',
-        'html': "Consommation mixte combinée de la BMW Série 2 Active Tourer selon motorisations : 0,6 à 6,6 l/100 km. Émissions de CO2 combinées : 14 à 150 g/km.<br><br>
-                Depuis le 1er septembre 2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d'essai harmonisée pour les véhicules légers (WLTP), procédure d'essai permettant de mesurer la consommation de carburant et les émissions de CO2, plus réaliste que la procédure NEDC précédemment utilisée. Les valeurs indiquées s'appliquent à un véhicule en équipement de base en Allemagne, les écarts tiennent compte des différences dans les dimensions des jantes et des pneus choisis et de l’équipement en option sélectionné..<br><br>
-                Les valeurs officielles de consommation et d'autonomie électrique ont été déterminées selon la méthode de mesure prescrite et correspondent au VO (UE) 715/2007. Indication dans la procédure WLTP de toutes les options. Pour les véhicules nouvellement homologués depuis le 01/01/2021, les données officielles n’existent plus qu’après WLTP. Vous trouverez de plus amples informations sur les méthodes de mesure NEFZ et WLTP à l’adressewww.bmw.com/wltp.<br><br>
-                Pour ces véhicules, le calcul des taxes et autres redevances liées au véhicule et également basées sur les émissions de CO2 pourra prendre pour référence d'autres valeurs que celles mentionnées ici.<br><br>
-                L’autonomie électrique réelle dépend de nombreux facteurs tels que le style de conduite du conducteur, les conditions de circulation, les conditions climatiques, la topographie, l’état de la batterie, l’utilisation de consommateurs auxiliaires, de la climatisation ou du chauffage, et peut par conséquent diminuer ou augmenter soudainement et donc présenter des différences.<br><br>
-                Vous trouverez de plus amples informations sur les méthodes de mesure WLTP et NEDC à l’adresse: https://www.bmw.fr/fr/topics/univers/technologies-bmw/consommation-emissions.html<br><br>
-                Pour de plus amples renseignements sur la consommation de carburant officielle et les émissions de CO2 des nouvelles voitures particulières, veuillez consulter le guide pratique (intitulé « Consommations conventionnelles de carburant et émissions de gaz carbonique ») disponiblegratuitement dans tous les points de vente ou auprès de l’ADEME (Agence de l’Environnement et de la Maîtrise de l’Énergie), Éditions, 2 square Lafayette, BP 406, F-49004 Angers Cedex 01).<br><br>
+        'section_id': '',
+        'extraClasses': 'nm h2-35 text-light s-padding-50 style-icons-round-blue section-blue-lg',
+        'title': 'COMMENT LA REPRISE FONCTIONNE ?',
+        'steps' : [
+            {
+                'title': "Saisie de vos informations",
+                'text': "Quelques minutes suffisent pour remplir le formulaire d'estimation en ligne.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Estimation rapide et précise",
+            },
+            {
+                'title': "Prise de contact sous 48h",
+                'text': "Recevez une estimation précise de votre voiture par le concessionnaire le plus proche de chez vous.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Reprise immédiate sans obligation d’achat",
+            },
+            {
+                'title': "Transaction en toute sérénité",
+                'text': "Votre concessionnaire reprend votre voiture immédiatement sans obligation d’achat, procède au paiement sécurisé 9et s’occupe des démarches administratives.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Accompagnement personnalisé",
+            },
+        ],
+        'button_text': 'Réaliser votre estimation',
+        'button_title': 'Réaliser votre estimation',
+        'button_url': 'https://www.bmw.fr/fr/contact/demande-de-reprise.html',
+        'button_align': 'button-center',
+        'button_style': 'button-blue',
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
 
-                BMW France, S.A. au capital de 2 805 000 € - 722 000 965<br>
-                RCS Versailles - 5 rue des Hérons, 78180 Montigny-le-Bretonneux.<br><br>
+    {% set data = {
+        'section_id': 'les-garanties',
+        'extraClasses': 'nm h2-35 h2-right s-padding-50 text-light',
+        'title': 'VOS QUESTIONS SUR LA REPRISE CHEZ BMW.',
+        'accordion_list' : [
+            {
+                'title': "Y a-t-il des conditions spécifiques pour faire reprendre ma voiture ?",
+                'text': "Votre concessionnaire BMW le plus proche saura vous aider à distinguer les conditions d’éligibilité de votre voiture. Contactez-le afin de bénéficier rapidement et gratuitement d’une estimation pour la reprise de votre voiture.",
+            },
+            {
+                'title': "Comment se déroule le paiement lors de la reprise de ma voiture ?",
+                'text': "Après la reprise immédiate de votre voiture, le concessionnaire procèdera au paiement sécurisé * et s’occupera également de toutes les démarches administratives.",
+            },
+            {
+                'title': "Suis-je obligé d’acheter une voiture neuve ou d’occasion à la reprise de ma voiture ?",
+                'text': "Vous pouvez faire reprendre votre BMW actuelle (sous réserve d’éligibilité), aux conditions du marché et sans obligation d’achat de voiture neuve ou d’occasion.",
+            },
+            {
+                'title': "Puis-je bénéficier d’aides à l’achat en complément de la reprise de ma voiture ?",
+                'text': "Comme pour les voitures neufs, le gouvernement favorise la transition vers des motorisations plus vertueuses. Ainsi, si vous êtes séduit par l’une de nos voitures électriques d’occasion, vous pouvez également bénéficier d’une aide de l’état d’un montant de 1000 €.",
+            },
+            {
+                'title': "Dois-je effectuer des démarches administratives ?",
+                'text': "Le concessionnaire effectuant la reprise de votre voiture s’occupe de tout pour vous. De cette manière, vous pouvez effectuer la reprise de votre voiture en toute sérénité.",
+            },
+        ],
+    }%}
+    {% import 'partials/AccordionFAQSection.twig' as AccordionFAQSection %}
+    {{ AccordionFAQSection.render(data) }}
 
-				<b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
-				Pensez à covoiturer. <br>
-				Au quotidien, prenez les transports en commun.<br>
-				#SeDéplacerMoinsPolluer</b>"
+    {% set data = {
+        'type': 'section-gray-lg s-padding-60 text-black nm',
+        'html': "*Selon les conditions fixées par le concessionnaire."
     }%}
     {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
     {{ ProfessionalsSection.render(data) }}

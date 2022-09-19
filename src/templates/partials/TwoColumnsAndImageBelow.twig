@@ -1,6 +1,6 @@
 {% macro render(data) %}{% spaceless %}
 {% set randomId = random(100000, 999999) %}
-<section class="section-two-columns-and-image-below{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
+<section class="section-two-columns-and-image-below{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--image-ratio: {{ data.image_ratio }};">
     <div class="container top-ribbon">
         {% if data.title %}
             <h2>{{ data.title }}</h2>

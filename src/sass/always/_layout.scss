@@ -76,6 +76,10 @@ section {
   background: $color-grey-lg;
 }
 
+.section-blue-lg {
+  background: #f4f8fb;
+}
+
 .section-gray-dark {
   background: $color-black-af-2;
 }
@@ -142,6 +146,14 @@ section {
 
 .text-white {
   color: $color-white;
+}
+
+.h2-center h2 {
+  text-align: center;
+}
+
+.h2-right h2 {
+  text-align: right;
 }
 
 .h2-35 {
