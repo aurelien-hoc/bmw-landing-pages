@@ -1,0 +1,224 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+ {#    {% set data = {
+        'section_id': 'les-voitures-d-occasion-bmw',
+        'extraClasses': 'nm s-padding-60 text-light',
+        'text': "<p>La recherche de votre prochaine voiture d’occasion premium est une expérience unique. BMW vous propose des <strong>voitures d’occasion garanties BMW Premium Selection</strong>, minutieusement <strong>inspectées et contrôlées</strong> par nos experts. Choisissez parmi une <strong>large sélection</strong> de BMW d’occasion Essence, Diesel, Hybrides Rechargeables ou 100 % électriques.</p>",
+    }%}
+    {% import 'partials/TextSection.twig' as TextSection %}
+    {{ TextSection.render(data) }} #}
+
+    {% set data = {
+        'extra_class': 'no-border menu-white separator-after-first normal-case text-13',
+        'menu_links' : [
+            {
+                'text': 'Les raisons de nous faire confiance',
+                'id_nav': 'raisons-de-nous-faire-confiance',
+            },
+            {
+                'text': 'Les garanties',
+                'id_nav': 'les-garanties',
+            },
+            {
+                'text': 'Les points de contrôle',
+                'id_nav': 'points-de-controle',
+            },
+            {
+                'text': 'La Reprise BMW',
+                'id_nav': 'la-reprise-bmw',
+            },
+            {
+                'text': 'Les solutions de financement',
+                'id_nav': 'solutions-de-financement',
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'raisons-de-nous-faire-confiance',
+        'extraClasses': 's-padding-50 section-gray-light nm h2-35',
+        'title': "5 BONNES RAISONS D'ACHETER VOTRE BMW D'OCCASION CHEZ BMW.",
+        'bottom_title': "LES AVANTAGES DE LA GARANTIE BMW PREMIUM SELECTION.",
+        'tag_text': "RAISON N°",
+        'tag_text_with_number_at_end': true,
+        'list' : [
+            {
+                'text': "Sillonnez les routes en toute sérénité, grâce à la Garantie BMW Premium Selection de 24 mois.",
+            },
+            {
+                'text': "Votre BMW d’occasion est prête à l’emploi, grâce au contrôle esthétique et mécanique à 360°, révision incluse.",
+            },
+            {
+                'text': "Voyagez l’esprit tranquille, avec l’assistance BMW 24h/24 et 7j/7<sup>1</sup>.",
+            },
+            {
+                'text': "Accédez à la BMW de vos rêves en toute simplicité, avec nos offres de financement personnalisées<sup>2</sup>.",
+            },
+            {
+                'text': "Restez serein en offrant une nouvelle vie à votre BMW, avec la reprise sans obligation d’achat <sup>3</sup>.",
+            }
+        ]
+    }%}
+    {% import 'partials/TextsCarousel.twig' as TextsCarousel %}
+    {{ TextsCarousel.render(data) }}
+
+    {% set data = {
+        'section_id': 'les-garanties',
+        'extraClasses': 'nm h2-35 section-gray-light s-padding-50',
+        'title': 'LES AVANTAGES DE LA GARANTIE BMW PREMIUM SELECTION.',
+        'accordion_list' : [
+            {
+                'title': "VIVEZ L’EXPÉRIENCE BMW.",
+                'text': "Volant avec touches multifonctions",
+                'img_src': 'img/vo/vo-onglet-1.jpg',
+                'img_alt': "Vivez l’expérience BMW",
+                'content': "<h3>Bénéficiez d’un accompagnement sur-mesure</h3>
+                            <p>Avec nos experts prêts à vous accompagner dans votre démarche et répondre à vos questions.</p>
+                            <h3>Votre nouvelle BMW d’occasion : le choix de la sérénité</h3>
+                            <p>Grâce à la certification BMW Premium Selection, garantissant des voitures d’occasion minutieusement contrôlées et révisées.</p>
+                            <h3>La qualité irréprochable de votre future BMW</h3>
+                            <p>Bénéficiez d'une expérience unique, à chaque kilomètre parcouru.</p>
+                            "
+            },
+            {
+                'title': "DES GARANTIES POUR VOTRE TRANQUILLITÉ.",
+                'text': "Rétroviseurs extérieurs électrochromes rabattables électriquement et rétroviseur intérieur électrochrome",
+                'img_src': 'img/vo/vo-onglet-2.jpg',
+                'img_alt': "Des garanties pour votre tranquillité",
+                'content': "<h3>Bénéficiez d’un haut niveau de garanties</h3>
+                            <p>Pendant 24 mois, couvrant les pièces mécaniques comme la main d’œuvre avec la garantie BMW Premium Selection</p>
+                            <h3>Roulez en BMW d’occasion 100% électrique ou Hybride Rechargeable l’esprit tranquille</h3>
+                            <p>BMW garantit les batteries des voitures 100% électriques ou hybrides rechargeables jusqu’à 8 ans / 160 000 km <sup>4</sup></p>
+                            "
+            },
+            {
+                'title': "VOYAGEZ EN TOUTE SÉRÉNITÉ.",
+                'text': "Accoudoir central avant",
+                'img_src': 'img/vo/vo-onglet-3.jpg',
+                'img_alt': "Voyagez en toute sérénité",
+                'content': '<h3>BMW est à vos côtés en cas d’imprévu</h3>
+                            <p>Chaque BMW d’occasion bénéficie d’une assistance de 24 mois1 2 , disponible 24h/24 et 7j/7 dans toute l’Europe, vous apportant ainsi une aide immédiate.</p>
+                            <h3>Nous pensons à tout</h3>
+                            <p>En cas de panne immobilisante, vous bénéficiez d’une prise en charge des frais de rapatriement ou d’hébergement ainsi que d’une voiture de remplacement <sup>2</sup></p>
+                            <div class="block block-gray">
+                                <h4>CONTACTEZ BMW ASSISTANCE 24H/24 et 7J/7</h4>
+                                <h5>DEPUIS LA FRANCE :</h5>
+                                <p>Par téléphone au : 01 40 25 59 00 (appel non surtaxé) | Par télécopie au : 01 40 25 55 50</p>
+                                <p>Accès sourds et malentendants : <a target="_blank" href="https://accessibilite.votreassistance.fr/">https://accessibilite.votreassistance.fr/</a> (24h/24)</p>
+                                <h5>DEPUIS L\'ÉTRANGER : + 33 (1) 40 25 59 00</h5>
+                            </div>
+                            '
+            },
+        ],
+    }%}
+    {% import 'partials/AccordionRoundedSection.twig' as AccordionRoundedSection %}
+    {{ AccordionRoundedSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'points-de-controle',
+        'extraClasses': 'section-radial-dark text-white h2-35',
+        'title': "VOTRE FUTURE BMW CONTRÔLÉE DANS LES MOINDRES DÉTAILS.",
+        'columns' : [
+            {
+                'title': '01. Un contrôle esthétique',
+                'text': 'La préparation de votre future BMW d’occasion commence par une inspection poussée des aspects esthétiques. C’est pourquoi nous accordons une importance à vérifier la présence d’impacts sur la carrosserie comme sur la peinture afin de nous assurer que l’apparence de chaque BMW, soit conforme à vos exigences.',
+            },
+            {
+                'title': '02. Un contrôle mécanique',
+                'text': 'Afin que chaque BMW d’occasion respecte nos exigences de qualité et vous garantisse un historique transparent, les voitures d’occasion BMW sont soigneusement contrôlées au travers de 154 points différents, puis révisées avec des pièces d’origines BMW, vous permettant de prendre la route, en toute tranquillité.',
+            },
+        ],
+        'img_src': 'img/vo/vo_voiture_profil.png',
+        'img_alt': 'Contrôle esthétique et technique',
+        'image_ratio': 2.8,
+        'activables_pins': [
+            {
+                'top_percent': '44',
+                'left_percent': '25',
+            },
+            {
+                'top_percent': '67',
+                'left_percent': '89',
+            }
+        ]
+    }%}
+    {% import 'partials/TwoColumnsAndImageBelow.twig' as TwoColumnsAndImageBelow %}
+    {{ TwoColumnsAndImageBelow.render(data) }}
+
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'la-reprise-bmw',
+        'extraClasses': 'h2-35 h3-24 text-light style-compact image-round-desktop',
+        'subtitle_before': 'Bénéficiez d’une reprise sans obligation d’achat<sup>3</sup>.',
+        'title': "OFFREZ UNE SECONDE VIE À VOTRE VOITURE.",
+        'img_src': 'img/u06/u06-v2-b2b-desktop.jpg',
+        'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
+        'list_custom_icon': ListBlueCheckIcon,
+        'img_alt': 'Réservez en ligne',
+        'image_left': true,
+        'light_background': true,
+        'dark_image': true,
+        'clickable_image': true,
+        'text': "Vous souhaitez revendre votre voiture ? Votre concessionnaire BMW le plus proche, vous propose d’effectuer une estimation gratuite de votre voiture actuelle, sans obligation d’achat<sup>3</sup>.<br><br>Si vous avez également un futur projet d’achat, profitez-en pour consulter les voitures d’occasions proches de votre localisation.<br> <strong>Profitez d’un bonus de 1 000€ pour l’achat d’une voiture d’occasion électrique.</strong>",
+        'list' : [
+            {
+                'text': "Estimation rapide et précise de votre voiture. ",
+            },
+            {
+                'text': 'Accompagnement personnalisé et démarches administratives gérées par votre concessionnaire.',
+            },
+            {
+                'text': "Transaction en toute sérénité.",
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': 'solutions-de-financement',
+        'extraClasses': ' s-padding-80 nm style-compact h2-35 h3-24 text-light',
+        'text_position': 'left',
+        'subtitle_before': 'Démarche circulaire BMW.',
+        'title': 'PROLONGER LA VIE DE NOS VOITURES.',
+        'img_src': 'img/vo/vo_demarche_circulaire.jpg',
+        'img_alt': 'Démarche circulaire',
+        'text': "Depuis plusieurs années, nous avons mis en place une démarche circulaire présente tout au long du cycle de vie de nos voitures, de la conception jusqu'au recyclage. La garantie BMW Premium Selection assure la revalorisation des BMW d'occasion pour leur offrir une seconde vie et ainsi limiter leur impact.",
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_url': 'https://www.bmw.fr/fr/topics/univers/re-bmw.html',
+        'button_align': 'button-left',
+        'button_style': 'button-black-outline',
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}
+
+    {% set data = {
+        'type': 'section-gray-lg s-padding-60 text-black nm',
+        'html': "1. Dans les limites et selon les conditions du contrat d’assurance souscrit auprès de Fragonard Assurances, SA au capital de 37.207.660 Euros, 479 065 351 RCS Paris, siège social : 2 rue Fragonard - 75017 Paris, entreprise régie par le Code des assurances soumise au contrôle de l’Autorité de Contrôle Prudentiel et de Résolution, sise 4 Place de Budapest – CS 92459 – 75436 Paris Cedex 9 - www.acpr.banque-france.fr/. Les prestations d’assistance sont mises en œuvre par AWP France SAS, SAS au capital de 7 584 076,86 Euros, 490 381 753 RCS Bobigny, siège social : 7 rue Dora Maar - 93400 Saint-Ouen, société de courtage d’assurances immatriculée à l’ORIAS sous le numéro 07 026 669 - www.orias.fr<br><br>
+
+        2. Financement sur mesure. sous réserve d’acceptation du dossier par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448 - TVA FR 65 343 606 448, établissement de crédit spécialisé ayant son siège social au 5 rue des hérons 78180 Montigny-Le-Bretonneux, agréé sous le numéro 14670 par l’autorité de contrôle prudentiel et de résolution sise 4 place de Budapest - CS 92459 - 75436 Paris Cedex 09 et courtier en assurances inscrit à l’ORIAS sous le n°07 008 883 (www.orias.fr). un crédit vous engage et doit être remboursé. vérifiez vos capacités de remboursement avant de vous engager.<br><br>
+
+        3. Selon les conditions fixées par le concessionnaire.<br><br>
+
+        4. Garantie technique en cas de panne de  batterie haute tension & modules batterie haute tension :<br>
+        PHEV Gén 3 et 4 : 100 000 km et / ou 6 ans <br>
+        BMW i I12 / 15 : 100 000 km et / ou 8 ans <br>
+        BMW i I01(94Ah et 120 Ah) immatriculés jusqu’au 31.07.2019 : 100 000 km et / ou 8 ans <br>
+        BMW i I01(94Ah et 120 Ah) immatriculés à partir du 01.08.2019 : 160 000 km et / ou 8 ans <br>
+        BEV & PHEV Gén 5 (à partir du iX3 G08) : 160 000 km / 8 ans. La garantie des PHEV et BEV Gén 5 (à partir du iX3 G08) n’inclut pas la garantie de capacité à 70%. <br>
+        Les batteries haute tension sont exclues des extensions de garantie BRI et MRI.<br>
+        Au premier des 2 termes échus.
+        "
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

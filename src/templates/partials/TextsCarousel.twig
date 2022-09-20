@@ -1,0 +1,32 @@
+{% macro render(data) %}{% spaceless %}
+    <section class="texts-carousel{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" id="{{ data.section_id }}">
+        <div class="container">
+            <div>
+                {% if data.title %}
+                    <h2>{{ data.title }}</h2>
+                {% endif %}
+                <div class="glide texts-glide">
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides texts-carousel-list">
+                            {% for item in data.list %}
+                                <li class="glide__slide texts-carousel-list-item">
+                                    <div>
+                                        {% if data.tag_text %}
+                                            <h3 class="text-carousel-text-tag">{{ data.tag_text }}{% if data.tag_text_with_number_at_end %}{{ loop.index }}{% endif %}</h3>
+                                        {% endif %}
+                                        <p>{{ item.text }}</p>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="glide__bullets" data-glide-el="controls[nav]">
+                        {% for item in data.list %}
+                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

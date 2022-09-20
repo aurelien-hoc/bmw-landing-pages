@@ -1,0 +1,29 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-accordion-rounded{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
+    <div class="container">
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+    </div>
+
+    {% for item in data.accordion_list %}
+        <button class="accordion-button" aria-expanded="false" data-close-siblings>
+            <span class="bg">
+                <span class="container">
+                    {% include './InlineSvgs/CheckRoundIcon.twig' %}{{ item.title }}
+                </span>
+            </span>
+        </button>
+        <div class="accordion {% if loop.last %}accordion-open{% endif %}" {% if not loop.last %}tabindex="-1"{% endif %} >
+            <div class="container">
+                <div class="accordion-image">
+                    <img class="img-fluid" src="{{ item.img_src }}" alt="{{ item.img_alt }}">
+                </div>
+                <div class="accordion-content">
+                    {{ item.content|raw }}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</section>
+{% endspaceless %}{% endmacro %}

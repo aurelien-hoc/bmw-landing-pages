@@ -1,0 +1,106 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-35 text-light s-padding-50 style-icons-round-blue',
+        'title': '3 BONNES RAISONS DE FAIRE REPRENDRE VOTRE VOITURE PAR BMW.',
+        'with_check_icons': true,
+        'check_icon_src': 'img/reprise/reprise-check.svg',
+        'check_icon_alt': '',
+        'list' : [
+            {
+                'title': "Estimation rapide et précise",
+                'text': "Recevez rapidement une estimation précise de votre voiture après avoir rempli le formulaire en ligne.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Estimation rapide et précise",
+            },
+            {
+                'title': "Reprise immédiate sans obligation d’achat*",
+                'text': "Laissez-vous accompagner pour la reprise de votre voiture. Si vous n‘avez pas encore défini de futur projet d’achat, nous nous occupons alors du paiement immédiat.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Reprise immédiate sans obligation d’achat",
+            },
+            {
+                'title': "Accompagnement personnalisé et démarche administratives gérées intégralement par le concessionnaire",
+                'text': "En effectuant la reprise de votre voiture par un professionnel, vous aurez la garantie que cette opération se déroulera en toute sérénité.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Accompagnement personnalisé",
+            },
+        ],
+    }%}
+    {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
+    {{ ListWithIconsSection.render(data) }}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-35 text-light s-padding-50 style-icons-round-blue section-blue-lg',
+        'title': 'COMMENT LA REPRISE FONCTIONNE ?',
+        'steps' : [
+            {
+                'title': "Saisie de vos informations",
+                'text': "Quelques minutes suffisent pour remplir le formulaire d'estimation en ligne.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Estimation rapide et précise",
+            },
+            {
+                'title': "Prise de contact sous 48h",
+                'text': "Recevez une estimation précise de votre voiture par le concessionnaire le plus proche de chez vous.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Reprise immédiate sans obligation d’achat",
+            },
+            {
+                'title': "Transaction en toute sérénité",
+                'text': "Votre concessionnaire reprend votre voiture immédiatement sans obligation d’achat, procède au paiement sécurisé 9et s’occupe des démarches administratives.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Accompagnement personnalisé",
+            },
+        ],
+        'button_text': 'Réaliser votre estimation',
+        'button_title': 'Réaliser votre estimation',
+        'button_url': 'https://www.bmw.fr/fr/contact/demande-de-reprise.html',
+        'button_align': 'button-center',
+        'button_style': 'button-blue',
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'les-garanties',
+        'extraClasses': 'nm h2-35 h2-right s-padding-50 text-light',
+        'title': 'VOS QUESTIONS SUR LA REPRISE CHEZ BMW.',
+        'accordion_list' : [
+            {
+                'title': "Y a-t-il des conditions spécifiques pour faire reprendre ma voiture ?",
+                'text': "Votre concessionnaire BMW le plus proche saura vous aider à distinguer les conditions d’éligibilité de votre voiture. Contactez-le afin de bénéficier rapidement et gratuitement d’une estimation pour la reprise de votre voiture.",
+            },
+            {
+                'title': "Comment se déroule le paiement lors de la reprise de ma voiture ?",
+                'text': "Après la reprise immédiate de votre voiture, le concessionnaire procèdera au paiement sécurisé * et s’occupera également de toutes les démarches administratives.",
+            },
+            {
+                'title': "Suis-je obligé d’acheter une voiture neuve ou d’occasion à la reprise de ma voiture ?",
+                'text': "Vous pouvez faire reprendre votre BMW actuelle (sous réserve d’éligibilité), aux conditions du marché et sans obligation d’achat de voiture neuve ou d’occasion.",
+            },
+            {
+                'title': "Puis-je bénéficier d’aides à l’achat en complément de la reprise de ma voiture ?",
+                'text': "Comme pour les voitures neufs, le gouvernement favorise la transition vers des motorisations plus vertueuses. Ainsi, si vous êtes séduit par l’une de nos voitures électriques d’occasion, vous pouvez également bénéficier d’une aide de l’état d’un montant de 1000 €.",
+            },
+            {
+                'title': "Dois-je effectuer des démarches administratives ?",
+                'text': "Le concessionnaire effectuant la reprise de votre voiture s’occupe de tout pour vous. De cette manière, vous pouvez effectuer la reprise de votre voiture en toute sérénité.",
+            },
+        ],
+    }%}
+    {% import 'partials/AccordionFAQSection.twig' as AccordionFAQSection %}
+    {{ AccordionFAQSection.render(data) }}
+
+    {% set data = {
+        'type': 'section-gray-lg s-padding-60 text-black nm',
+        'html': "*Selon les conditions fixées par le concessionnaire."
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as ProfessionalsSection %}
+    {{ ProfessionalsSection.render(data) }}
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-list-with-icons{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.with_check_icons %} with-check-icons{% endif %}">
+        <div class="container">
+            {% if data.title %}
+                <h2>{{ data.title }}</h2>
+            {% endif %}
+            <ul class="list-with-icons">
+                {% for item in data.list %}
+                    <li>
+                        <div class="list-with-icons-left">
+                            <div class="list-with-icons-icon">
+                                <img class="img" src="{{ item.icon_src }}" alt="{{ item.icon_alt }}">
+                                {% if data.with_check_icons %}
+                                    <img class="icon" src="{{ data.check_icon_src }}" alt="{{ data.check_icon_alt }}">
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="list-with-icons-right">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.text }}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

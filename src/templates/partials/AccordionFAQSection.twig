@@ -1,0 +1,21 @@
+{% macro render(data) %}{% spaceless %}
+<section {% if data.section_id %}id="{{ data.section_id }}"{% endif %} class="section-accordion-faq{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+    <div class="container">
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        {% if data.accordion_list %}
+            <div class="accordion-faq">
+                {% for item in data.accordion_list %}
+                    <button class="accordion-button" aria-expanded="false" data-close-siblings>{#{% include './InlineSvgs/CheckRoundIcon.twig' %}#}{{ item.title }}</button>
+                    <div class="accordion {% if loop.last %}accordion-open{% endif %}" {% if not loop.last %}tabindex="-1"{% endif %} >
+                        <div class="accordion-content">
+                            {{ item.text|raw }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

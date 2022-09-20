@@ -1,0 +1,30 @@
+{% macro render(data) %}{% spaceless %}
+{% set randomId = random(100000, 999999) %}
+<section class="section-two-columns-and-image-below{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--image-ratio: {{ data.image_ratio }};">
+    <div class="container top-ribbon">
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        <div class="section-two-columns-and-image-below-columns active-switch">
+            {% for col in data.columns %}
+                <div id="pin-{{ randomId }}-{{ loop.index }}" class="col{% if loop.first %} active{% endif %}" {% if data.activables_pins %}data-mirror="pin-mirror-{{ randomId }}-{{ loop.index }}"{% endif %}>
+                    <h3>{{ col.title }}</h3>
+                    <p>{{ col.text }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        {% if data.img_src %}
+            <div class="button-center">
+                <div class="image-switch-container">
+                    <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}">
+                    <div class="active-switch">
+                        {% for pin in data.activables_pins %}
+                            <button id="pin-mirror-{{ randomId }}-{{ loop.index }}" class="image-pin-btn {% if loop.first %} active{% endif %}" data-mirror="pin-{{ randomId }}-{{ loop.index }}" style="top: {{ pin.top_percent }}%; left: {{ pin.left_percent }}%;">0{{ loop.index }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

@@ -17,4 +17,8 @@
   &.button-white-outline {
     @include button-block-white-outline;
   }
+
+  &.button-black-outline {
+    @include button-block-black-outline;
+  }
 }

@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section {% if data.type %}class="{{ data.type }}"{% endif %}>
+<section class="legal-notice-section {% if data.type %} {{ data.type }}{% endif %}">
     <div class="container">
         {% if data.energy_diagnostics %}
             <ul class="diagnostics">
@@ -8,7 +8,7 @@
                 {% endfor %}
             </ul>
         {% endif %}
-        <div class="legal-notice-section{% if data.bigger_bold_texts %} bigger-bold-texts{% endif %}" {% if data.text_color %} style="color: {{ data.text_color }};"{% endif %}>
+        <div class="{% if data.bigger_bold_texts %} bigger-bold-texts{% endif %}" {% if data.text_color %} style="color: {{ data.text_color }};"{% endif %}>
             {{ data.html }}
         </div>
         {% if data.diagnostic_src %}
