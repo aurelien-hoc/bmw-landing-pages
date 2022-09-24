@@ -156,14 +156,19 @@ section {
   text-align: right;
 }
 
-.h2-35 {
+.h2-33 {
 
   h2 {
-    font-size: 35px;
     font-weight: 300;
     line-height: 1.29;
-    letter-spacing: 0.88px;
     margin: 0 0 32px;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+
+    @media (min-width: 769px) {
+      font-size: 33px;
+      letter-spacing: 0.8px;
+    }
   }
 }
 

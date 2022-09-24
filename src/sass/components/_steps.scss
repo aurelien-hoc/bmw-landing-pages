@@ -108,7 +108,9 @@
 
       &::after {
         content: '';
-        display: block;
+        //display: block;
+        /* Masquage des points intermédiaires suite à recette */
+        display: none;
         position: absolute;
         z-index: 0;
         background: $color-blue;

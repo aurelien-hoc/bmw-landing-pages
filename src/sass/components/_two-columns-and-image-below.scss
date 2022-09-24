@@ -95,10 +95,17 @@
   cursor: pointer;
   transition: all $duration ease-in-out;
 
-  &:hover,
-  &:focus,
   &.active {
     background: $color-white;
     color: $color-blue;
+  }
+
+  &:hover,
+  &:focus {
+
+    @media (min-width: 769px) {
+      background: $color-white;
+      color: $color-blue;
+    }
   }
 }

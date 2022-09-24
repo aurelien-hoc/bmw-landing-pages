@@ -85,11 +85,15 @@
   }
 
   p {
-    font-size: 40px;
+    font-size: 24px;
     font-weight: 700;
     text-align: center;
     line-height: 1.33;
     margin: 0;
+
+    @media (min-width: 769px) {
+      font-size: 36px;
+    }
   }
 }
 
@@ -102,7 +106,7 @@
   }
 
   sup {
-    font-size: 40%;
+    font-size: 25%;
     position: relative;
     top: -0.5em;
   }

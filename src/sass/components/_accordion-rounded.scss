@@ -159,6 +159,7 @@ $color-tab-3: #5a5f62;
 
     &.accordion-open {
       background-color: $color-white !important;
+      height: auto;
 
       + .accordion-button::before {
         background-color: $color-white !important;
