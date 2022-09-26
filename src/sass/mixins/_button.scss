@@ -34,6 +34,16 @@
   }
 }
 
+@mixin button-block-hover-dark-blue {
+
+  &:focus,
+  &:hover {
+    background: $color-blue-dk;
+    color: $color-white !important;
+    border: 1px solid $color-blue-dk;
+  }
+}
+
 @mixin button-block-gray {
   background: $color-gray;
   color: $color-white !important;
@@ -81,5 +91,19 @@
     color: #FFFFFF !important;
     background: $color-black;
     border: 2px solid $color-black;
+  }
+}
+
+@mixin button-block-black-outline-thin {
+  background: transparent;
+  color: $color-black !important;
+  border: 1px solid $color-black;
+
+  &:focus,
+  &:hover {
+    color: $color-black !important;
+    background: transparent;
+    border: 1px solid $color-black;
+    box-shadow: inset 1px 1px $color-black, inset -1px -1px $color-black;
   }
 }

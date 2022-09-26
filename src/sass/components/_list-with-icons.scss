@@ -38,10 +38,10 @@
 
   li {
     padding: 20px 0;
-    display: flex;
 
     @media (min-width: 769px) {
       padding: 35px 0;
+      display: flex;
     }
 
     &:not(:last-child) {
@@ -53,10 +53,16 @@
 .list-with-icons-left {
   flex-shrink: 0;
   width: 60px;
-  margin-right: 20px;
 
   @media (min-width: 769px) {
     margin-right: 60px;
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 100%;
   }
 }
 
