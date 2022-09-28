@@ -1,0 +1,27 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-steps{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.with_check_icons %} with-check-icons{% endif %}">
+        <div class="container">
+            <div class="title-and-button">
+                {% if data.title %}
+                    <h2>{{ data.title }}</h2>
+                {% endif %}
+                {% if data.button_text and data.button_title and data.button_url %}
+                    <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
+                        <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                    </div>
+                {% endif %}
+            </div>
+            {% if data.steps %}
+                <ol class="steps" style="--number-of-items: {{ data.steps.length }}">
+                    {% for item in data.steps %}
+                        <li>
+                            {% if loop.first or loop.last %}<div class="mask"></div>{% endif %}
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.text }}</p>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

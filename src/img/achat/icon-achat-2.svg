@@ -1,0 +1,17 @@
+<svg width="70" height="69" viewBox="0 0 70 69" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-11.4%" y="-8.2%" width="122.7%" height="123%" filterUnits="objectBoundingBox" id="kbiypst5ha">
+            <feOffset dy="2" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0722519668 0" in="shadowBlurOuter1"/>
+        </filter>
+        <rect id="iw66nt7uab" x="0" y="0" width="61.566" height="60.857" rx="11"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(4 2)">
+            <use fill="#000" filter="url(#kbiypst5ha)" xlink:href="#iw66nt7uab"/>
+            <use fill="#FFF" xlink:href="#iw66nt7uab"/>
+        </g>
+        <path d="M43.088 41.125H25.992l.832-4.375h16.264c1.92 0 3.478-1.567 3.478-3.5V24.5H24.571l-.599-2.208A1.742 1.742 0 0 0 22.292 21H17v2.625h4.746l2.593 11.92-1.588 8.66c-.012.053-.02.107-.03.161l-.04.222.02-.01c-.02.16-.049.318-.049.484 0 2.175 1.753 3.938 3.913 3.938 2.161 0 3.914-1.763 3.914-3.938 0-.462-.094-.9-.24-1.312h9.175a3.91 3.91 0 0 0-.24 1.313c0 2.174 1.752 3.937 3.913 3.937C45.247 49 47 47.237 47 45.062c0-2.174-1.751-3.937-3.912-3.937zm.87-14v6.125c0 .482-.391.875-.87.875H26.7l-1.523-7h18.78zM27.87 45.063a1.31 1.31 0 0 1-1.305 1.312 1.31 1.31 0 0 1-1.304-1.313 1.31 1.31 0 0 1 1.304-1.312c.72 0 1.305.589 1.305 1.313zm15.218 1.312a1.31 1.31 0 0 1-1.305-1.313 1.31 1.31 0 0 1 1.305-1.312c.719 0 1.304.589 1.304 1.313a1.31 1.31 0 0 1-1.304 1.312z" fill="#1C69D4" fill-rule="nonzero"/>
+    </g>
+</svg>

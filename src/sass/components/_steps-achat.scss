@@ -1,0 +1,133 @@
+.section-steps {
+
+  h2 {
+    width: 100%;
+    font-size: 25px;
+    margin: 0 0 5px;
+
+    @media (min-width: 769px) {
+      width: 70%;
+      margin: 0 0 20px;
+      font-size: 30px;
+      margin: 0 0 40px;
+    }
+  }
+
+  p {
+    font-size: 17px;
+    padding: 60px 0 60px 0;
+    margin: 0 30px;
+
+    @media (min-width: 769px) {
+      padding: 0;
+      margin: 0 60px;
+    }
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+}
+
+.title-and-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 769px) {
+    flex-direction: row;
+    margin: 0 0 80px;
+    padding: 0;
+    border-bottom: 1px solid #979797;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+    position: absolute;
+    bottom: 0%;
+    margin-left: -20px;
+
+    @media (min-width: 769px) {
+      width: 30%;
+      text-align: right;
+      position: inherit;
+      bottom: inherit;
+      margin-left: 0;
+    }
+  }
+}
+
+.steps {
+  margin: 0 0 70px 20px;
+
+  @media (min-width: 769px) {
+    margin: 0 0 30px;
+  }
+
+  &::before {
+    @media (max-width: 768px) {
+      width: 2px;
+      height: 90%;
+      left: 14px;
+      top: 10px;
+    }
+  }
+
+  li {
+
+    @media (min-width: 769px) {
+      padding: 55px 35px 0;
+    }
+
+    .mask {
+      background: #f5f5f5;
+    }
+
+
+    &:not(:last-child) {
+
+      &::after {
+        border: 11px solid #f5f5f5;
+
+      }
+    }
+
+    &:nth-child(1){
+      &::before {
+        content:url(../img/achat/icon-achat-1.svg) ;
+      }
+    }
+
+    &:nth-child(2){
+      &::before {
+        content:url(../img/achat/icon-achat-2.svg) ;
+      }
+    }
+
+    &:nth-child(3){
+      &::before {
+        content:url(../img/achat/icon-achat-3.svg) ;
+      }
+    }
+
+    &::before {
+      background: #f5f5f5;
+      width: 90px;
+      height: 89px;
+      border: 11px solid #f5f5f5;
+
+      @media (max-width: 768px) {
+        left: -10%;
+        top: 70px;
+      }
+
+      @media (min-width: 769px) {
+        left: 43%;
+        top: -30px;
+      }
+    }
+  }
+}
