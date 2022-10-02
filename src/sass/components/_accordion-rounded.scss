@@ -4,8 +4,10 @@ $color-tab-3: #5a5f62;
 
 .section-accordion-rounded {
   padding-bottom: 0;
+  margin-bottom: 40px;
 
   @media (max-width: 768px) {
+    margin-bottom: 55px;
   }
 
   > .container:first-child {
@@ -47,7 +49,7 @@ $color-tab-3: #5a5f62;
       position: relative;
       z-index: 0;
       width: 100%;
-      border-radius: 40px 40px 0 0;
+      border-radius: 23px 23px 0 0;
       display: block;
       transition: all $duration linear;
       box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.3);
@@ -102,8 +104,20 @@ $color-tab-3: #5a5f62;
         + .accordion {
           background-color: $color-tab-2;
 
+          &.accordion-open {
+
+            + .last-accordion-btn {
+
+              &::before {
+                background-image: none !important;
+                background-color: transparent !important;
+              }
+            }
+          }
+
           + .accordion-button {
-            background-color: $color-tab-3;
+            //background-color: $color-tab-3;
+            background-color: transparent;
 
             .bg {
               background-color: $color-tab-3;
@@ -138,6 +152,29 @@ $color-tab-3: #5a5f62;
         height: 113px;
       }
     }
+
+    &.last-accordion-btn {
+
+      &:not(.accordion-button-open) {
+
+        &::before {
+          background-image: linear-gradient(180deg, $color-tab-2 0%, $color-tab-2 50%, rgba(255,255,255,0) 50%, rgba(255,255,255,0) 100%) !important;
+          background-color: transparent !important;
+        }
+
+        .bg {
+          border-radius: 23px;
+        }
+      }
+
+      &.accordion-button-open {
+
+        &::before {
+          background-image: linear-gradient(180deg, $color-tab-2 0%, $color-tab-2 50%, $color-white 50%, $color-white 100%) !important;
+          background-color: transparent !important;
+        }
+      }
+    }
   }
 
   .accordion {
@@ -163,6 +200,14 @@ $color-tab-3: #5a5f62;
 
       + .accordion-button::before {
         background-color: $color-white !important;
+      }
+    }
+
+    &.last-accordion {
+
+      &.accordion-open {
+        box-shadow: 0 7px 9px 0 rgba(0, 0, 0, 0.12);
+        border-radius: 0  0 23px 23px;
       }
     }
   }
@@ -210,6 +255,12 @@ $color-tab-3: #5a5f62;
       &:not(:last-child) {
         margin: 0 0 36px;
       }
+    }
+
+    sup {
+      font-size: 50%;
+      position: relative;
+      top: -1px;
     }
   }
 

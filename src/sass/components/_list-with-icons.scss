@@ -44,6 +44,10 @@
       display: flex;
     }
 
+    @media (max-width: 768px) {
+      position: relative;
+    }
+
     &:not(:last-child) {
       border-bottom: 1px solid #dcdcdc;
     }
@@ -62,7 +66,10 @@
     display: flex;
     justify-content: center;
     margin-bottom: 20px;
-    width: 100%;
+    width: 60px;
+    position: absolute;
+    top: 20px;
+    left: 0;
   }
 }
 
@@ -74,6 +81,13 @@
     margin: 0 0 5px;
     font-size: 20px;
     line-height: 1.25;
+
+    @media (max-width: 768px) {
+      display: flex;
+      align-items: center;
+      min-height: 60px;
+      padding-left: 80px;
+    }
   }
 
   p {
