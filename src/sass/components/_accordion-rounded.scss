@@ -59,6 +59,28 @@ $color-tab-3: #5a5f62;
       margin-top: 0;
       height: 18px;
       width: 18px;
+
+      + svg {
+        position: absolute;
+        top: 50%;
+        margin-top: -9px;
+        transform-origin: center;
+        transform: rotate(-90deg) !important;
+        transition: all $duration linear;
+        right: 0;
+
+        path {
+          stroke: $color-white !important;
+        }
+      }
+    }
+
+    &.accordion-button-open svg + svg {
+      transform: rotate(0deg) !important;
+
+      path {
+        stroke: $color-blue !important;
+      }
     }
 
     &:not(.accordion-button-open) {

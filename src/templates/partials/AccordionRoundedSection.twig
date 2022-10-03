@@ -10,7 +10,9 @@
         <button class="accordion-button{% if loop.first %} accordion-button-open{% endif %}{% if loop.last %} last-accordion-btn{% endif %}" aria-expanded="{% if loop.first %}true{% else %}false{% endif %}" data-close-siblings>
             <span class="bg">
                 <span class="container">
-                    {% include './InlineSvgs/CheckRoundIcon.twig' %}{{ item.title }}
+                    {% include './InlineSvgs/CheckRoundIcon.twig' %}
+                    {% include './InlineSvgs/ArrowDownIcon.twig' %}
+                    {{ item.title }}
                 </span>
             </span>
         </button>
