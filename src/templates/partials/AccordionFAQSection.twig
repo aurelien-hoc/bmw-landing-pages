@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-<section {% if data.section_id %}id="{{ data.section_id }}"{% endif %} class="section-accordion-faq{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+<section {% if data.section_id %}id="{{ data.section_id }}"{% endif %} class="section-accordion-faq{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.custom_icon %} custom-icon{% endif %}">
     <div class="container">
         {% if data.title %}
             <h2>{{ data.title }}</h2>
@@ -7,13 +7,18 @@
         {% if data.accordion_list %}
             <div class="accordion-faq">
                 {% for item in data.accordion_list %}
-                    <button class="accordion-button" aria-expanded="false" data-close-siblings>{#{% include './InlineSvgs/CheckRoundIcon.twig' %}#}{{ item.title }}</button>
+                    <button class="accordion-button" aria-expanded="false" data-close-siblings>{% if data.custom_icon %}{{ data.custom_icon }}{% endif %}{{ item.title }}</button>
                     <div class="accordion {% if loop.last %}accordion-open{% endif %}" {% if not loop.last %}tabindex="-1"{% endif %} >
                         <div class="accordion-content">
                             {{ item.text|raw }}
                         </div>
                     </div>
                 {% endfor %}
+            </div>
+        {% endif %}
+        {% if data.button_text and data.button_title and data.button_url %}
+            <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
+                <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
             </div>
         {% endif %}
     </div>

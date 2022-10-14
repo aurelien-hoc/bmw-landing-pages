@@ -1,5 +1,6 @@
 {% macro render(data) %}{% spaceless %}
-<section class="section-text-and-image {% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
+{% set randomId = random(100000, 999999) %}
+<section class="section-text-and-image {% if data.extraClasses%} {{ data.extraClasses }}{% endif %} text-position-{{ data.text_position }}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--image-width-desktop: {% if data.image_width_desktop %}{{ data.image_width_desktop }} !important;{% else %}400px;{% endif %} --image-margin-desktop: {% if data.image_margin_desktop %}{{ data.image_margin_desktop }} !important;{% else %}80px;{% endif %} --align-items: {% if data.align_items %}{{ data.align_items }} !important;{% else %}center;{% endif %}">
     <div class="container">
         <div class="text-and-image">
             <div class="text-and-image-col">
@@ -7,18 +8,20 @@
                     {% if data.subtitle_before %}
                         <h3>{{ data.subtitle_before }}</h3>
                     {% endif %}
-                    <h2>{{ data.title }}</h2>
+                    {% if data.title %}
+                        <h2>{{ data.title }}</h2>
+                    {% endif %}
                     {% if data.subtitle_after %}
                         <h3>{{ data.subtitle_after }}</h3>
                     {% endif %}
-                    <p>{{ data.text }}</p>
+                    {{ data.text }}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
                             <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                         </div>
                     {% endif %}
                 {% elseif data.text_position == 'right' %}
-                    <img src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                    <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
                 {% endif %}
             </div>
             <div class="text-and-image-col">
@@ -30,14 +33,14 @@
                     {% if data.subtitle_after %}
                         <h3>{{ data.subtitle_after }}</h3>
                     {% endif %}
-                    <p>{{ data.text }}</p>
+                    {{ data.text }}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
                             <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                         </div>
                     {% endif %}
                 {% elseif data.text_position == 'left' %}
-                    <img src="{{ data.img_src }}" alt="{{ data.img_alt }}" class="img-fluid" loading="lazy">
+                    <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" class="img-fluid" loading="lazy">
                 {% endif %}
             </div>
         </div>

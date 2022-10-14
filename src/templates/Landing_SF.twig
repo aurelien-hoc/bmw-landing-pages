@@ -1,0 +1,249 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'extra_class': 'no-border menu-white normal-case text-13',
+        'menu_links' : [
+            {
+                'text': 'BMW FINANCIAL SERVICES',
+                'id_nav': 'bmw-financial-services',
+            },
+            {
+                'text': 'L.O.A : Location avec Option d’Achat',
+                'id_nav': 'LOA-location-avec-option-d-achat',
+            },
+            {
+                'text': 'L.L.D : Location Longue Durée',
+                'id_nav': 'LLD-location-longue-duree',
+            },
+            {
+                'text': 'Le crédit classique',
+                'id_nav': 'le-credit-classique',
+            },
+            {
+                'text': 'Les assurances BMW',
+                'id_nav': 'les-assurances-bmw',
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {# {% set data = {
+        'section_id': 'les-voitures-d-occasion-bmw',
+        'extraClasses': 'nm s-padding-60 text-light h2-33',
+        'title': 'DÉCOUVREZ NOS SOLUTIONS DE FINANCEMENT :',
+        'text': "<p>Parce que chacun a une façon différente de vivre sa passion, BMW est là pour vous proposer une solution de mobilité personnalisée ainsi qu’un large choix de solutions de financement sur-mesure.</p>
+
+                <p>Particuliers ou professionnels, que vous soyez tentés de découvrir nos modèles équipés des dernières technologies ou que votre regard se soit posé sur la BMW tant désirée, BMW Financial Services vous accompagne dans votre projet.</p>
+
+                <p>Grâce à nos démarches simplifiées, prenez ainsi le volant de votre BMW, plus tôt que vous ne le pensiez.</p>",
+    }%}
+    {% import 'partials/TextSection.twig' as TextSection %}
+    {{ TextSection.render(data) }} #}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'LOA-location-avec-option-d-achat',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
+        'subtitle_before': 'L’essayer c’est peut-être l’adopter.',
+        'title': "L.O.A : LOCATION AVEC OPTION D’ACHAT.",
+        'img_src': 'img/sf/sf-bloc-loa.jpg',
+        'img_src_mobile': 'img/sf/sf-bloc-loa.jpg',
+        'list_custom_icon': ListBlueCheckIcon,
+        'img_alt': 'Réservez en ligne',
+        'image_left': true,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'image_width_desktop': '39%',
+        'image_margin_desktop': '3%',
+        'text': '<p>Lorsque le regard et le désir s’arrête sur un modèle BMW, on ne sait jamais ce qu’il va se passer. Grâce au PassLease L.O.A, vous <strong>ne financez que l’usage de votre BMW</strong>.</p>
+                <p>À la fin de l’engagement initial, vous pourrez décider de la suite, <strong>en fonction de vos besoins</strong> : profitez d’un modèle récent aux technologies innovantes, devenez propriétaire ou libérez-vous simplement de tout engagement, en la restituant.</p>',
+        'list' : [
+            {
+                'text': "Payez uniquement <strong>l’usage</strong> de votre BMW.",
+            },
+            {
+                'text': 'Bénéficiez d’une <strong>extension de garantie</strong> qui couvre les imprévus sur toute la durée du contrat.',
+            },
+            {
+                'text': "Profitez d’une <strong>BMW neuve</strong>, à la pointe de la technologie, pour des coûts d’entretiens maîtrisés.",
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'LLD-location-longue-duree',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
+        'subtitle_before': 'Selon vos envies.',
+        'title': "L.L.D : LOCATION LONGUE DURÉE.",
+        'img_src': 'img/sf/sf-bloc-lld.jpg',
+        'img_src_mobile': 'img/sf/sf-bloc-lld.jpg',
+        'list_custom_icon': ListBlueCheckIcon,
+        'img_alt': 'Réservez en ligne',
+        'image_left': false,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'image_width_desktop': '44%',
+        'image_margin_desktop': '3%',
+        'text': '<p>Si vous privilégiez une brève envie aux longues histoires, la L.L.D vous permet de <strong>prendre sereinement le volant</strong> de nos derniers modèles, à des conditions financières adaptées à vos exigences. Une fois le contrat terminé, <strong>gagnez du temps</strong> et restez libre de toutes démarches administratives.</p>',
+        'list' : [
+            {
+                'text': "Bénéficiez de <strong>mensualités réduites</strong> avec des coûts d’entretien maîtrisés, afin de ne payer que l’usage de votre BMW.",
+            },
+            {
+                'text': 'À tout moment, restez libre de <strong>modifier les conditions</strong> de votre contrat (kilométrage, durée) ou d’effectuer une restitution anticipée.',
+            },
+            {
+                'text': "Profitez des <strong>BMW les plus récentes</strong> et équipées des technologies les plus avancées, à chaque renouvellement.",
+            },
+            {
+                'text': "Restez serein grâce à <strong>l’extension de garantie</strong> qui couvre les imprévus sur toute la durée du contrat.",
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': 'le-credit-classique',
+        'extraClasses': 'nm s-padding-40 text-light h2-33 h3-24',
+        'subtitle_before': 'L’accès simplifié à votre BMW.',
+        'title': 'CRÉDIT CLASSIQUE.',
+        'text': "<p>Le crédit classique est la solution simple et flexible, allant de 12 à 60 mois, vous permettant d’étaler les échéances <strong>en fonction de votre apport ainsi que de votre budget</strong>. Vous êtes également libre de pouvoir <strong>reporter des échéances</strong> comme de rembourser le crédit de manière anticipée. Une fois les mensualités remboursées, vous pouvez continuer d’écrire votre propre histoire au volant de votre BMW.</p>",
+    }%}
+    {% import 'partials/TextSection.twig' as TextSection %}
+    {{ TextSection.render(data) }}
+
+    {% set data = {
+        'extraClasses': 'text-light h2-33 h3-24',
+        'subtitle_before': 'L’accès simplifié à votre BMW.',
+        'column_left_width': '46%',
+        'column_right_width': '50%',
+        'column_space': '4%',
+        'left_raw_data': '<img src="img/sf/sf-credit-classique.jpg" alt="Le crédit classique" class="img-fluid" style="margin-bottom: 30px;">
+                          <ul class="blue-check-list" style="padding-left: 20px;">
+                            <li>Devenez <strong>propriétaire</strong> de manière accessible.</li>
+                            <li>Modifiez les conditions de votre contrat dès 6 mois et <strong>restez libre</strong> d’effectuer un remboursement anticipé.</li>
+                            <li>Bénéficiez d’un <strong>financement sur-mesure</strong>, en adaptant la durée et l’apport, afin de pouvoir accéder à la BMW tant désirée.</li>
+                          </ul>
+                          ',
+        'right_raw_data': '<img src="img/sf/" alt="Le crédit classique - Schéma" class="img-fluid">',
+    }%}
+    {% import 'partials/TwoColumns.twig' as TwoColumns %}
+    {{ TwoColumns.render(data) }}
+
+    {# {% set data = {
+        'extraClasses': 'text-light h2-33 h3-24',
+        'subtitle_before': 'L’accès simplifié à votre BMW.',
+        'column_left_width': '45%',
+        'column_right_width': '55%',
+        'right_raw_data': '<img src="img/sf/" alt="Le crédit classique - Schéma">',
+        'left_widget': {
+            'widget_name': 'TextSection',
+            'data': {
+                'section_id': 'le-credit-classique',
+                'extraClasses': 'nm s-padding-40 text-light h2-33 h3-24',
+                'subtitle_before': 'L’accès simplifié à votre BMW.',
+                'title': 'CRÉDIT CLASSIQUE.',
+                'text': "<p>Le crédit classique est la solution simple et flexible, allant de 12 à 60 mois, vous permettant d’étaler les échéances <strong>en fonction de votre apport ainsi que de votre budget</strong>. Vous êtes également libre de pouvoir <strong>reporter des échéances</strong> comme de rembourser le crédit de manière anticipée. Une fois les mensualités remboursées, vous pouvez continuer d’écrire votre propre histoire au volant de votre BMW.</p>",
+            }
+        }
+    }%}
+    {% import 'partials/TwoColumns.twig' as TwoColumns %}
+    {{ TwoColumns.render(data) }} #}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'la-reprise-bmw',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
+        'subtitle_before': 'La sérénité absolue.',
+        'title': "OPENLEASE.",
+        'img_src': 'img/sf/sf-bloc-openlease.jpg',
+        'img_src_mobile': 'img/sf/sf-bloc-openlease.jpg',
+        'list_custom_icon': ListBlueCheckIcon,
+        'img_alt': 'Openlease',
+        'image_left': false,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'image_width_desktop': '44%',
+        'image_margin_desktop': '3%',
+        'text': '<p>OpenLease est une solution disponible sur une partie de la large gamme BMW1, reprenant les avantages de la Location Longue Durée et complétant votre expérience BMW en y incluant <strong>un ensemble de possibilités et de services</strong>. Vous conservez ainsi la maîtrise de votre budget grâce à un loyer tout compris et <strong>restez libre</strong> de modifier les conditions de votre contrat si vos besoins évoluent.</p>',
+        'list' : [
+            {
+                'text': "<strong>Adaptez les conditions de votre contrat</strong> en fonction de vos envies, en ayant la possibilité de les modifier une fois par an (durée, kilométrage) dès 6 mois, sans frais supplémentaire.",
+            },
+            {
+                'text': 'Roulez <strong>en toute sérénité</strong> avec l’entretien, l’assistance et l’Assurance Perte financière2, inclus.',
+            },
+            {
+                'text': "Parmi nos options, <strong>OpenSwap</strong> vous permet de bénéficier ponctuellement d’une BMW de gamme supérieure, pour une durée maximale de 20 jours par an.",
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {# {% set ArrowDownIcon %}
+        {% include './partials/InlineSvgs/ArrowDownIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'les-assurances-bmw',
+        'extraClasses': 'nm h2-33 s-padding-50 text-light accordion-button-xl always-bold-buttons',
+        'title': 'VOS QUESTIONS SUR LA REPRISE CHEZ BMW.',
+        'custom_icon': ArrowDownIcon,
+        'accordion_list' : [
+            {
+                'title': "Y a-t-il des conditions spécifiques pour faire reprendre ma voiture ?",
+                'text': "Votre concessionnaire BMW le plus proche saura vous aider à distinguer les conditions d’éligibilité de votre voiture. Contactez-le afin de bénéficier rapidement et gratuitement d’une estimation pour la reprise de votre voiture.",
+            },
+            {
+                'title': "Comment se déroule le paiement lors de la reprise de ma voiture ?",
+                'text': "Dans le cadre de la reprise de votre voiture, le concessionnaire procèdera au paiement et s'occupera des démarches administratives. Nous vous invitons à vous rapprocher du concessionnaire le plus proche de vous, pour connaître les conditions de paiement.",
+            },
+            {
+                'title': "Suis-je obligé d’acheter une voiture neuve ou d’occasion à la reprise de ma voiture ?",
+                'text': "Vous pouvez faire reprendre votre BMW actuelle (sous réserve d’éligibilité) sans obligation d’achat de voiture neuve ou d’occasion.",
+            },
+            {
+                'title': "Puis-je bénéficier d’aides à l’achat en complément de la reprise de ma voiture ?",
+                'text': "Comme pour les voitures neuves, le gouvernement favorise la transition vers des motorisations plus vertueuses. Ainsi, si vous êtes séduit par l’une de nos voitures électriques d’occasion, vous pouvez également bénéficier d’une aide de l’état d’un montant de 1000 €.",
+            },
+            {
+                'title': "Dois-je effectuer des démarches administratives ?",
+                'text': "Le concessionnaire effectuant la reprise de votre voiture s’occupe de tout pour vous. De cette manière, vous pouvez revendre votre voiture en toute sérénité.",
+            },
+        ],
+    }%}
+    {% import 'partials/AccordionFAQSection.twig' as AccordionFAQSection %}
+    {{ AccordionFAQSection.render(data) }}#}
+
+    {# {% set data = {
+        'section_id': 'solutions-de-financement',
+        'extraClasses': ' s-padding-80 nm style-compact h2-33 h3-24 text-light framed-block',
+        'text_position': 'right',
+        'align_items': 'flex-start',
+        'title': 'LES SOLUTIONS DE FINANCEMENT POUR LES PROFESSIONNELS.',
+        'img_src': 'img/sf/sf-solutions-de-financement.jpg',
+        'img_alt': 'Solutions de financement',
+        'image_width_desktop': '385px',
+        'image_margin_desktop': '30px',
+        'text': '<p>Vous recherchez le meilleur pour votre entreprise et vos collaborateurs ? BMW Financial Services propose des solutions adaptées à tous les profils d\'entreprises, de la TPE aux grands comptes et adaptées à tous les usages et mobilités. En vous faisant accompagner dans votre projet par BMW Financial Services, nous vous aidons à optimiser votre coût de détention, grâce à des offres de loyer avantageuses sur une large gamme de modèles essence, diesel, hybrides rechargeables et 100% électriques.</p><p><a href="#" target="_parent" class="link-with-arrow">En savoir plus sur nos offres</a></p>',
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}#}
+
+{% endblock %}

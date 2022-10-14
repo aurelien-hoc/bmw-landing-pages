@@ -1,6 +1,15 @@
 {% macro render(data) %}{% spaceless %}
 <section class="section-text{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
     <div class="container">
+        {% if data.subtitle_before %}
+            <h3>{{ data.subtitle_before }}</h3>
+        {% endif %}
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        {% if data.subtitle_after %}
+            <h3>{{ data.subtitle_after }}</h3>
+        {% endif %}
         {% if data.text %}
             {{ data.text|raw }}
         {% endif %}

@@ -10,6 +10,27 @@
       margin-bottom: 52px;
     }
   }
+
+  &.custom-icon {
+
+    .accordion-button::after {
+      display: none;
+    }
+  }
+
+  &.accordion-button-xl {
+
+    .accordion-button {
+      padding: 18px 0;
+    }
+  }
+
+  &.always-bold-buttons {
+
+    .accordion-button {
+      font-weight: 700;
+    }
+  }
 }
 
 .accordion-faq {
@@ -64,5 +85,9 @@
     @media (min-width: 769px) {
       padding-bottom: 30px;
     }
+  }
+
+  + .button-center {
+    margin-top: 45px;
   }
 }

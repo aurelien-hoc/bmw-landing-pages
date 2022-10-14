@@ -1,0 +1,24 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-two-columns{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--column-left-width: {% if data.column_left_width %}{{ data.column_left_width }} !important;{% else %}48%;{% endif %} --column-right-width: {% if data.column_right_width %}{{ data.column_right_width }} !important;{% else %}48%;{% endif %} --column-space: {% if data.column_space %}{{ data.column_space }} !important;{% else %}4%;{% endif %}">
+    <div class="container">
+        <div class="column-left">
+            {% if data.left_widget %}
+                {% set widgetPath = './' ~ data.left_widget.widget_name ~ '.twig' %}
+                {% import widgetPath as widget %}
+                {{ widget.render(data.left_widget.data) }}
+            {% elseif data.left_raw_data %}
+                {{ data.left_raw_data }}
+            {% endif %}
+        </div>
+        <div class="column-right">
+            {% if data.right_widget %}
+                {% set widgetPath = './' ~ data.right_widget.widget_name ~ '.twig' %}
+                {% import widgetPath as widget %}
+                {{ widget(data.right_widget.data) }}
+            {% elseif data.right_raw_data %}
+                {{ data.right_raw_data }}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
