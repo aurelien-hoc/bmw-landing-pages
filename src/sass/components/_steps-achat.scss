@@ -15,7 +15,7 @@
 
   p {
     font-size: 17px;
-    padding: 60px 0 60px 0;
+    padding: 60px 0 40px 0;
     margin: 0 30px;
 
     @media (min-width: 769px) {
@@ -88,6 +88,7 @@
 
 
     &:not(:last-child) {
+      margin-bottom: 10px;
 
       &::after {
         border: 11px solid #f5f5f5;
