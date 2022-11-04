@@ -1,0 +1,41 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'usp_title': "AVEC MY BMW APP<br>PROFITEZ À 100% DE VOTRE BMW.",
+        'app_title': "TÉLÉCHARGEZ<br>L'APPLICATION.",
+        'app_src': "img/iX3-app-button.png",
+        'app_alt': "My BMW App",
+        'app_url': "https://www.bmw.com/en/footer/mybmw-app.html",
+        'app_url_title': "Télécharger l'application.",
+        'usp_list' : [
+            {
+                'icon_src': 'img/bmw_service_air-filter-service_b.svg',
+                'icon_alt': 'Température',
+                'icon_size': 1,
+                'text': "Gérez la température de votre BMW à distance",
+            },
+            {
+                'icon_src': 'img/bmw_car_night-view_dis_b.svg',
+                'icon_alt': 'Horaires',
+                'icon_size': 1,
+                'text': "Automatisez les horaires de charge de votre BMW",
+            },
+            {
+                'icon_src': 'img/bmw_car_power_dis_b.svg',
+                'icon_alt': 'Autonomie',
+                'icon_size': 1,
+                'text': "Vérifiez l’autonomie de votre BMW à tout moment",
+            },
+            {
+                'icon_src': 'img/bmw_loc-ind_charging-station_hov_d.svg',
+                'icon_alt': 'Recharge',
+                'icon_size': 1,
+                'text': "Trouvez en 1 clic une station de recharge",
+            },
+        ]
+    }%}
+    {% import 'partials/UspAndAppSection.twig' as UspAndAppSection %}
+    {{ UspAndAppSection.render(data) }}
+
+{% endblock %}
