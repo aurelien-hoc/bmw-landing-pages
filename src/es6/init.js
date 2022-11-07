@@ -22,6 +22,7 @@ import {initializeOfferSection} from './components/offer-section'
 import {initializeCarouselApps} from './components/carousel-app'
 import {initializeactiveSwitches} from './components/active-switch'
 import {initializeTextsCarousels} from './components/texts-carousel'
+import {initializeTableSlidables} from './components/table-slidable'
 // import {initializeAnimatedTexts} from './components/animated-text'
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -50,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeCarouselApps()
   initializeactiveSwitches()
   initializeTextsCarousels()
+  initializeTableSlidables()
 
   if (document.querySelector('.cloudimage-360')) {
     window.CI360.init();

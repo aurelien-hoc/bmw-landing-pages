@@ -10,6 +10,9 @@
                             <div class="professionals-v2-image only-mobile">
                         {% endif %}
                                 <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                                {% if data.icon_hover_image %}
+                                    {{ data.icon_hover_image }}
+                                {% endif %}
                         {% if not data.clickable_image %}
                             </div>
                         {% else %}
@@ -43,11 +46,14 @@
                     {% endif %}
                 </div>
                 {% if data.clickable_image %}
-                    <a class="professionals-v2-image only-desktop" href="{{ data.button_url }}" target="_parent">
+                    <a class="professionals-v2-image only-desktop" href="{{ data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
                 {% else %}
                     <div class="professionals-v2-image only-desktop">
                 {% endif %}
                         <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                        {% if data.icon_hover_image %}
+                            {{ data.icon_hover_image }}
+                        {% endif %}
                 {% if not data.clickable_image %}
                     </div>
                 {% else %}

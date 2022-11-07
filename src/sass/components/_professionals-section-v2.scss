@@ -235,6 +235,18 @@
   }
 }
 
+.professionals-v2-image,
+.professionals-v2-image-mobile {
+  position: relative;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+  }
+}
+
 .professionals-v2-image-mobile {
 
   @media (max-width: 768px) {

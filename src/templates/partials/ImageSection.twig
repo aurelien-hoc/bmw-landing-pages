@@ -1,0 +1,12 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-image{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
+    <div class="container">
+        {% if data.img_src_desktop %}
+            <img src="{{ data.img_src_desktop }}" alt="{{ data.img_alt_desktop }}" class="img-fluid{% if data.img_src_mobile %} only-desktop{% endif %}">
+        {% endif %}
+        {% if data.img_src_mobile %}
+            <img src="{{ data.img_src_mobile }}" alt="{{ data.img_alt_mobile }}" class="img-fluid{% if data.img_src_desktop %} only-mobile{% endif %}">
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

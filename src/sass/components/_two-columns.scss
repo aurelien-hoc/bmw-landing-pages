@@ -26,6 +26,26 @@
       padding-left: calc(var(--column-space) / 2);
     }
   }
+
+  &.expand-left-on-mobile {
+
+    .column-left {
+
+      @media (max-width: 768px) {
+        margin: 0 -20px;
+      }
+    }
+  }
+
+  &.expand-right-on-mobile {
+
+    .column-right {
+
+      @media (max-width: 768px) {
+        margin: 0 -20px;
+      }
+    }
+  }
 }
 
 .blue-check-list {

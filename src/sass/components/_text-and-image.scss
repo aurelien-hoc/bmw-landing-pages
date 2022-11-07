@@ -97,6 +97,19 @@
   }
 }
 
+.section-image {
+
+  &.expand-image-on-mobile {
+
+    .container {
+
+      @media (max-width: 768px) {
+        padding: 0;
+      }
+    }
+  }
+}
+
 .text-and-image {
 
   @media (min-width: 769px) {
