@@ -5,7 +5,7 @@
                 <div class="professionals-v2-content">
                     <div class="professionals-v2-image-mobile">
                         {% if data.clickable_image %}
-                            <a class="only-mobile" href="{{ data.button_url }}" target="_parent">
+                            <a class="only-mobile" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="_parent">
                         {% else %}
                             <div class="professionals-v2-image only-mobile">
                         {% endif %}
@@ -46,7 +46,7 @@
                     {% endif %}
                 </div>
                 {% if data.clickable_image %}
-                    <a class="professionals-v2-image only-desktop" href="{{ data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
+                    <a class="professionals-v2-image only-desktop" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
                 {% else %}
                     <div class="professionals-v2-image only-desktop">
                 {% endif %}
