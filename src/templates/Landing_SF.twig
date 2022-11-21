@@ -10,11 +10,11 @@
                 'id_nav': 'bmw-financial-services',
             },
             {
-                'text': 'L.O.A : Location avec Option d’Achat',
+                'text': 'LOA : Location avec Option d’Achat',
                 'id_nav': 'LOA-location-avec-option-d-achat',
             },
             {
-                'text': 'L.L.D : Location Longue Durée',
+                'text': 'LLD : Location Longue Durée',
                 'id_nav': 'LLD-location-longue-duree',
             },
             {
@@ -73,7 +73,7 @@
         'custom_arrow_right': IconRight,
         'bottom_legal_marks': [
             {
-                'text': "* Des frais peuvent être ajoutés sur cette opération",
+                'text': "* Inclus pour les véhicules neufs et en option pour les véhicules d’occasion<br />** Des frais peuvent être ajoutés sur cette opération",
             },
         ],
         'column_slides' : [
@@ -129,7 +129,7 @@
                 ]
             },
             {
-                'top_label': "L.O.A",
+                'top_label': "LOA",
                 'slide_color': '#68a7ff',
                 'questions': [
                     {
@@ -167,7 +167,7 @@
                         'elements': [
                             {
                                 'title': "Extension de garantie",
-                                'data': "Inclus",
+                                'data': "Inclus *",
                                 'icon': ValidIcon,
                             },
                             {
@@ -192,15 +192,15 @@
                             },
                             {
                                 'title': "Restitution anticipée du véhicule",
-                                'data': "Possible *",
-                                'icon': ValidIcon,
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
                             }
                         ]
                     }
                 ]
             },
             {
-                'top_label': "L.L.D",
+                'top_label': "LLD",
                 'slide_color': '#1C69D4',
                 'questions': [
                     {
@@ -253,17 +253,17 @@
                         'elements': [
                             {
                                 'title': "Ajuster la durée contrat",
-                                'data': "Possible *",
+                                'data': "Possible **",
                                 'icon': ValidIcon,
                             },
                             {
                                 'title': "Ajuster le kilométrage",
-                                'data': "Possible *",
+                                'data': "Possible **",
                                 'icon': ValidIcon,
                             },
                             {
                                 'title': "Restitution anticipée du véhicule",
-                                'data': "Possible *",
+                                'data': "Possible **",
                                 'icon': ValidIcon,
                             }
                         ]
@@ -279,7 +279,7 @@
                         'elements': [
                             {
                                 'title': "Type de véhicule",
-                                'data': "Neuf & occasion",
+                                'data': "Neuf & Occasion",
                                 'icon': ValidIcon,
                             },
                             {
@@ -324,7 +324,7 @@
                         'elements': [
                             {
                                 'title': "Ajuster la durée contrat",
-                                'data': "Possible *",
+                                'data': "Possible **",
                                 'icon': ValidIcon,
                             },
                             {
@@ -405,7 +405,7 @@
                             },
                             {
                                 'title': "Restitution anticipée du véhicule",
-                                'data': "Possible *",
+                                'data': "Possible **",
                                 'icon': ValidIcon,
                             }
                         ]
@@ -424,7 +424,7 @@
         'section_id': 'LOA-location-avec-option-d-achat',
         'extraClasses': 'h2-33 h3-24 text-light style-compact image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
         'subtitle_before': 'L’essayer c’est peut-être l’adopter.',
-        'title': "L.O.A : LOCATION AVEC OPTION D’ACHAT.",
+        'title': "LOA : LOCATION AVEC OPTION D’ACHAT.",
         'img_src': 'img/sf/sf-bloc-loa.jpg',
         'img_src_mobile': 'img/sf/sf-bloc-loa.jpg',
         'list_custom_icon': ListBlueCheckIcon,
@@ -435,14 +435,14 @@
         'clickable_image': false,
         'image_width_desktop': '39%',
         'image_margin_desktop': '3%',
-        'text': '<p>Lorsque le regard et le désir s’arrête sur un modèle BMW, on ne sait jamais ce qu’il va se passer. Grâce au PassLease L.O.A, vous <strong>ne financez que l’usage de votre BMW</strong>.</p>
+        'text': '<p>Lorsque le regard et le désir s’arrête sur un modèle BMW, on ne sait jamais ce qu’il va se passer. Grâce au PassLease LOA, vous <strong>ne financez que l’usage de votre BMW</strong>.</p>
                 <p>À la fin de l’engagement initial, vous pourrez décider de la suite, <strong>en fonction de vos besoins</strong> : profitez d’un modèle récent aux technologies innovantes, devenez propriétaire ou libérez-vous simplement de tout engagement, en la restituant.</p>',
         'list' : [
             {
                 'text': "Payez uniquement <strong>l’usage</strong> de votre BMW.",
             },
             {
-                'text': 'Bénéficiez d’une <strong>extension de garantie</strong> qui couvre les imprévus sur toute la durée du contrat.',
+                'text': 'Bénéficiez d’une <strong>extension de garantie *</strong> qui couvre les imprévus sur toute la durée du contrat.',
             },
             {
                 'text': "Profitez d’une <strong>BMW neuve</strong>, à la pointe de la technologie, pour des coûts d’entretien maîtrisés.",
@@ -470,7 +470,7 @@
         'section_id': 'LLD-location-longue-duree',
         'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
         'subtitle_before': 'Selon vos envies.',
-        'title': "L.L.D : LOCATION LONGUE DURÉE.",
+        'title': "LLD : LOCATION LONGUE DURÉE.",
         'img_src': 'img/sf/sf-bloc-lld.jpg',
         'img_src_mobile': 'img/sf/sf-bloc-lld.jpg',
         'list_custom_icon': ListBlueCheckIcon,
@@ -481,7 +481,7 @@
         'clickable_image': false,
         'image_width_desktop': '44%',
         'image_margin_desktop': '3%',
-        'text': '<p>Si vous privilégiez une brève envie aux longues histoires, la L.L.D vous permet de <strong>prendre sereinement le volant</strong> de nos derniers modèles, à des conditions financières adaptées à vos exigences. Une fois le contrat terminé, <strong>gagnez du temps</strong> et restez libre de toutes démarches administratives.</p>',
+        'text': '<p>Si vous privilégiez une brève envie aux longues histoires, la LLD vous permet de <strong>prendre sereinement le volant</strong> de nos derniers modèles, à des conditions financières adaptées à vos exigences. Une fois le contrat terminé, <strong>gagnez du temps</strong> et restez libre de toutes démarches administratives.</p>',
         'list' : [
             {
                 'text': "Bénéficiez de <strong>mensualités réduites</strong> avec des coûts d’entretien maîtrisés, afin de ne payer que l’usage de votre BMW.",
