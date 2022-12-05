@@ -38,10 +38,14 @@
 
   li {
     padding: 20px 0;
-    display: flex;
 
     @media (min-width: 769px) {
       padding: 35px 0;
+      display: flex;
+    }
+
+    @media (max-width: 768px) {
+      position: relative;
     }
 
     &:not(:last-child) {
@@ -53,10 +57,19 @@
 .list-with-icons-left {
   flex-shrink: 0;
   width: 60px;
-  margin-right: 20px;
 
   @media (min-width: 769px) {
     margin-right: 60px;
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 60px;
+    position: absolute;
+    top: 20px;
+    left: 0;
   }
 }
 
@@ -68,6 +81,13 @@
     margin: 0 0 5px;
     font-size: 20px;
     line-height: 1.25;
+
+    @media (max-width: 768px) {
+      display: flex;
+      align-items: center;
+      min-height: 60px;
+      padding-left: 80px;
+    }
   }
 
   p {

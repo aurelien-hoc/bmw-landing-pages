@@ -88,6 +88,14 @@ section {
   background-image: radial-gradient(circle at 44% 83%, #2a5d3a, #000, #616971, #69727b 0%, #152320 99%, #30312b 99%);
 }
 
+.s-padding-40 {
+  padding: 20px 0;
+
+  @media (min-width: 769px) {
+    padding: 40px 0;
+  }
+}
+
 .s-padding-50 {
   padding: 30px 0;
 
@@ -156,14 +164,19 @@ section {
   text-align: right;
 }
 
-.h2-35 {
+.h2-33 {
 
   h2 {
-    font-size: 35px;
     font-weight: 300;
     line-height: 1.29;
-    letter-spacing: 0.88px;
     margin: 0 0 32px;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+
+    @media (min-width: 769px) {
+      font-size: 33px;
+      letter-spacing: 0.8px;
+    }
   }
 }
 
@@ -406,5 +419,35 @@ section {
 
   @media (min-width: 769px) {
     display: none;
+  }
+}
+
+.framed-block > div > div {
+  border: 1px solid #dfdfdf;
+  padding: 25px;
+}
+
+.link-with-arrow {
+  font-weight: 700;
+  text-decoration: none;
+  color: $color-black;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+
+  &::before {
+    display: inline-block;
+    border-top: 2px solid $color-blue;
+    border-right: 2px solid $color-blue;
+    transform: rotate(45deg);
+    transform-origin: center;
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 10px;
+    position: relative;
+    top: -2px;
   }
 }

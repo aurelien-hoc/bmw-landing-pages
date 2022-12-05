@@ -1,15 +1,18 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-professionals-section-v2 {% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+    <section id="{{ data.section_id }}" class="section-professionals-section-v2 {% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" style="--image-width-desktop: {% if data.image_width_desktop %}{{ data.image_width_desktop }} !important;{% else %}460px;{% endif %} --image-margin-desktop: {% if data.image_margin_desktop %}{{ data.image_margin_desktop }} !important;{% else %}28px;{% endif %}">
         <div class="container">
             <div class="professionals-section-v2">
                 <div class="professionals-v2-content">
                     <div class="professionals-v2-image-mobile">
                         {% if data.clickable_image %}
-                            <a class="only-mobile" href="{{ data.button_url }}" target="_parent">
+                            <a class="only-mobile" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="_parent">
                         {% else %}
                             <div class="professionals-v2-image only-mobile">
                         {% endif %}
                                 <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                                {% if data.icon_hover_image %}
+                                    {{ data.icon_hover_image }}
+                                {% endif %}
                         {% if not data.clickable_image %}
                             </div>
                         {% else %}
@@ -17,17 +20,17 @@
                         {% endif %}
                         <div class="professionals-v2-image-mobile-content">
                             {% if data.subtitle_before %}
-                                <h3>{{ data.subtitle_before }}</h3>
+                                <h3 class="subtitle_before">{{ data.subtitle_before }}</h3>
                             {% endif %}
                             {% if data.title %}
                                 <h2>{{ data.title }}</h2>
                             {% endif %}
                             {% if data.subtitle %}
-                                <h3>{{ data.subtitle }}</h3>
+                                <h3 class="subtitle" >{{ data.subtitle }}</h3>
                             {% endif %}
                         </div>
                     </div>
-                    <p>{{ data.text }}</p>
+                    {{ data.text|raw }}
                     <ul class="professionals-v2-list">
                         {% for item in data.list %}
                             <li class="professionals-v2-list-item">
@@ -35,18 +38,22 @@
                             </li>
                         {% endfor %}
                     </ul>
-                    <div class="button-center">
-                        {% if data.button_url %}
-                            <a target="_parent" class="button-block button-gray" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
-                        {% endif %}
-                    </div>
+                    {{ data.text2|raw }}
+                    {% if data.button_text and data.button_title and data.button_url %}
+                        <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
+                            <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %} button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        </div>
+                    {% endif %}
                 </div>
                 {% if data.clickable_image %}
-                    <a class="professionals-v2-image only-desktop" href="{{ data.button_url }}" target="_parent">
+                    <a class="professionals-v2-image only-desktop" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
                 {% else %}
                     <div class="professionals-v2-image only-desktop">
                 {% endif %}
                         <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                        {% if data.icon_hover_image %}
+                            {{ data.icon_hover_image }}
+                        {% endif %}
                 {% if not data.clickable_image %}
                     </div>
                 {% else %}
