@@ -1,0 +1,49 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-list-horizontale',
+        'list' : [
+            {
+                'title': "Des garanties et des assurances premium.",
+                'text': "Bénéficiez d’une gamme complète d’assurances et de garanties adaptées pour protéger votre BMW et ses passagers.",
+                'icon_src': 'img/hub-sf/bmw-car-more-def-b.svg',
+                'icon_alt': "Des garanties et des assurances premium",
+            },
+            {
+                'title': "La liberté<br> de choisir.",
+                'text': "Selon votre mode de financement, choisissez la suite à donner à la fin de votre contrat : renouvelez, restituez ou devenez propriétaire de votre BMW.",
+                'icon_src': 'img/hub-sf/bmw-car-stat.svg',
+                'icon_alt': "La liberté de choisir",
+            },
+            {
+                'title': "Offres exclusives sur la gamme.",
+                'text': "Quelle que soit la formule, profitez d’offres de financement avantageuses sur l’ensemble de la gamme BMW.",
+                'icon_src': 'img/hub-sf/bmw-sale-conf-prof-car-compare.svg',
+                'icon_alt': "Offres exclusives sur la gamme",
+            },
+        ],
+    }%}
+    {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
+    {{ ListWithIconsSection.render(data) }}
+
+    {% set data = {
+        'header_title': 'Découvrez toutes les solutions de financement BMW :',
+        'image_1_link': '#',
+        'image_1_bg_img': 'img/hub-sf/square-img-1.png',
+        'image_1_title': 'Location avec Option d`Achat',
+        'image_2_link': '#',
+        'image_2_bg_img': 'img/hub-sf/square-img-2.png',
+        'image_2_title': 'Location Longue Durée',
+        'image_3_link': '#',
+        'image_3_bg_img': 'img/hub-sf/square-img-3.png',
+        'image_3_title': 'Crédit classique',
+        'image_4_link': '#',
+        'image_4_bg_img': 'img/hub-sf/square-img-4.png',
+        'image_4_title': 'OpenLease',
+    }%}
+    {% import 'partials/CickableSquareImgSection.twig' as CickableSquareImgSection %}
+    {{ CickableSquareImgSection.render(data) }}
+{% endblock %}

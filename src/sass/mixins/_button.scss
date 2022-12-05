@@ -107,3 +107,30 @@
     box-shadow: inset 1px 1px $color-black, inset -1px -1px $color-black;
   }
 }
+
+@mixin button-with-arrow {
+  max-width: 345px;
+  padding: 13px 0;
+  background: transparent;
+  font-size: 16px !important;
+  color: $color-black !important;
+  border: none;
+  text-align: left;
+
+  &:focus,
+  &:hover {
+    color: $color-blue !important;
+    background: transparent;
+    border: none;
+  }
+
+  &::before {
+    content: url(../img/chevron-right-blue.svg);
+    height: 20px;
+    width: 20px;
+    padding-right: 5px;
+    display: inline-block;
+    transform: scale(0.9);
+    vertical-align: middle;
+  }
+}

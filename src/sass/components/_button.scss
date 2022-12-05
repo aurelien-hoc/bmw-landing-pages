@@ -29,4 +29,8 @@
   &.button-black-outline-thin {
     @include button-block-black-outline-thin;
   }
+
+  &.button-with-arrow {
+    @include button-with-arrow;
+  }
 }

@@ -18,6 +18,26 @@
     margin: 0;
     font-size: 14px;
   }
+
+  &.section-gray-lg-2 {
+    .steps {
+      li {
+        .mask {
+          background: $color-light-gray;
+        }
+
+        &:not(:last-child) {
+          &::after {
+            border: 11px solid $color-light-gray;
+          }
+        }
+
+        &::before {
+          border: 11px solid $color-light-gray;
+        }
+      }
+    }
+  }
 }
 
 .steps {

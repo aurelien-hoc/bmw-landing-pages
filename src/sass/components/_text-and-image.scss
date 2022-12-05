@@ -70,6 +70,22 @@
     }
   }
 
+  &.style-large {
+    h2 {
+      font-size: 32px;
+    }
+
+    .text-and-image {
+      align-items: flex-start;
+
+      .text-and-image-col {
+        .button-left {
+          padding: 30px 0;
+        }
+      }
+    }
+  }
+
   &.text-position-left {
 
   }
