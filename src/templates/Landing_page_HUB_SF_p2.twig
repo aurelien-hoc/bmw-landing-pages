@@ -1,0 +1,50 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-gray-lg-2',
+        'title': 'VOTRE NOUVELLE BMW EN 3 ÉTAPES.',
+        'steps' : [
+            {
+                'title': "Signature du bon de commande",
+                'text': "Signez le bon de commande de votre nouvelle BMW et le contrat de financement associé.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Estimation rapide et précise",
+            },
+            {
+                'title': "Validation du dossier",
+                'text': "Transmettez les pièces demandées pour l’étude de votre dossier.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Reprise immédiate sans obligation d’achat",
+            },
+            {
+                'title': "Livraison du véhicule",
+                'text': "Après acceptation de votre dossier, votre BMW vous est livrée clé en main selon vos disponibilités.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Accompagnement personnalisé",
+            },
+        ],
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'solutions-de-financement',
+        'extraClasses': ' s-padding-80 nm style-large h2-35 h3-24 text-light',
+        'text_position': 'left',
+        'title': 'CONCENTREZ-VOUS UNIQUEMENT SUR VOTRE PLAISIR DE CONDUIRE.',
+        'img_src': 'img/hub-sf/bmw-plaisir-conduite.png',
+        'img_alt': 'bmw-plaisir-conduite',
+        'text': "Parce que nous voulons le meilleur pour tous les conducteurs de BMW ainsi que leurs passagers, nous proposons <strong>une gamme complète d’assurances et de garanties</strong> pour conduire votre BMW l’esprit tranquille.<br><br>Découvrez nos assurances et services BMW et <strong>anticipez plus sereinement les dommages</strong> qui peuvent vous toucher durant vos trajets : panne, incident mécanique, accident, vol, dommages matériels, évènements personnels...",
+        'button_text': 'En savoir plus sur les Assurances BMW',
+        'button_title': 'En savoir plus sur les Assurances BMW',
+        'button_url': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/asssurance-et-services/assurances_services.html',
+        'button_align': 'button-left',
+        'button_style': 'button-with-arrow',
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}
+
+
+{% endblock %}

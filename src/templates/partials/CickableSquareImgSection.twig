@@ -1,0 +1,97 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="ClickableSquareImg">
+        <div class="entete">
+            <h1>{{ data.header_title }}</h1>
+            <div class="bloc-images">
+                <a href="{{ data.image_1_link }}" class="entete-image image1" style="background-image:url({{ data.image_1_bg_img }});" {% if data.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                    <div class="container-icon">
+                        <div class="icon-plus">
+                            <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <div class="desc-text">
+                            <div class="overlay"></div>
+                            {% if data.image_1_title %}
+                            <div class="title">
+                                {{ data.image_1_title }}
+                            </div>
+                            {% endif %}
+                            {% if data.image_1_subtitle %}
+                            <div class="subtitle">
+                                {{ data.image_1_subtitle }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ data.image_2_link }}" class="entete-image image2" style="background-image:url({{ data.image_2_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                    <div class="container-icon">
+                        <div class="icon-plus">
+                            <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <div class="desc-text">
+                            <div class="overlay"></div>
+                            {% if data.image_2_title %}
+                                <div class="title">
+                                    {{ data.image_2_title }}
+                                </div>
+                            {% endif %}
+                            {% if data.image_2_subtitle %}
+                                <div class="subtitle">
+                                    {{ data.image_2_subtitle }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ data.image_3_link }}" class="entete-image image3" style="background-image:url({{ data.image_3_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                    <div class="container-icon">
+                        <div class="icon-plus">
+                            <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <div class="desc-text">
+                            <div class="overlay"></div>
+                            {% if data.image_3_title %}
+                                <div class="title">
+                                    {{ data.image_3_title }}
+                                </div>
+                            {% endif %}
+                            {% if data.image_3_subtitle %}
+                                <div class="subtitle">
+                                    {{ data.image_3_subtitle }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+                <a href="{{ data.image_4_link }}" class="entete-image image4" style="background-image:url({{ data.image_4_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                    <div class="container-icon">
+                        <div class="icon-plus">
+                            <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
+                        </div>
+                    </div>
+                    <div class="desc">
+                        <div class="desc-text">
+                            <div class="overlay"></div>
+                            {% if data.image_4_title %}
+                                <div class="title">
+                                    {{ data.image_4_title }}
+                                </div>
+                            {% endif %}
+                            {% if data.image_4_subtitle %}
+                                <div class="subtitle">
+                                    {{ data.image_4_subtitle }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

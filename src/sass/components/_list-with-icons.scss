@@ -30,6 +30,87 @@
       }
     }
   }
+
+  &.style-list-horizontale {
+    .container {
+      padding: 15px 50px;
+      background: #d8e4f2;
+      border-radius: 12px;
+    }
+
+    .list-with-icons-icon {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .img {
+        width: 50px;
+        height: 50px;
+        display: block;
+      }
+    }
+
+    .list-with-icons {
+      display: flex;
+      justify-content: space-between;
+
+      @media (max-width: 769px) {
+        display: block;
+      }
+
+      li {
+        @media (min-width: 769px) {
+          padding: 10px 30px 30px 30px;
+          display: block;
+          width: 30%;
+        }
+
+        &:not(:last-child) {
+          border-bottom: none;
+        }
+      }
+    }
+
+    .list-with-icons-left {
+      @media (min-width: 769px) {
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        display: block;
+        justify-content: inherit;
+        margin: 0 auto;
+        width: 60px;
+        position: inherit;
+      }
+    }
+
+    .list-with-icons-right {
+      flex-shrink:1;
+      width: 100%;
+      text-align: center;
+      padding-top: 25px;
+
+      h3 {
+        font-size: 23px;
+        margin: 0 0 10px;
+
+        @media (max-width: 768px) {
+          display: block;
+          align-items: center;
+          min-height: 60px;
+          padding: 0;
+        }
+
+      }
+
+      p {
+        font-size:16px;
+      }
+    }
+  }
 }
 
 .list-with-icons {
