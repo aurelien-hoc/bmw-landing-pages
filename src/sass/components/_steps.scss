@@ -14,6 +14,12 @@
     font-weight: bold;
   }
 
+  .subtitle_before {
+    font-size: 22px;
+    color: #1d1d1d;
+    font-weight: 700;
+  }
+
   p {
     margin: 0;
     font-size: 14px;
@@ -34,6 +40,26 @@
 
         &::before {
           border: 11px solid $color-light-gray;
+        }
+      }
+    }
+  }
+
+  &.section-light-blue {
+    .steps {
+      li {
+        .mask {
+          background: #d8e4f2;
+        }
+
+        &:not(:last-child) {
+          &::after {
+            border: 11px solid #d8e4f2;
+          }
+        }
+
+        &::before {
+          border: 11px solid #d8e4f2;
         }
       }
     }

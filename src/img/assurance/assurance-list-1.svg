@@ -1,0 +1,24 @@
+<svg width="76" height="76" viewBox="0 0 76 76" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-11.4%" y="-8.2%" width="122.7%" height="123%" filterUnits="objectBoundingBox" id="r3rkeic14a">
+            <feOffset dy="2" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0722519668 0" in="shadowBlurOuter1"/>
+        </filter>
+        <rect id="8itvmimxxb" x="0" y="9" width="61.566" height="60.857" rx="11"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(4)">
+            <use fill="#000" filter="url(#r3rkeic14a)" xlink:href="#8itvmimxxb"/>
+            <use fill="#F4F8FB" xlink:href="#8itvmimxxb"/>
+        </g>
+        <g transform="translate(50)">
+            <ellipse fill="#1B83D3" cx="12.783" cy="12.5" rx="12.783" ry="12.5"/>
+            <path stroke="#FFF" stroke-width="2" d="m7 12.593 4.345 3.69L17.398 9"/>
+        </g>
+        <g fill="#1B83D3" fill-rule="nonzero">
+            <path d="M31.456 48.085C23.391 47.4 18 44.161 18 41.214c0-1.451 1.306-2.975 3.596-4.229V33.68C17.538 35.501 15 38.175 15 41.214c0 5.064 7.015 9.126 16.456 9.874v4.55l5.843-5.915-5.843-5.915v4.277zM48.596 34.151v3.445c1.662 1.122 2.596 2.395 2.596 3.618 0 2.713-4.466 5.452-10.619 6.513l.51 2.956c7.964-1.373 13.109-5.09 13.109-9.469 0-2.784-2.121-5.266-5.596-7.063z"/>
+        </g>
+        <path d="M33.5 24a2.418 2.418 0 1 0 0 4.837 2.418 2.418 0 0 0 0-4.837zm-10.58 6.046a.907.907 0 1 0 0 1.814h.169l7.472.434.612 7.59.514 9.26a.907.907 0 1 0 1.812-.102l-.004-.064.009.021.102-8.913.487-.077 2.771 1.21-2.51 2.393.034-.018a.907.907 0 0 0 1.15 1.4l4.232-3.024a.907.907 0 0 0-.046-1.506l-.312-.195-3.344-2.64.382-5.34 7.387-.429h.243a.907.907 0 1 0 0-1.814H22.92z" fill="#1B83D3" fill-rule="nonzero"/>
+    </g>
+</svg>

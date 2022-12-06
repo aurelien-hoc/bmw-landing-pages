@@ -1,0 +1,496 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50',
+        'title': 'L’EXCELLENCE JUSQUE DANS VOS CHOIX D’ASSURANCES.',
+        'list' : [
+            {
+                'title': "La sérénité avant tout.",
+                'text': "Je me prémunis contre les aléas et les imprévus (perte totale du véhicule, vol, accident de la vie…).",
+                'icon_src': 'img/assurance/assurance-list-1.svg',
+                'icon_alt': "La sérénité avant tout",
+            },
+            {
+                'title': "Une protection d'exception.",
+                'text': "Je bénéficie du haut niveau d’exigence du Groupe BMW dans la conception des produits d’assurance.",
+                'icon_src': 'img/assurance/assurance-list-2.svg',
+                'icon_alt': "Une protection d'exception",
+            },
+            {
+                'title': "Des offres sur mesure.",
+                'text': "J’obtiens les meilleures protections qui répondent à mes attentes.",
+                'icon_src': 'img/assurance/assurance-list-3.svg',
+                'icon_alt': "Des offres sur mesure",
+            },
+        ],
+    }%}
+    {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
+    {{ ListWithIconsSection.render(data) }}
+
+    {% set IconLeft %}
+        {% include './partials/InlineSvgs/PrevIcon.twig' %}
+    {% endset %}
+    {% set IconRight %}
+        {% include './partials/InlineSvgs/NextIcon.twig' %}
+    {% endset %}
+    {% set ValidIcon %}
+        {% include './partials/InlineSvgs/ValidIcon.twig' %}
+    {% endset %}
+    {% set InvalidIcon %}
+        {% include './partials/InlineSvgs/InvalidIcon.twig' %}
+    {% endset %}
+    {% set QuestionIcon %}
+        {% include './partials/InlineSvgs/QuestionIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': '',
+        'custom_arrow_left': IconLeft,
+        'custom_arrow_right': IconRight,
+        'bottom_legal_marks': [
+            {
+                'text': "* Inclus pour les véhicules neufs et en option pour les véhicules d’occasion<br />** Des frais peuvent être ajoutés sur cette opération",
+            },
+        ],
+        'column_slides' : [
+            {
+                'questions': [
+                    {
+                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Type de véhicule",
+                            },
+                            {
+                                'title': "Apport",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                            },
+                            {
+                                'title': "Entretien",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                            },
+                            {
+                                'title': "Restitution anticipée du véhicule",
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "LOA",
+                'slide_color': '#68a7ff',
+                'questions': [
+                    {
+                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Type de véhicule",
+                                'data': "Neuf & Occasion",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Apport",
+                                'data': "0 à 25%",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "Possible",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Possible",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "Inclus *",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            },
+                            {
+                                'title': "Restitution anticipée du véhicule",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "LLD",
+                'slide_color': '#1C69D4',
+                'questions': [
+                    {
+                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Type de véhicule",
+                                'data': "Neuf",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Apport",
+                                'data': "0 à 25%",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "Obligatoire",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "Inclus",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Possible **",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "Possible **",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Restitution anticipée du véhicule",
+                                'data': "Possible **",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "CRÉDIT",
+                'slide_color': '#023579',
+                'questions': [
+                    {
+                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Type de véhicule",
+                                'data': "Neuf & Occasion",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Apport",
+                                'data': "Libre",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Oui",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Possible **",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            },
+                            {
+                                'title': "Restitution anticipée du véhicule",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "OPENLEASE",
+                'slide_color': '#28292A',
+                'questions': [
+                    {
+                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Type de véhicule",
+                                'data': "Neuf",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Apport",
+                                'data': "0 à 25%",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "Obligatoire",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "Inclus",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "Inclus",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Possible <small>sans frais</small>",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "Possible <small>sans frais</small>",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Restitution anticipée du véhicule",
+                                'data': "Possible **",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    }
+                ]
+            },
+        ],
+    }%}
+    {% import 'partials/TableSlidable.twig' as TableSlidable %}
+    {{ TableSlidable.render(data) }}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {#{% set VideoPlayIcon %}
+        {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
+    {% endset %}#}
+    {% set data = {
+        'section_id': 'la-reprise-bmw',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
+        'subtitle_before': 'L’Assurance Auto : BMW Assurance',
+        'title': "VOUS MÉRITEZ LA MEILLEURE ASSURANCE.",
+        'img_src': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'img_src_mobile': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'list_custom_icon': ListBlueCheckIcon,
+        'icon_hover_image': '',
+        'img_alt': 'Openlease',
+        'image_left': false,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'clickable_image_link_target': '',
+        'clickable_image_link_url': '',
+        'button_url': 'https://www.assurance-bmw.fr/?utm_source=site_brand&utm_medium=link&utm_campaign=page_assurance',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'image_width_desktop': '50%',
+        'image_margin_desktop': '3%',
+        'text': '<p>Voyagez l’esprit tranquille en bénéficiant d’un haut niveau de couverture grâce à l’assurance « Tous Risques » BMW Assurance. Vous profitez d’une <strong>protection complète</strong> pour garantir votre BMW, vos effets personnels, ainsi que votre personne. Totalement modulable, <strong>vous pouvez l’étoffer de garanties supplémentaires</strong> pour correspondre parfaitement à vos besoins. Avec BMW Assurance :</p>',
+        'list' : [
+            {
+                'text': "Soyez serein, profitez d’un haut niveau de couverture contre les aléas.",
+            },
+            {
+                'text': 'Faites la différence, bénéficiez de nombreuses garanties pour une protection d’exception.',
+            },
+            {
+                'text': "Choisissez l’expertise BMW, en cas de vesoin, votre véhicule est confié à nos experts.",
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue',
+        'subtitle_before': 'Profitez de l’Assurance Dommages pour votre BMW :',
+        'title': 'UNE SOUSCRIPTION SIMPLE ET RAPIDE.',
+        'steps' : [
+            {
+                'title': "Demandez votre tarification",
+                'text': "Estimez votre tarif en quelques clics sur www.assurance-bmw.fr ou contactez un conseiller BMW Assurance au 09 70 80 88 82.",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Demandez votre tarification",
+            },
+            {
+                'title': "Obtenez votre devis",
+                'text': "Vous recevez une offre personnalisée pour votre BMW et adaptée à vos besoins.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Obtenez votre devis",
+            },
+            {
+                'title': "Finalisez votre souscription",
+                'text': "Convenez d’un rendez-vous téléphonique avec un conseiller BMW pour finaliser votre souscription.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Finalisez votre souscription",
+            },
+        ],
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
+
+    {% set data = {
+        'extraClasses': '',
+        'subtitle_before': 'L’Assurance Protection Personnelle : La DI+',
+        'title': 'ENVISAGEZ L’AVENIR SEREINEMENT.',
+        'button_align': 'button-right',
+        'button_url': '#',
+        'button_title': 'En savoir plus',
+        'button_text': 'En savoir plus',
+        'column_left_width': '50%',
+        'column_right_width': '50%',
+        'column-space': '5px',
+        'img_src_left': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'img_alt_left': 'Papa qui porte sa fille dans les bras',
+        'img_src_right': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'img_alt_right': 'Papa qui porte sa fille dans les bras',
+        'text': '<p>Mettez vos proches à l’abris des aléas de la vie sur la durée du financement de votre BMW. L’assurance Protection Personnelle DI+ est une garantie décès-perte totale et irréversible d’autonomie qui <strong>protège vos intérêts et ceux de vos proches.</strong> Elle prendra en charge l’intégralité du solde de votre financement tout en permettant à vos proches de conserver la jouissance de votre BMW.</p>',
+        'button_bottom_align': 'button-left',
+        'button_bottom_url': '#',
+        'button_bottom_title': 'En savoir plus',
+        'button_bottom_text': 'En savoir plus',
+
+    }%}
+    {% import 'partials/TwoColumnsWithImageAndTextBelow.twig' as TwoColumnsWithImageAndTextBelow %}
+    {{ TwoColumnsWithImageAndTextBelow.render(data) }}
+
+
+{% endblock %}

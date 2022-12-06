@@ -1,0 +1,56 @@
+.section-two-columns-with-image-and-text-below {
+
+  > .container {
+    @media (min-width: 769px) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    > .container-image {
+      @media (min-width: 769px) {
+        display: flex;
+        flex-direction: row;
+      }
+    }
+  }
+
+  .column-left {
+
+    @media (max-width: 768px) {
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 769px) {
+      width: var(--column-left-width);
+      padding-right: calc(var(--column-space) / 2);
+    }
+  }
+
+  .column-right {
+
+    @media (min-width: 769px) {
+      width: var(--column-right-width);
+      padding-left: calc(var(--column-space) / 2);
+    }
+  }
+
+  &.expand-left-on-mobile {
+
+    .column-left {
+
+      @media (max-width: 768px) {
+        margin: 0 -20px;
+      }
+    }
+  }
+
+  &.expand-right-on-mobile {
+
+    .column-right {
+
+      @media (max-width: 768px) {
+        margin: 0 -20px;
+      }
+    }
+  }
+}
