@@ -1,0 +1,152 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="simple-table-slidable-section{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+        <div class="container">
+            {% if data.title %}
+                <h2>{{ data.title }}</h2>
+            {% endif %}
+            <div class="table-slidable">
+                {% if data.column_slides %}
+                    <div class="glide table-slidable-glide only-mobile mask-after-second">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides">
+                                {% set columnIndex = 1 %}
+                                {% for item in data.column_slides %}
+                                    {% if not loop.first %}
+                                        <li class="glide__slide table-slidable-item {% if item.top_label %}slide-content{% else %}slide-headings{% endif %}{% if loop.last %} glide__slide--active{% endif %}" {% if item.slide_color or item.opacity %}style="--slide-color: {{ item.slide_color }};--opacity: {{ element.opacity }}"{% endif %}>
+                                            <div class="table-slidable-title">
+                                                {% if item.top_label %}
+                                                    <h3 class="">{{ item.top_label }}</h3>
+                                                {% else %}
+                                                    <h3>&nbsp;</h3>
+                                                {% endif %}
+                                                {% if item.top_label_links %}
+                                                    <h4>
+                                                        {% for link in item.top_label_links %}
+                                                            {% if link.link and link.title %}
+                                                                <a href="{{ link.link }}" target="_parent">{{ link.title }}</a>
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    </h4>
+                                                {% else %}
+                                                    {% if item.top_label_link and item.top_label_link_title %}
+                                                        <h4><a href="{{ item.top_label_link }}" target="_parent">{{ item.top_label_link_title }}</a></h4>
+                                                    {% endif %}
+                                                {% endif %}
+                                            </div>
+                                            {% for column in item.columns %}
+                                                <div class="table-slidable-column-container">
+                                                    {% for element in column.lines %}
+                                                        <div class="table-slidable-element">
+                                                            <div class="table-slidable-data-title">
+                                                                <h4>{{ element.title }}</h4>
+                                                            </div>
+                                                            <div class="table-slidable-data {% if element.center_element %}center-element{% endif %}" {% if element.slide_color or element.opacity %}style="--slide-color: {{ element.slide_color }};--opacity: {{ element.opacity }}"{% endif %}>
+                                                                {% if element.icons %}
+                                                                    {% for icon in element.icons %}
+                                                                        <div class="icon" {% if icon.slide_color or icon.opacity %}style="--slide-color: {{ icon.slide_color }};--opacity: {{ element.opacity }}"{% endif %}>{{ icon.icon }}</div>
+                                                                    {% endfor %}
+                                                                {% else %}
+                                                                    {{ element.icon }}{{ element.data }}
+                                                                {% endif %}
+                                                            </div>
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endfor %}
+                                            {% set columnIndex = columnIndex + 1 %}
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="glide__arrows" data-glide-el="controls">
+                            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">{% if data.custom_arrow_left %}{{ data.custom_arrow_left }}{% else %}{% include './InlineSvgs/ChevronLeftIcon.twig' %}{% endif %}</button>
+                            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">{% if data.custom_arrow_right %}{{ data.custom_arrow_right }}{% else %}{% include './InlineSvgs/ChevronRightIcon.twig' %}{% endif %}</button>
+                        </div>
+                        <div class="slidable-duplicate"></div>
+                    </div>
+                    <div class="button-center only-mobile">
+                        <button class="table-slidable-see-more" data-switch-text="Voir moins">Voir plus</button>
+                    </div>
+                    <div class="table-slidable-desktop-container only-desktop">
+                        <div class="table-slidable-desktop">
+
+                            {% set numberOfSlides = data.column_slides.length %}
+                            {% set numberOfItems = data.column_slides.length - 1 %}
+                            {% set indexColumn = -1 %}
+
+                            <div class="table-slidable-desktop-titles">
+                                {% for item in 1..numberOfSlides %}
+                                    <div class="table-slidable-col table-slidable-title" style="--slide-color: {{ data.column_slides[loop.index - 1].slide_color }};--opacity: {{ data.column_slides[loop.index - 1].opacity }}">
+                                        {% if data.column_slides[loop.index - 1].top_label %}
+                                            <h3 class="">{{ data.column_slides[loop.index - 1].top_label }}</h3>
+                                        {% else %}
+                                            <h3>&nbsp;</h3>
+                                        {% endif %}
+
+                                        {% if  data.column_slides[loop.index - 1].top_label_links %}
+                                            <h4>
+                                            {% for link in  data.column_slides[loop.index - 1].top_label_links %}
+                                                {% if link.link and link.title %}
+                                                    <a href="{{ link.link }}" target="_parent">{{ link.title }}</a>
+                                                {% endif %}
+                                            {% endfor %}
+                                            </h4>
+                                        {% else %}
+                                            {% if data.column_slides[loop.index - 1].top_label_link and data.column_slides[loop.index - 1].top_label_link_title %}
+                                                <h4><a href="{{ data.column_slides[loop.index - 1].top_label_link }}" target="_parent">{{ data.column_slides[loop.index - 1].top_label_link_title }}</a></h4>
+                                            {% endif %}
+                                        {% endif %}
+
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            {% set numberOfQuestions = data.column_slides[0].columns.length %}
+                            {% for column in data.column_slides[0].columns %}
+                                <div class="table-slidable-item-desktop">
+                                    {% set indexColumn = indexColumn + 1 %}
+                                    {% set indexElement = 0 %}
+                                    {% set numberOfElements = data.column_slides[0].columns[indexColumn].lines.length %}
+
+
+                                        {% for subElement in 1..numberOfElements %}
+
+                                            <div class="table-slidable-line">
+
+                                                <div class="table-slidable-col table-slidable-data-title">
+                                                    <h4>{{ data.column_slides[0].columns[indexColumn].lines[indexElement].title }}</h4>
+                                                </div>
+
+                                                {% for item in 1..numberOfItems %}
+                                                    <div class="table-slidable-col table-slidable-data {% if data.column_slides[loop.index].columns[indexColumn].lines[indexElement].center_element %}center-element{% endif %}" style="--slide-color: {{ data.column_slides[loop.index].columns[indexColumn].lines[indexElement].slide_color }};--opacity: {{ data.column_slides[loop.index].columns[indexColumn].lines[indexElement].opacity }}">
+
+                                                        {% if data.column_slides[loop.index].columns[indexColumn].lines[indexElement].icons %}
+                                                            {% for icon in data.column_slides[loop.index].columns[indexColumn].lines[indexElement].icons %}
+                                                                <div class="icon" {% if icon.slide_color or icon.opacity %}style="--slide-color: {{ icon.slide_color }};--opacity: {{ icon.opacity }}"{% endif %}>{{ icon.icon }}</div>
+                                                            {% endfor %}
+                                                        {% else %}
+                                                            {{ data.column_slides[loop.index].columns[indexColumn].lines[indexElement].icon }}{{ data.column_slides[loop.index].columns[indexColumn].lines[indexElement].data }}
+                                                        {% endif %}
+
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                            {% set indexElement = indexElement + 1 %}
+                                        {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if data.bottom_legal_marks %}
+                    <ul class="table-slidable-bottoms-marks">
+                       {% for mark in data.bottom_legal_marks %}
+                            <li>{{ mark.text }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

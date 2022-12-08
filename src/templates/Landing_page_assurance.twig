@@ -41,359 +41,227 @@
     {% set InvalidIcon %}
         {% include './partials/InlineSvgs/InvalidIcon.twig' %}
     {% endset %}
-    {% set QuestionIcon %}
-        {% include './partials/InlineSvgs/QuestionIcon.twig' %}
-    {% endset %}
     {% set data = {
         'section_id': '',
-        'extraClasses': '',
+        'extraClasses': 'h2-33 s-padding-50 section-gray-lg-2',
+        'title': 'VOS ASSURANCES DANS LE CADRE D’UN FINANCEMENT.',
         'custom_arrow_left': IconLeft,
         'custom_arrow_right': IconRight,
         'bottom_legal_marks': [
             {
-                'text': "* Inclus pour les véhicules neufs et en option pour les véhicules d’occasion<br />** Des frais peuvent être ajoutés sur cette opération",
+                'text': "",
             },
         ],
         'column_slides' : [
             {
-                'questions': [
+                'columns': [
                     {
-                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
-                        'elements': [
+                        'lines': [
                             {
-                                'title': "Type de véhicule",
+                                'title': "Location avec Option d’Achat (LOA)",
                             },
                             {
-                                'title': "Apport",
-                            }
+                                'title': "Location Longue Durée (LLD)",
+                            },
+                            {
+                                'title': "Crédit",
+                            },
+                            {
+                                'title': "OpenLease",
+                            },
                         ]
                     },
-                    {
-                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
-                        'elements': [
-                            {
-                                'title': "Restitution du véhicule",
-                            },
-                            {
-                                'title': "Rachat du véhicule",
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Quels services sont inclus<br> dans mon contrat ?",
-                        'elements': [
-                            {
-                                'title': "Extension de garantie",
-                            },
-                            {
-                                'title': "Entretien",
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
-                        'elements': [
-                            {
-                                'title': "Ajuster la durée contrat",
-                            },
-                            {
-                                'title': "Ajuster le kilométrage",
-                            },
-                            {
-                                'title': "Restitution anticipée du véhicule",
-                            }
-                        ]
-                    }
                 ]
             },
             {
-                'top_label': "LOA",
-                'slide_color': '#68a7ff',
-                'questions': [
+                'top_label': "Assurance Auto",
+                'top_label_link': "#BMW_ASSURANCE",
+                'top_label_link_title': "BMW Assurance",
+                'columns': [
                     {
-                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
-                        'elements': [
+                        'lines': [
                             {
-                                'title': "Type de véhicule",
-                                'data': "Neuf & Occasion",
+                                'slide_color': '#68A7FF',
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
                                 'icon': ValidIcon,
                             },
                             {
-                                'title': "Apport",
-                                'data': "0 à 25%",
+                                'slide_color': '#1C69D4',
+                                'center_element': true,
+                                'title': "Location Longue Durée (LLD)",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#023579',
+                                'center_element': true,
+                                'title': "Crédit",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#28292A',
+                                'center_element': true,
+                                'title': "OpenLease",
+                                'data': "",
                                 'icon': ValidIcon,
                             }
                         ]
                     },
-                    {
-                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
-                        'elements': [
-                            {
-                                'title': "Restitution du véhicule",
-                                'data': "Possible",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Rachat du véhicule",
-                                'data': "Possible",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Quels services sont inclus<br> dans mon contrat ?",
-                        'elements': [
-                            {
-                                'title': "Extension de garantie",
-                                'data': "Inclus *",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Entretien",
-                                'data': "En option",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
-                        'elements': [
-                            {
-                                'title': "Ajuster la durée contrat",
-                                'data': "Impossible",
-                                'icon': InvalidIcon,
-                            },
-                            {
-                                'title': "Ajuster le kilométrage",
-                                'data': "Impossible",
-                                'icon': InvalidIcon,
-                            },
-                            {
-                                'title': "Restitution anticipée du véhicule",
-                                'data': "Impossible",
-                                'icon': InvalidIcon,
-                            }
-                        ]
-                    }
                 ]
             },
             {
-                'top_label': "LLD",
-                'slide_color': '#1C69D4',
-                'questions': [
+                'top_label': "Protection Personnelle",
+                'top_label_link': "#DI+",
+                'top_label_link_title': "DI+",
+                'columns': [
                     {
-                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
-                        'elements': [
+                        'lines': [
                             {
-                                'title': "Type de véhicule",
-                                'data': "Neuf",
+                                'slide_color': '#68A7FF',
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
                                 'icon': ValidIcon,
                             },
                             {
-                                'title': "Apport",
-                                'data': "0 à 25%",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
-                        'elements': [
+                                'slide_color': '#1C69D4',
+                                'opacity': '0.214',
+                                'center_element': true,
+                                'title': "Location Longue Durée (LLD)",
+                                'data': "",
+                                'icon': InvalidIcon,
+                            },
                             {
-                                'title': "Restitution du véhicule",
-                                'data': "Obligatoire",
+                                'slide_color': '#023579',
+                                'center_element': true,
+                                'title': "Crédit",
+                                'data': "",
                                 'icon': ValidIcon,
                             },
                             {
-                                'title': "Rachat du véhicule",
-                                'data': "Impossible",
+                                'slide_color': '#28292A',
+                                'opacity': '0.214',
+                                'center_element': true,
+                                'title': "OpenLease",
+                                'data': "",
                                 'icon': InvalidIcon,
                             }
                         ]
                     },
-                    {
-                        'question': "Quels services sont inclus<br> dans mon contrat ?",
-                        'elements': [
-                            {
-                                'title': "Extension de garantie",
-                                'data': "Inclus",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Entretien",
-                                'data': "En option",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
-                        'elements': [
-                            {
-                                'title': "Ajuster la durée contrat",
-                                'data': "Possible **",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Ajuster le kilométrage",
-                                'data': "Possible **",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Restitution anticipée du véhicule",
-                                'data': "Possible **",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    }
                 ]
             },
             {
-                'top_label': "CRÉDIT",
-                'slide_color': '#023579',
-                'questions': [
+                'top_label': "Protections Financières",
+                'top_label_links': [
                     {
-                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
-                        'elements': [
-                            {
-                                'title': "Type de véhicule",
-                                'data': "Neuf & Occasion",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Apport",
-                                'data': "Libre",
-                                'icon': ValidIcon,
-                            }
-                        ]
+                        'link': '#PROTECTION_FINANCIÈRES',
+                        'title': "GVA",
                     },
                     {
-                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
-                        'elements': [
-                            {
-                                'title': "Restitution du véhicule",
-                                'data': "N/A",
-                                'icon': QuestionIcon,
-                            },
-                            {
-                                'title': "Rachat du véhicule",
-                                'data': "Oui",
-                                'icon': ValidIcon,
-                            }
-                        ]
+                        'link': '#PROTECTION_FINANCIÈRES',
+                        'title': "GPF",
                     },
                     {
-                        'question': "Quels services sont inclus<br> dans mon contrat ?",
-                        'elements': [
-                            {
-                                'title': "Extension de garantie",
-                                'data': "En option",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Entretien",
-                                'data': "En option",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
-                        'elements': [
-                            {
-                                'title': "Ajuster la durée contrat",
-                                'data': "Possible **",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Ajuster le kilométrage",
-                                'data': "N/A",
-                                'icon': QuestionIcon,
-                            },
-                            {
-                                'title': "Restitution anticipée du véhicule",
-                                'data': "N/A",
-                                'icon': QuestionIcon,
-                            }
-                        ]
+                        'link': '#PROTECTION_FINANCIÈRES',
+                        'title': "PF",
                     }
-                ]
-            },
-            {
-                'top_label': "OPENLEASE",
-                'slide_color': '#28292A',
-                'questions': [
+                ],
+                'columns': [
                     {
-                        'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
-                        'elements': [
+                        'lines': [
                             {
-                                'title': "Type de véhicule",
-                                'data': "Neuf",
-                                'icon': ValidIcon,
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
+                                'icons': [
+                                    {
+                                        'slide_color': '#68A7FF',
+                                        'icon': ValidIcon,
+                                    },
+                                    {
+                                        'slide_color': '#68A7FF',
+                                        'icon': ValidIcon,
+                                    },
+                                    {
+                                        'slide_color': '#1C69D4',
+                                        'opacity': '0.214',
+                                        'icon': InvalidIcon,
+                                    }
+                                ],
                             },
                             {
-                                'title': "Apport",
-                                'data': "0 à 25%",
-                                'icon': ValidIcon,
-                            }
+                                'center_element': true,
+                                'title': "Location Longue Durée (LLD)",
+                                'data': "",
+                                'icons': [
+                                    {
+                                        'slide_color': '#1C69D4',
+                                        'opacity': '0.214',
+                                        'icon': InvalidIcon,
+                                    },
+                                    {
+                                        'slide_color': '#1C69D4',
+                                        'opacity': '0.214',
+                                        'icon': InvalidIcon,
+                                    },
+                                    {
+                                        'slide_color': '#1C69D4',
+                                        'icon': ValidIcon,
+                                    }
+                                ],
+                            },
+                        {
+                            'center_element': true,
+                            'title': "Crédit",
+                            'data': "",
+                            'icons': [
+                                {
+                                    'slide_color': '#023579',
+                                    'icon': ValidIcon,
+                                },
+                                {
+                                    'slide_color': '#023579',
+                                    'icon': ValidIcon,
+                                },
+                                {
+                                    'slide_color': '#023579',
+                                    'opacity': '0.214',
+                                    'icon': InvalidIcon,
+                                }
+                            ],
+                        },
+                        {
+                            'center_element': true,
+                            'title': "OpenLease",
+                            'data': "",
+                            'icons': [
+                                {
+                                    'slide_color': '#28292A',
+                                    'opacity': '0.214',
+                                    'icon': InvalidIcon,
+                                },
+                                {
+                                    'slide_color': '#28292A',
+                                    'opacity': '0.214',
+                                    'icon': InvalidIcon,
+                                },
+                                {
+                                    'slide_color': '#28292A',
+                                    'icon': ValidIcon,
+                                }
+                            ],
+                        },
                         ]
                     },
-                    {
-                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
-                        'elements': [
-                            {
-                                'title': "Restitution du véhicule",
-                                'data': "Obligatoire",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Rachat du véhicule",
-                                'data': "Impossible",
-                                'icon': InvalidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Quels services sont inclus<br> dans mon contrat ?",
-                        'elements': [
-                            {
-                                'title': "Extension de garantie",
-                                'data': "Inclus",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Entretien",
-                                'data': "Inclus",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    },
-                    {
-                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
-                        'elements': [
-                            {
-                                'title': "Ajuster la durée contrat",
-                                'data': "Possible <small>sans frais</small>",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Ajuster le kilométrage",
-                                'data': "Possible <small>sans frais</small>",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'title': "Restitution anticipée du véhicule",
-                                'data': "Possible **",
-                                'icon': ValidIcon,
-                            }
-                        ]
-                    }
                 ]
             },
         ],
     }%}
-    {% import 'partials/TableSlidable.twig' as TableSlidable %}
-    {{ TableSlidable.render(data) }}
+    {% import 'partials/SimpleTableSlidable.twig' as SimpleTableSlidable %}
+    {{ SimpleTableSlidable.render(data) }}
 
     {% set ListBlueCheckIcon %}
         {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
@@ -402,12 +270,12 @@
         {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
     {% endset %}#}
     {% set data = {
-        'section_id': 'la-reprise-bmw',
+        'section_id': 'BMW_ASSURANCE',
         'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
-        'subtitle_before': 'L’Assurance Auto : BMW Assurance',
-        'title': "VOUS MÉRITEZ LA MEILLEURE ASSURANCE.",
-        'img_src': 'img/assurance/BMW-assurance-protection-avenir.png',
-        'img_src_mobile': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'subtitle_before': 'Vous méritez la meilleur assurance.',
+        'title': 'L’ASSURANCE AUTO : BMW ASSURANCE<sup>1</sup>',
+        'img_src': 'img/assurance/img-default.png',
+        'img_src_mobile': 'img/assurance/img-default.png',
         'list_custom_icon': ListBlueCheckIcon,
         'icon_hover_image': '',
         'img_alt': 'Openlease',
@@ -422,7 +290,7 @@
         'button_title': 'En savoir plus',
         'image_width_desktop': '50%',
         'image_margin_desktop': '3%',
-        'text': '<p>Voyagez l’esprit tranquille en bénéficiant d’un haut niveau de couverture grâce à l’assurance « Tous Risques » BMW Assurance. Vous profitez d’une <strong>protection complète</strong> pour garantir votre BMW, vos effets personnels, ainsi que votre personne. Totalement modulable, <strong>vous pouvez l’étoffer de garanties supplémentaires</strong> pour correspondre parfaitement à vos besoins. Avec BMW Assurance :</p>',
+        'text': '<p>Voyagez l’esprit tranquille en bénéficiant d’un haut niveau de couverture grâce à l’assurance « Tous Risques » BMW Assurance<sup>1</sup>. Vous profitez d’une <strong>protection complète</strong> pour garantir votre BMW, vos effets personnels, ainsi que votre personne. Totalement modulable, <strong>vous pouvez l’étoffer de garanties supplémentaires</strong> pour correspondre parfaitement à vos besoins. Avec BMW Assurance<sup>1</sup> :</p>',
         'list' : [
             {
                 'text': "Soyez serein, profitez d’un haut niveau de couverture contre les aléas.",
@@ -431,7 +299,7 @@
                 'text': 'Faites la différence, bénéficiez de nombreuses garanties pour une protection d’exception.',
             },
             {
-                'text': "Choisissez l’expertise BMW, en cas de vesoin, votre véhicule est confié à nos experts.",
+                'text': "Choisissez l’expertise BMW, en cas de besoin, votre véhicule est confié à nos experts.",
             },
         ],
     }%}
@@ -441,8 +309,8 @@
     {% set data = {
         'section_id': '',
         'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue',
-        'subtitle_before': 'Profitez de l’Assurance Dommages pour votre BMW :',
-        'title': 'UNE SOUSCRIPTION SIMPLE ET RAPIDE.',
+        'subtitle_before': 'Une souscription simple et rapide.',
+        'title': 'PROFITEZ DE L’ASSURANCE AUTO POUR VOTRE BMW :',
         'steps' : [
             {
                 'title': "Demandez votre tarification",
@@ -468,11 +336,12 @@
     {{ StepsSection.render(data) }}
 
     {% set data = {
-        'extraClasses': '',
-        'subtitle_before': 'L’Assurance Protection Personnelle : La DI+',
-        'title': 'ENVISAGEZ L’AVENIR SEREINEMENT.',
+        'section_id': 'DI+',
+        'extraClasses': 'nm h2-33 text-light s-padding-70',
+        'subtitle_before': 'Envisagez l’avenir sereinement.',
+        'title': 'L’ASSURANCE PROTECTION PERSONNELLE : LA DI+<sup>2</sup>',
         'button_align': 'button-right',
-        'button_url': '#',
+        'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/PLV%20GVA%20BMW.PDF',
         'button_title': 'En savoir plus',
         'button_text': 'En savoir plus',
         'column_left_width': '50%',
@@ -480,17 +349,80 @@
         'column-space': '5px',
         'img_src_left': 'img/assurance/BMW-assurance-protection-avenir.png',
         'img_alt_left': 'Papa qui porte sa fille dans les bras',
-        'img_src_right': 'img/assurance/BMW-assurance-protection-avenir.png',
+        'img_src_right': 'img/assurance/img-default.png',
         'img_alt_right': 'Papa qui porte sa fille dans les bras',
-        'text': '<p>Mettez vos proches à l’abris des aléas de la vie sur la durée du financement de votre BMW. L’assurance Protection Personnelle DI+ est une garantie décès-perte totale et irréversible d’autonomie qui <strong>protège vos intérêts et ceux de vos proches.</strong> Elle prendra en charge l’intégralité du solde de votre financement tout en permettant à vos proches de conserver la jouissance de votre BMW.</p>',
+        'text': '<p>Mettez vos proches à l’abri des aléas de la vie sur la durée du financement de votre BMW. L’assurance Protection Personnelle DI+ est une garantie décès-perte totale et irréversible d’autonomie qui <strong>protège vos intérêts et ceux de vos proches.</strong> Elle prendra en charge l’intégralité du solde de votre financement tout en permettant à vos proches de conserver la jouissance de votre BMW.</p>',
         'button_bottom_align': 'button-left',
-        'button_bottom_url': '#',
-        'button_bottom_title': 'En savoir plus',
-        'button_bottom_text': 'En savoir plus',
+        'button_bottom_style': 'button-with-arrow',
+        'button_bottom_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW%20-%20DI+%20-%20VF.PDF',
+        'button_bottom_title': 'Document d’Information du Produit d’Assurance DI+',
+        'button_bottom_text': 'Document d’Information du Produit d’Assurance DI+',
 
     }%}
     {% import 'partials/TwoColumnsWithImageAndTextBelow.twig' as TwoColumnsWithImageAndTextBelow %}
     {{ TwoColumnsWithImageAndTextBelow.render(data) }}
 
+    {% set data = {
+        'section_id': 'PROTECTION_FINANCIÈRES',
+        'extraClasses': 'nm h2-33 text-light s-padding-20',
+        'subtitle_before': 'Ayez un meilleur contrôle des imprévus.',
+        'title': 'LES PROTECTION FINANCIÈRES',
+        'text': '<p>Avec les Assurances BMW, bénéficiez de garanties complémentaires haut de gamme pour assurer votre sérénité financière en cas de vol ou de destruction de votre BMW.</p>',
+        'column_width': '31%',
+        'column_space': '',
+        'column_number': '',
+        'columns' : [
+            {
+                'img_src': 'img/assurance/assurance-image-column-1.png',
+                'img_alt': 'Deux personnes regardant un téléphone',
+                'title': "La protection Perte Financière<sup>5</sup> :",
+                'text': "<p>Si vous avez choisi un financement en LLD auprès de BMW Financial Services, vous bénéficiez d’un complément d’indemnisation jusqu’au solde de votre financement en cas de destruction totale ou de vol de votre BMW.</p>",
+                'button_align': '',
+                'button_style': 'button-space button-black-af',
+                'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/PLV%20GVA%20BMW.PDF',
+                'button_title': 'En savoir plus',
+                'button_text': 'En savoir plus',
+                'button_link_align': 'button-left',
+                'button_link_style': 'button-with-arrow',
+                'button_link_url': '#',
+                'button_link_title': 'Document d’Information du Produit d’Assurance Perte Financière LLD',
+                'button_link_text': 'Document d’Information du Produit d’Assurance Perte Financière LLD',
+            },
+            {
+                'img_src': 'img/assurance/assurance-image-column-2.png',
+                'img_alt': 'Deux personne discutant devant une BMW :',
+                'title': "La Garantie Perte Financière<sup>4</sup> :",
+                'text': "<p>Si vous avez souscrit un contrat de financement BMW Financial Services en LOA ou à crédit, la Garantie Perte Financière<sup>4</sup> complète votre indemnisation jusqu’au solde de votre financement en cas de destruction totale ou de vol de votre BMW.</p>",
+                'button_align': '',
+                'button_style': 'button-space button-black-af',
+                'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/PLV%20GVA%20BMW.PDF',
+                'button_title': 'En savoir plus',
+                'button_text': 'En savoir plus',
+                'button_link_align': 'button-left',
+                'button_link_style': 'button-with-arrow',
+                'button_link_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/IPID%20GPF%2009%202022.pdf',
+                'button_link_title': 'Document d’Information du Produit d’Assurance GPF',
+                'button_link_text': 'Document d’Information du Produit d’Assurance GPF',
+            },
+            {
+                'img_src': 'img/assurance/assurance-image-column-3.png',
+                'img_alt': 'Un personne pose devant une BMW',
+                'title': "La Garantie Valeur d’Achat<sup>3</sup> :",
+                'text': "<p>Vous bénéficiez d’un complément d’indemnisation en cas de destruction totale ou de vol de votre BMW jusqu’à sa valeur d’achat (hors financement en LLD). De plus, en cas d'imprévu familial (naissance, divorce...) ou professionnel (perte d'emploi, cessation d'activité...), soldez sereinement votre financement.</p>",
+                'button_align': '',
+                'button_style': 'button-space button-black-af',
+                'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/PLV%20GVA%20BMW.PDF',
+                'button_title': 'En savoir plus',
+                'button_text': 'En savoir plus',
+                'button_link_align': 'button-left',
+                'button_link_style': 'button-with-arrow',
+                'button_link_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/IPID%20GVA%20liée%20à%20un%20financement%2009%202022.pdf',
+                'button_link_title': 'Document d’Information du Produit d’Assurance GVA',
+                'button_link_text': 'Document d’Information du Produit d’Assurance GVA',
+            },
+        ],
+    }%}
+    {% import 'partials/MultipleColumnsWithImageTextButton.twig' as MultipleColumnsWithImageTextButton %}
+    {{ MultipleColumnsWithImageTextButton.render(data) }}
 
 {% endblock %}

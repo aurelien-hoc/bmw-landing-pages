@@ -1,0 +1,41 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-multiple-columns {% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--column-width: {% if data.column_width %}{{ data.column_width }} !important;{% else %}48%;{% endif %} --column-space: {% if data.column_space %}{{ data.column_space }} !important;{% else %}none;{% endif %} --column-number: {% if data.column_number %}{{ data.column_number }} !important;{% else %}0;{% endif %}">
+    <div class="container">
+        {% if data.subtitle_before %}
+            <h3 class="subtitle_before">{{ data.subtitle_before }}</h3>
+        {% endif %}
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        {% if data.subtitle %}
+            <h3 class="subtitle" >{{ data.subtitle }}</h3>
+        {% endif %}
+        {{ data.text|raw }}
+        <div class="multiple-columns-container">
+            {% if data.columns %}
+                {% for item in data.columns %}
+                    <div class="column">
+                        {% if item.img_src %}
+                            <img src="{{ item.img_src }}" alt="{{ item.img_alt }}" class="img-fluid">
+                        {% endif %}
+                        {% if item.title %}
+                            <h3>{{ item.title }}</h3>
+                        {% endif %}
+                        {{ item.text|raw }}
+                        {% if item.button_text and item.button_title and item.button_url %}
+                            <div class="{% if item.button_align %}{{ item.button_align }}{% else %}button-center{% endif %}">
+                                <a target="_parent" class="button-block {% if item.button_style %}{{ item.button_style }}{% else %}button-blue{% endif %}" href="{{ item.button_url }}" title="{{ item.button_title }}">{{ item.button_text }}</a>
+                            </div>
+                        {% endif %}
+                        {% if item.button_link_text and item.button_link_title and item.button_link_url %}
+                            <div class="{% if item.button_link_align %}{{ item.button_link_align }}{% else %}button-center{% endif %}">
+                                <a target="_parent" class="button-block {% if item.button_link_style %}{{ item.button_link_style }}{% else %}button-blue{% endif %}" href="{{ item.button_link_url }}" title="{{ item.button_link_title }}">{{ item.button_link_text }}</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
