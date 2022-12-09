@@ -72,6 +72,10 @@ section {
   background: #f5f6f7;
 }
 
+.section-gray-light-2 {
+  background: #f5f5f5;
+}
+
 .section-gray-lg {
   background: $color-grey-lg;
 }
@@ -189,6 +193,17 @@ section {
     sup {
       font-size: 18px;
     }
+  }
+}
+
+.h2-35 {
+
+  h2 {
+    font-size: 35px;
+    font-weight: 300;
+    line-height: 1.29;
+    letter-spacing: 0.88px;
+    margin: 0 0 32px;
   }
 }
 
@@ -433,6 +448,7 @@ section {
     display: none;
   }
 }
+
 
 .framed-block > div > div {
   border: 1px solid #dfdfdf;

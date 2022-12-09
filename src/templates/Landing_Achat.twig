@@ -1,0 +1,38 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-35 text-light s-padding-50 style-icons-round-blue section-gray-light-2',
+        'title': 'VOTRE BMW DISPONIBLE IMMÉDIATEMENT.',
+        'button_text': 'Trouvez ma BMW',
+        'button_title': 'Trouvez ma BMW',
+        'button_url': ' https://www.bmw.fr/fr/voiture-neuve.html#/results?filters=',
+        'button_align': 'button',
+        'button_style': 'button-blue',
+        "external": 'true',
+        'steps' : [
+            {
+                'title': "",
+                'text': "Choisissez un modèle disponible.",
+                'icon_src': 'img/achat/icon-achat-1.svg',
+                'icon_alt': "Choisissez un modèle disponible",
+            },
+            {
+                'title': "",
+                'text': "Réservez simplement en ligne.",
+                'icon_src': 'img/achat/icon-achat-2.svg',
+                'icon_alt': "Réservez simplement en ligne",
+            },
+            {
+                'title': "",
+                'text': "Finalisez l’achat en concession.",
+                'icon_src': 'img/achat/icon-achat-3.svg',
+                'icon_alt': "Finalisez l’achat en concessio",
+            },
+        ],
+    }%}
+    {% import 'partials/StepsSectionAchat.twig' as StepsSectionAchat %}
+    {{ StepsSectionAchat.render(data) }}
+
+{% endblock %}
