@@ -1,0 +1,21 @@
+<svg width="77" height="74" viewBox="0 0 77 74" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <filter x="-11.4%" y="-8.2%" width="122.7%" height="123%" filterUnits="objectBoundingBox" id="rwxiqb4w4a">
+            <feOffset dy="2" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.0722519668 0" in="shadowBlurOuter1"/>
+        </filter>
+        <rect id="87m9n7dgvb" x="0" y="7" width="61.566" height="60.857" rx="11"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(4)">
+            <use fill="#000" filter="url(#rwxiqb4w4a)" xlink:href="#87m9n7dgvb"/>
+            <use fill="#F4F8FB" xlink:href="#87m9n7dgvb"/>
+        </g>
+        <g transform="translate(51)">
+            <ellipse fill="#1B83D3" cx="12.783" cy="12.5" rx="12.783" ry="12.5"/>
+            <path stroke="#FFF" stroke-width="2" d="m7 12.593 4.345 3.69L17.398 9"/>
+        </g>
+        <path d="m34 27-10 2.583V43.68C24 47.542 34 52 34 52s10-4.458 10-8.32V29.582L34 27zm-.462 17.529-5.823-4.412 1.973-2.503 3.365 2.54 5.38-6.397 2.477 2.029-7.372 8.743z" fill="#1B83D3" fill-rule="nonzero"/>
+    </g>
+</svg>

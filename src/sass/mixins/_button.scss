@@ -109,6 +109,7 @@
 }
 
 @mixin button-with-arrow {
+  display: flex;
   max-width: 345px;
   padding: 13px 0;
   background: transparent;
