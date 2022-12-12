@@ -1,22 +1,16 @@
 .simple-table-slidable-section {
 
-  @media (max-width: 768px) {
-  }
-
-  @media (min-width: 769px) {
-  }
 
   > .container {
 
     @media (max-width: 768px) {
       padding: 0;
     }
-  }
 
-  .h2 {
-
-    @media (max-width: 768px) {
-      padding-left: 20px !important;
+    h2 {
+      @media (max-width: 768px) {
+        text-align: center;
+      }
     }
   }
 
@@ -182,6 +176,14 @@
         }
       }
     }
+
+    .glide__arrow {
+      z-index: 999 !important;
+    }
+  }
+
+  .hide-btn {
+    display: none!important;
   }
 
   .center-element {

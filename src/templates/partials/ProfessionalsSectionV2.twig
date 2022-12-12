@@ -54,6 +54,9 @@
                         {% if data.icon_hover_image %}
                             {{ data.icon_hover_image }}
                         {% endif %}
+                        {% if data.image_text_mention %}
+                            <p class="text-image-mention">{{ data.image_text_mention|raw }}</p>
+                        {% endif %}
                 {% if not data.clickable_image %}
                     </div>
                 {% else %}
