@@ -148,11 +148,6 @@
       margin: auto 10px;
     }
 
-    .bloc-images .image2 .desc-text,
-    .bloc-images .image4 .desc-text {
-      height: 150px;
-    }
-
     .bloc-images .desc .title {
       font-size: 16px;
     }
@@ -169,6 +164,7 @@
 
     h1 {
       font-size: 32px;
+      margin-left: 0;
     }
 
     .bloc-images .entete-image {
@@ -190,7 +186,7 @@
     .bloc-images {
       flex-direction: column;
       height: 100%;
-      margin: 50px;
+      margin: 0;
     }
 
     .bloc-images .entete-image {
