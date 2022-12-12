@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-steps{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.with_check_icons %} with-check-icons{% endif %}">
+    <section id="{{ data.section_id }}" class="section-steps section-steps-achat{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.with_check_icons %} with-check-icons{% endif %}">
         <div class="container">
             <div class="title-and-button">
                 {% if data.title %}
