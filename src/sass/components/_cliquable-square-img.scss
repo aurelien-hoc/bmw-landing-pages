@@ -4,6 +4,12 @@
   background-color: #d8e4f2;
   margin-bottom: 40px;
 
+  &.section-deep-blue {
+    h1 {
+      color: #fff;
+    }
+  }
+
   * {
     color: #fff;
     font-family: "BMWTypeNextWeb", Arial, Helvetica, sans-serif;
@@ -197,3 +203,5 @@
     }
   }
 }
+
+
