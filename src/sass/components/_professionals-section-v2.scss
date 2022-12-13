@@ -90,6 +90,57 @@
       }
     }
   }
+
+
+  &.thin-font {
+    font-weight: 100;
+    h2, p {
+      font-weight: 100;
+    }
+
+  }
+
+  &.blue-bg {
+    background: #052845;
+    color: #FFF;
+
+    .professionals-v2-content {
+      padding: 52px 80px;
+    }
+
+    ul {
+      margin-top: 36px;
+    }
+    li {
+      svg {
+        background: #FFF;
+        border-radius: 50%;
+        display: block;
+        width: 16px;
+        height: 16px;
+        padding: 2px;
+        path {
+          stroke: #052845;
+        }
+      }
+      p {
+        color: #FFF;
+      }
+    }
+  }
+
+  &.mybmwapp-section {
+    @media (min-width: 768px) {
+      .professionals-v2-image {
+        min-height: 420px;
+
+        img {
+          position: absolute;
+          bottom: 0;
+        }
+      }
+    }
+  }
 }
 
 .professionals-section-v2 {

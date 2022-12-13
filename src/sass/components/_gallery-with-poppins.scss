@@ -1,0 +1,69 @@
+.section-gallery-with-poppins {
+
+  h2 {
+    font-size: 28px;
+    line-height: 40px;
+    font-weight: 300;
+    text-align: center;
+    margin: 34px auto;
+
+    strong {
+      font-weight: bold;
+    }
+    @media (min-width: 768px) {
+      font-size: 57px;
+      line-height: 60px;
+      margin: 50px auto 65px;
+      strong {
+        display: block;
+      }
+    }
+  }
+
+  .image-mobile {
+    display: block;
+    @media (min-width: 768px) {
+      display: none !important;
+    }
+  }
+  .image-desktop {
+    display: block;
+    @media (max-width: 768px) {
+      display: none !important;
+    }
+  }
+  .gallery-poppin-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 27px;
+
+    .gallery-poppin-line {
+      display: flex;
+      column-gap: 27px;
+      @media (max-width: 768px) {
+        flex-direction: column;
+        row-gap: 27px;
+      }
+
+
+      .gallery-poppin-block {
+        flex: 33.3333%;
+
+        img {
+          max-width: 100%;
+          height: 413px;
+          display: block;
+          @media (max-width: 768px) {
+            margin: 0 auto;
+          }
+
+        }
+
+        &.double-width {
+          flex: 66.6666%;
+        }
+      }
+    }
+
+  }
+}

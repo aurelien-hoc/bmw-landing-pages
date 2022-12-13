@@ -1,0 +1,21 @@
+{% macro render(data) %}
+<section id="{{ data.section_id }}" class="section-gallery-with-poppins" data-id="{{ data.unique_id }}">
+    <div class="container">
+        <h2><strong>{{ data.title }}</strong> {{ data.subtitle }}</h2>
+        {% if data.gallery %}
+            <div class="gallery-poppin-container">
+                {% for galleryLine in data.gallery %}
+                    <div class="gallery-poppin-line">
+                        {% for block in galleryLine %}
+                            <div class="gallery-poppin-block {{ block.extraClass }}">
+                                <img src="{{ block.img_src }}" alt="{{ block.img_alt }}" class="image-desktop"/>
+                                <img src="{{ block.img_src_mobile }}" alt="{{ block.img_alt }}" class="image-mobile"/>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endmacro %}
