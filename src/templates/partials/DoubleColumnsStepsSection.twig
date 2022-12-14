@@ -1,0 +1,37 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-steps double-column-steps-section{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.with_check_icons %} with-check-icons{% endif %}{% if data.title_with_icon %} title-with-icon{% endif %}">
+        <div class="container">
+            {% if data.title %}
+                <h2>{{ data.title }}</h2>
+            {% endif %}
+            <div class="double-steps-columns-container">
+                <div class="col-50 column-left">
+                    {% if data.steps_left %}
+                        <ol class="steps" style="--number-of-items: {{ data.steps_left.length }}">
+                            {% for item in data.steps_left %}
+                                <li>
+                                    {% if loop.first or loop.last %}<div class="mask"></div>{% endif %}
+                                    {% if data.item.title %}<h3>{{ item.title }}</h3>{% endif %}
+                                    <p>{{ item.text }}</p>
+                                </li>
+                        {% endfor %}
+                        </ol>
+                    {% endif %}
+                </div>
+                <div class="col-50 column-right">
+                    {% if data.steps_right %}
+                        <ol class="steps" style="--number-of-items: {{ data.steps_right.length }}">
+                            {% for item in data.steps_right %}
+                                <li>
+                                    {% if loop.first or loop.last %}<div class="mask"></div>{% endif %}
+                                    {% if data.item.title %}<h3>{{ item.title }}</h3>{% endif %}
+                                    <p>{{ item.text }}</p>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

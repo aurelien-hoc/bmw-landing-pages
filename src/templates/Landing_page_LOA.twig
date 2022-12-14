@@ -1,0 +1,212 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-list-horizontale',
+        'list' : [
+            {
+                'title': "Renouvelez votre <br>plaisir de conduire",
+                'text': "Signez un nouveau contrat et prenez le volant d'un modèle BMW qui vous fait rêver.",
+                'icon_src': 'img/WhiteCheckBgBlue.svg',
+                'icon_alt': "Icon check ok",
+            },
+            {
+                'title': "Devenez <br>propriétaire",
+                'text': "Levez l’option d’achat et poursuivez l’aventure BMW avec votre véhicule actuel.",
+                'icon_src': 'img/WhiteCheckBgBlue.svg',
+                'icon_alt': "Icon check ok",
+            },
+            {
+                'title': "Libérez-vous de <br>tout engagement",
+                'text': "Restituez votre BMW en toute simplicité sans souscrire de nouveau contrat.",
+                'icon_src': 'img/WhiteCheckBgBlue.svg',
+                'icon_alt': "Icon check ok",
+            },
+        ],
+    }%}
+    {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
+    {{ ListWithIconsSection.render(data) }}
+
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {#{% set VideoPlayIcon %}
+        {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
+    {% endset %}#}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile link-black-with-underline',
+        'subtitle_before': 'Votre fin de contrat.',
+        'title': 'PRÉPAREZ SEREINEMENT L’AVENIR.',
+        'img_src': 'img/LOA/BMW-fin-de-contrat.png',
+        'img_src_mobile': 'img/LOA/BMW-fin-de-contrat.png',
+        'list_custom_icon': ListBlueCheckIcon,
+        'icon_hover_image': '',
+        'img_alt': 'Openlease',
+        'image_left': true,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'clickable_image_link_target': '',
+        'clickable_image_link_url': '',
+        'button_url': '',
+        'button_text': '',
+        'button_title': '',
+        'image_width_desktop': '50%',
+        'image_margin_desktop': '3%',
+        'text': '<p>Afin de préparer la fin de votre contrat, BMW Financial Services vous accompagne pour que le plaisir de conduire soit votre unique préoccupation. Nous prenons contact avec vous 9 mois avant la fin de votre contrat pour vous expliquer les différentes options qui s’offrent à vous :</p>',
+        'list' : [
+            {
+                'text': "Renouveler votre contrat pour une nouvelle BMW",
+            },
+            {
+                'text': 'Devenir propriétaire de votre véhicule actuel',
+            },
+            {
+                'text': "Restituer votre véhicule",
+            },
+        ],
+        'text2' : '<p>Quelle que soit votre décision, communiquez-la à BMW au plus tard 4 semaines avant la date de fin de votre contrat :<br>
+        — Dans votre <strong>espace client MyBMW Financial Services</strong> : <a href="www.bmw.fr/myfi" traget="_blank">www.bmw.fr/myfi</a><br>
+        — Au centre d’interaction client <strong>par téléphone</strong> au <a href="tel:0969 322 039">0969 322 039</a> (appel non surtaxé) ou par <strong>e-mail</strong> : <a href="mailto:contact.finance@bmw.fr" traget="_blank">contact.finance@bmw.fr</a></p>'
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
+        'section_id': 'points-restitution-bmw',
+        'extraClasses': 'section-light-blue text-white h2-33',
+        'title': "RESTITUEZ VOTRE BMW EN TOUTE SIMPLICITÉ.",
+        'text': "<p>Que vous ayez décidé de renouveler votre contrat avec une nouvelle BMW ou de vous libérer de tout engagement en restituant votre BMW actuelle, voici les étapes à suivre pour restituer votre voiture en toute sérénité.</p>",
+        'columns' : [
+            {
+                'img_src': 'img/LOA/img-mobile-restitution-1.png',
+                'img_alt': 'Pré-expertise gratuite et optionnelle.',
+                'title': 'Pré-expertise gratuite et optionnelle.',
+                'text': 'Si vous le souhaitez, <strong>prenez contact avec votre concessionnaire</strong> BMW quelques semaines avant la fin de votre contrat afin de bien anticiper votre restitution. Il procédera avec vous à une pré-inspection pour évaluer les éventuelles réparations à effectuer avant la restitution finale.',
+            },
+            {
+                'img_src': 'img/LOA/img-mobile-restitution-2.png',
+                'img_alt': 'Rendez-vous de restitution.',
+                'title': 'Rendez-vous de restitution.',
+                'text': 'Environ 3 semaines avant la fin de votre contrat, vous êtes contacté par le service mandaté par BMW pour organiser votre restitution <strong>chez le concessionnaire BMW de votre choix.</strong> Vous convenez ensemble d’un rendez-vous <strong>selon vos disponibilités</strong>. Celui-ci vous sera confirmé par e-mail et rappelé par SMS.',
+            },
+            {
+                'img_src': 'img/LOA/img-mobile-restitution-3.png',
+                'img_alt': 'Restitution.',
+                'title': 'Restitution.',
+                'text': 'Le jour de la restitution, un inspecteur procède avec vous à l’examen précis de votre BMW. Tous les dommages ainsi que le <strong>kilométrage du véhicule</strong> sont notifiés dans le procès-verbal de <strong>restitution</strong>. Seuls les dommages excédants l’usure normale de votre BMW et le surkilométrage sont facturés.',
+            },
+            {
+                'img_src': 'img/LOA/img-mobile-restitution-4.png',
+                'img_alt': 'Procès-verbal de restitution.',
+                'title': 'Procès-verbal de restitution.',
+                'text': 'En signant le procès-verbal de restitution, vous acceptez et validez l’expertise de l’inspecteur. <strong>Aucune surprise</strong> : vous prenez immédiatement connaissance du montant à régler au titre des dommages constatés donnant lieu à une facturation. La facture vous est adressée quelques jours après la restitution.',
+            },
+        ],
+        'pin_transparent_square': true,
+        'img_src': 'img/LOA/img-pin-',
+        'img_alt': 'Etape de restituion de votre BMW',
+        'image_ratio': 2.8,
+        'activables_pins': [
+            {
+                'top_percent': '0',
+                'left_percent': '0',
+            },
+            {
+                'top_percent': '0',
+                'left_percent': '26',
+            },
+            {
+                'top_percent': '0',
+                'left_percent': '52',
+            },
+            {
+                'top_percent': '0',
+                'left_percent': '78',
+            }
+        ],
+        'button_text': 'Téléchargez le guide de restitution',
+        'button_title': 'Téléchargez le guide de restitution',
+        'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf.asset.1671009964326.pdf',
+        'two_button': false,
+        'button_left_text': 'Téléchargez le guide de restitution',
+        'button_left_title': 'Téléchargez le guide de restitution',
+        'button_left_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf.asset.1671009964326.pdf',
+        'button_right_text': 'Voir la vidéo',
+        'button_right_title': 'Voir la vidéo',
+        'button_right_url': '#',
+    }%}
+    {% import 'partials/ClickablePinDesktopAndSimpleColumnMobile.twig' as ClickablePinDesktopAndSimpleColumnMobile %}
+    {{ ClickablePinDesktopAndSimpleColumnMobile.render(data) }}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 section-gray-light-2',
+        'title': 'Préparez sereinement votre restitution et vérifiez que votre BMW répond aux critères suivants :',
+        'title_with_icon': true,
+        'with_check_icons': true,
+        'steps_left' : [
+            {
+                'title': "",
+                'text': "Être en parfait état de fonctionnement.",
+            },
+            {
+                'title': "",
+                'text': "Être révisée conformément aux préconisations d’entretien du constructeur.",
+            },
+            {
+                'title': "",
+                'text': "Être nettoyée intérieurement et extérieurement.",
+            },
+        ],
+        'steps_right' : [
+            {
+                'title': "",
+                'text': "Contenir tous les accessoires et autres équipements d’origine.",
+            },
+            {
+                'title': "",
+                'text': "Être restituée avec 4 pneus été ou 4 saisons.",
+            },
+            {
+                'title': "",
+                'text': "Être restituée sans identification personnalisée et libre de tout effet personnel.",
+            },
+        ],
+    }%}
+    {% import 'partials/DoubleColumnsStepsSection.twig' as DoubleColumnsStepsSection %}
+    {{ DoubleColumnsStepsSection.render(data) }}
+
+    {% set data = {
+        'section_id': 'devenez-propriétaire',
+        'extraClasses': ' s-padding-80 nm style-large h2-35 h3-24 text-light',
+        'text_position': 'left',
+        'subtitle_before': 'Devenez propriétaire.',
+        'title': 'LEVEZ L’OPTION D’ACHAT ET DEVENEZ PROPRIÉTAIRE.',
+        'img_src': 'img/LOA/BMW-option-achat.png',
+        'img_alt': 'bmw-plaisir-conduite',
+        'text': "Vous avez décidé de devenir propriétaire de votre BMW ? L’option d’achat sera prélevée le dernier jour de votre contrat. Sous 2 mois, envoyez-nous le certificat d'immatriculation original. Dès réception, nous vous enverrons le certificat de cession afin que vous puissiez réaliser le transfert de propriété en préfecture. Votre envoi doit être adressé à :",
+        'address': "<strong>BMW FINANCE</strong><br> TSA 64641 - 91764 PALAISEAU"
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}
+
+    {% set data = {
+        'section_id': 'renouvelez-votre-contrat',
+        'extraClasses': ' s-padding-80 nm style-large h2-35 h3-24 text-light',
+        'text_position': 'right',
+        'subtitle_before': "Prenez le volant d'une nouvelle BMW.",
+        'title': 'RENOUVELEZ VOTRE CONTRAT ET PRENEZ LE VOLANT D’UNE NOUVELLE BMW.',
+        'image_width_desktop': '50%',
+        'img_src': 'img/LOA/BMW-renouvellement-contrat.png',
+        'img_alt': "homme au volant d'une BMW",
+        'text': "Vous souhaitez poursuivre l’aventure BMW et reprendre un nouveau véhicule en LOA ? Prenez contact quelques semaines avant la fin de votre contrat avec votre concessionnaire BMW et informez-le de votre décision. Votre conseiller vous présentera les nouveaux modèles de la gamme BMW, les véhicules neufs et d’occasion en stock en concession et étudiera avec vous une offre personnalisée en fonction de vos besoins.",
+    }%}
+    {% import 'partials/TextAndImage.twig' as TextAndImage %}
+    {{ TextAndImage.render(data) }}
+
+{% endblock %}
