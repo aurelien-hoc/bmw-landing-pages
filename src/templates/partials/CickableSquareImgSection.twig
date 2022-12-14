@@ -1,7 +1,9 @@
 {% macro render(data) %}{% spaceless %}
     <section id="{{ data.section_id }}" class="ClickableSquareImg {% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
         <div class="entete">
-            <h1>{{ data.header_title }}</h1>
+            <div class="title-h1">
+                <h1>{{ data.header_title }}</h1>
+            </div>
             <div class="bloc-images">
                 <a href="{{ data.image_1_link }}" class="entete-image image1" style="background-image:url({{ data.image_1_bg_img }});" {% if data.external %}target="_blank"{% else %}target="_parent"{% endif %}>
                     <div class="container-icon">
@@ -69,6 +71,7 @@
                         </div>
                     </div>
                 </a>
+                {% if data.image_4_title %}
                 <a href="{{ data.image_4_link }}" class="entete-image image4" style="background-image:url({{ data.image_4_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
                     <div class="container-icon">
                         <div class="icon-plus">
@@ -91,6 +94,7 @@
                         </div>
                     </div>
                 </a>
+                {% endif %}
             </div>
         </div>
     </section>

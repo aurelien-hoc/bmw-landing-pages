@@ -1,0 +1,22 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'extraClasses': 'nm h2-33 text-light s-padding-50 header-next-web',
+        'header_title': 'La recharge.',
+        'image_1_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_1_bg_img': 'img/next-web/nxt-web-header-recharge-1.png',
+        'image_1_title': 'Tout savoir sur la recharge à domicile et la recharge publique.',
+        'image_1_subtitle': '',
+        'image_2_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_2_bg_img': 'img/next-web/nxt-web-header-recharge-2.png',
+        'image_2_title': 'Prises électriques et câbles de voiture électrique : lesquels choisir ?',
+        'image_2_subtitle': '',
+        'image_3_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_3_bg_img': 'img/next-web/nxt-web-header-recharge-3.png',
+        'image_3_title': 'Nos réponses à vos questions sur la recharge avec BMW.',
+        'image_3_subtitle': '',
+    }%}
+    {% import 'partials/CickableSquareImgSection.twig' as CickableSquareImgSection %}
+    {{ CickableSquareImgSection.render(data) }}
+{% endblock %}
