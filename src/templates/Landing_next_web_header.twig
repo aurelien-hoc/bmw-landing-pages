@@ -1,0 +1,26 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'extraClasses': 'nm h2-33 text-light s-padding-50 section-deep-blue',
+        'header_title': 'Découvrez toutes les solutions de financement BMW :',
+        'image_1_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_1_bg_img': 'img/next-web/nxt-web-header-1.png',
+        'image_1_title': 'BMW Business Drive :',
+        'image_1_subtitle': 'Votre entreprise est notre priorité, c’est pourquoi nous sommes à l’écoute de vos besoins et exigences.',
+        'image_2_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_2_bg_img': 'img/next-web/nxt-web-header-2.png',
+        'image_2_title': 'Finition Business design :',
+        'image_2_subtitle': 'Exigez le meilleur sur la route, pour vous ou vos collaborateurs.',
+        'image_3_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_3_bg_img': 'img/next-web/nxt-web-header-3.png',
+        'image_3_title': 'Les offres dédiées :',
+        'image_3_subtitle': 'Profession libérale, entreprise ou représentant de l’État, nous avons sélectionné pour vous des offres uniques sur nos modèles BMW.',
+        'image_4_link': 'https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html',
+        'image_4_bg_img': 'img/next-web/nxt-web-header-3.png',
+        'image_4_title': 'L’électromobilité  et la fiscalité :',
+        'image_4_subtitle': 'Réalisez des économies significatives avec les nombreux avantages fiscaux pour votre entreprise.',
+    }%}
+    {% import 'partials/CickableSquareImgSection.twig' as CickableSquareImgSection %}
+    {{ CickableSquareImgSection.render(data) }}
+{% endblock %}
