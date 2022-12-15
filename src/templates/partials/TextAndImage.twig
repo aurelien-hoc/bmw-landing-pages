@@ -15,6 +15,11 @@
                         <h3>{{ data.subtitle_after }}</h3>
                     {% endif %}
                     {{ data.text }}
+                    {% if data.address %}
+                        <div class="block-address">
+                            <span> {{ data.address }} </span>
+                        </div>
+                    {% endif %}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
                             <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
@@ -34,6 +39,11 @@
                         <h3>{{ data.subtitle_after }}</h3>
                     {% endif %}
                     {{ data.text }}
+                    {% if data.address %}
+                        <div class="block-address">
+                            <span> {{ data.address }} </span>
+                        </div>
+                    {% endif %}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
                             <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>

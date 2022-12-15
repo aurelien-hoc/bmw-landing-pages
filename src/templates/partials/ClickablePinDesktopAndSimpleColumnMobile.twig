@@ -1,0 +1,61 @@
+{% macro render(data) %}{% spaceless %}
+{% set randomId = random(100000, 999999) %}
+<section class="clickable-pin-desktop-and-simple-column-mobile {% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--image-ratio: {{ data.image_ratio }};">
+    <div class="container">
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        {{ data.text|raw }}
+        <div class="section-two-columns-and-image-top-columns">
+            {% if data.img_src %}
+                <div class="button-center only-desktop">
+                    <div class="image-switch-container">
+                        <div class="active-switch">
+                            {% for pin in data.activables_pins %}
+                                <img id="pin-mirror-{{ randomId }}-{{ loop.index }}" class="img-fluid image-behind-pin {% if loop.first %} active{% endif %}" data-mirror="pin-{{ randomId }}-{{ loop.index }}" src="{{ data.img_src }}{{ loop.index }}.png" alt="{{ data.img_alt }}" >
+                            {% endfor %}
+                        </div>
+                        <div class="active-switch">
+                            {% for pin in data.activables_pins %}
+                                <button id="pin-mirror-{{ randomId }}-{{ loop.index }}" class="{% if {{ data.pin_transparent_square }} %}pin-transparent-square{% else %}image-pin-btn{% endif %} {% if loop.first %} active{% endif %}" data-mirror="pin-{{ randomId }}-{{ loop.index }}" style="top: {{ pin.top_percent }}%; left: {{ pin.left_percent }}%;">0{{ loop.index }}</button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="pin-text-container active-switch">
+                {% for col in data.columns %}
+                    <div class="img-mobile only-mobile">
+                        <img class="img-fluid" src="{{ col.img_src }}" alt="{{ col.img_alt }}">
+                    </div>
+                    <div id="pin-{{ randomId }}-{{ loop.index }}" class="col{% if loop.first %} active{% endif %}" {% if data.activables_pins %}data-mirror="pin-mirror-{{ randomId }}-{{ loop.index }}"{% endif %}>
+                        <h3><span>0{{ loop.index }}</span> {{ col.title }}</h3>
+                        <p>{{ col.text }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+            {% if data.two_button %}
+                <div class="btn-container">
+                    {% if data.button_left_text and data.button_left_title and data.button_left_url %}
+                        <div class="button button-right">
+                            <a target="_parent" class="button-block {% if data.button_left_style %} {{ data.button_left_style }}{% else %}button-blue{% endif %}" href="{{ data.button_left_url }}" title="{{ data.button_left_title }}">{{ data.button_left_text }}</a>
+                        </div>
+                    {% endif %}
+                    {% if data.button_right_text and data.button_right_title and data.button_right_url %}
+                        <div class="button button-left">
+                            <a target="_parent" class="button-block {% if data.button_right_style %} {{ data.button_right_style }}{% else %}button-black-af{% endif %}" href="{{ data.button_right_url }}" title="{{ data.button_right_title }}">{{ data.button_right_text }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                {% if data.button_text and data.button_title and data.button_url %}
+                    <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
+                        <a target="_parent" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}

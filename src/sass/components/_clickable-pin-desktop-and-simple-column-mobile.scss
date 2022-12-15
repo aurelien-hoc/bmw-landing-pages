@@ -1,0 +1,182 @@
+.clickable-pin-desktop-and-simple-column-mobile {
+  padding-top: 40px;
+  margin-bottom: 0;
+
+  > .container {
+    padding-bottom: 50px;
+  }
+
+  @media (min-width: 769px) {
+    padding-top: 60px;
+  }
+
+  h2, h3, p {
+    color: $color-black;
+  }
+
+  h2 {
+    margin: 0 0 15px;
+  }
+
+  p {
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .button-center {
+    img {
+      margin: 0 auto;
+      display: none;
+
+      &.active {
+        display: block;
+      }
+    }
+  }
+
+  .image-switch-container {
+    display: inline-block;
+    position: relative;
+  }
+
+  .section-two-columns-and-image-top-columns {
+
+    @media (min-width: 769px) {
+    }
+
+
+    .col {
+      padding: 35px 50px;
+
+      @media (min-width: 769px) {
+        width: 50%;
+      }
+
+      @media (max-width: 768px) {
+        padding: 10px 16px 60px 40px;
+      }
+
+      &:not(.active) {
+        opacity: 0.4;
+        cursor: pointer;
+
+        @media (max-width: 768px) {
+          opacity: 1;
+        }
+      }
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.55px;
+      margin: 0 0 13px;
+
+      span {
+        font-size: 15px;
+        color: $color-white;
+        background: $color-blue;
+        margin-left: -50px;
+        margin-top: -5px;
+        width: 38px;
+        height: 38px;
+        line-height: 30px;
+        border: 4px solid $color-blue;
+        border-radius: 50%;
+        position: absolute;
+        color: $color-white;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+
+    p {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.43;
+      margin: 0;
+    }
+  }
+
+  .image-pin-btn {
+    background: $color-blue;
+    margin-left: -19px;
+    margin-top: -19px;
+    width: 38px;
+    height: 38px;
+    line-height: 30px;
+    border: 4px solid $color-blue;
+    border-radius: 50%;
+    position: absolute;
+    color: $color-white;
+    font-weight: 700;
+    text-align: center;
+    padding: 0;
+    cursor: pointer;
+    transition: all $duration ease-in-out;
+
+    &.active {
+      background: $color-white;
+      color: $color-blue;
+    }
+
+    &:hover,
+    &:focus {
+
+      @media (min-width: 769px) {
+        background: $color-white;
+        color: $color-blue;
+      }
+    }
+  }
+
+  .pin-transparent-square {
+    background: transparent;
+    color: transparent;
+    width: 25%;
+    height: 100%;
+    line-height: 30px;
+    position: absolute;
+    padding: 0;
+    cursor: pointer;
+    border: none;
+  }
+
+  .pin-text-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 25px 0;
+    border-top: 1px solid #979797;
+  }
+
+  .btn-container {
+    display: flex;
+
+    @media (max-width: 768px) {
+      display: block;
+    }
+
+    .button {
+      width: 50%;
+      padding: 0 25px;
+
+      @media (max-width: 768px) {
+        width: 100%;
+        padding: 10px 25px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .img-mobile {
+      display: flex;
+      margin: 0 auto;
+      height: 190px;
+
+      img {
+        transform: scale(0.8);
+      }
+    }
+  }
+}

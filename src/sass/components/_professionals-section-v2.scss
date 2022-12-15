@@ -80,6 +80,16 @@
   .button-center {
     margin-top: 35px;
   }
+
+  &.link-black-with-underline {
+    p {
+      a {
+        color: $color-black;
+        font-weight: normal;
+        text-decoration: underline;
+      }
+    }
+  }
 }
 
 .professionals-section-v2 {
