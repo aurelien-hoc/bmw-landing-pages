@@ -1,0 +1,22 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set data = {
+        'extraClasses': 'nm h2-33 text-light s-padding-50 section-deep-blue three-item h1-with-blur-bg',
+        'header_title': 'Ventes spéciales.',
+        'image_1_link': 'https://www.bmw.fr/fr/topics/offres-et-services/ventes-speciales.html#ventes-diplomatiques',
+        'image_1_bg_img': 'img/next-web/nxt-web-header-ventes-speciales-1.png',
+        'image_1_title': 'Ventes diplomatiques.',
+        'image_1_subtitle': '',
+        'image_2_link': 'https://www.bmw.fr/fr/topics/offres-et-services/ventes-speciales.html#transport-de-personnes',
+        'image_2_bg_img': 'img/next-web/nxt-web-header-ventes-speciales-2.png',
+        'image_2_title': 'Transport de personnes.',
+        'image_2_subtitle': '',
+        'image_3_link': 'https://www.bmw.fr/fr/topics/offres-et-services/ventes-speciales.html#auto-écoles',
+        'image_3_bg_img': 'img/next-web/nxt-web-header-ventes-speciales-3.png',
+        'image_3_title': 'Auto-écoles.',
+        'image_3_subtitle': '',
+    }%}
+    {% import 'partials/CickableSquareImgSection.twig' as CickableSquareImgSection %}
+    {{ CickableSquareImgSection.render(data) }}
+{% endblock %}

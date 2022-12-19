@@ -36,11 +36,34 @@
     margin-bottom: 50px;
   }
 
+  &.h1-with-blur-bg {
+    .title-h1 {
+      display: flex;
+      justify-content: center;
+
+      h1 {
+        width: inherit;
+        font-size: 40px;
+        font-weight: bold;
+        color: $color-white;
+        padding: 11px 20px 12px 27px;
+        border-radius: 14px;
+        background-color: rgba(5, 33, 57 , 0.8);
+      }
+    }
+  }
+
   .bloc-images {
     display: flex;
     flex-direction: row;
     margin: auto;
     height: 500px;
+  }
+
+  &.three-item {
+    .bloc-images {
+      width: 80%;
+    }
   }
 
   .bloc-images .entete-image {
