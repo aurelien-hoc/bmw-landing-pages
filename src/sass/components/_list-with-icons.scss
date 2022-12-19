@@ -73,6 +73,12 @@
       }
     }
 
+    &.with-two-items {
+      .list-with-icons {
+        justify-content: space-evenly !important;
+      }
+    }
+
     .list-with-icons-left {
       @media (min-width: 769px) {
         margin: 0 auto;
