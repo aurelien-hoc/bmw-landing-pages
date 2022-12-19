@@ -226,6 +226,12 @@
     .bloc-images {
       width: 80%;
     }
+
+    &.four-item {
+      .bloc-images {
+        width: 100%;
+      }
+    }
   }
 }
 
