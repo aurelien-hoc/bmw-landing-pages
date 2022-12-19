@@ -105,7 +105,24 @@
     color: #FFF;
 
     .professionals-v2-content {
-      padding: 52px 80px;
+      @media (min-width: 769px) {
+        padding: 52px 80px;
+      }
+    }
+
+    .professionals-v2-image-mobile {
+      margin: 0;
+    }
+
+    .professionals-v2-image-mobile-content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .professionals-v2-list {
+      @media (max-width: 768px) {
+        margin-bottom: 0;
+      }
     }
 
     ul {
@@ -130,15 +147,63 @@
   }
 
   &.mybmwapp-section {
-    @media (min-width: 768px) {
+    @media (max-width: 768px) {
+      .professionals-v2-image.only-desktop {
+        display: block;
+        img {
+          width: 100%;
+          max-width: 500px;
+          margin: 0 auto;
+        }
+      }
+      .professionals-v2-image.only-mobile {
+        display: none;
+      }
+    }
+    @media (min-width: 769px) {
       .professionals-v2-image {
         min-height: 420px;
-
+        video,
         img {
           position: absolute;
           bottom: 0;
+          right: 0;
+          width: 110%;
+          max-width: 110%;
+        }
+
+        .video-target-from-image {
+          height: 100%;
+          width: auto;
+          z-index: 0;
+          max-width: none;
         }
       }
+      .professionals-v2-list {
+        max-width: 480px;
+      }
+      .professionals-v2-content {
+        padding-left: 0;
+        line-height: 1.56;
+        z-index: 2;
+        h2 {
+          margin-bottom: 30px;
+        }
+      }
+    }
+  }
+
+  .play-pause-button {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    display: none;
+    z-index: 2;
+
+    @media (min-width: 769px) {
+      right: 0;
+      top: auto;
+      bottom: 20px;
     }
   }
 }
@@ -373,4 +438,58 @@
       pointer-events: all;
     }
   }
+}
+
+.video-target-from-image {
+  display: none;
+}
+
+.play-pause-button {
+  background: 0;
+  border: 0;
+  width: 25px;
+  height: 25px;
+  background: $color-white;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 15px 0 rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+.play-icon:before {
+  content: '';
+  height : 0;
+  width : 0;
+  border-top : 4px solid transparent;
+  border-bottom : 5px solid transparent;
+  display: inline-block;
+  border-left : 9px solid #052845;
+}
+
+.pause-icon:before {
+  content: '';
+  width: 3px;
+  height: 8px;
+  background-color: #052845;
+  display: inline-block;
+  margin-right: 3px;
+}
+
+.pause-icon:after {
+  content: '';
+  width: 3px;
+  height: 8px;
+  background-color: #052845;
+  display: inline-block;
+}
+
+.play-pause-button.playing .play-icon {
+  display: none;
+}
+
+.play-pause-button:not(.playing) .pause-icon {
+  display: none;
 }

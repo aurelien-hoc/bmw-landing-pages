@@ -1,0 +1,25 @@
+/**
+ * Initialize clickable images to autoplay video
+ */
+export function initializeClickableImagesToVideos() {
+
+  const clickImageToVideoElements = document.querySelectorAll('.video-target-from-image')
+
+  if (clickImageToVideoElements) {
+
+    clickImageToVideoElements.forEach(clickImageToVideoElement => {
+
+      let  image = clickImageToVideoElement.previousElementSibling
+      image.addEventListener('click', () => {
+        image.style.display = 'none'
+        clickImageToVideoElement.style.display = 'block'
+
+        if (clickImageToVideoElement.nextElementSibling) {
+          if (clickImageToVideoElement.nextElementSibling.classList.contains('play-pause-button')) {
+            clickImageToVideoElement.nextElementSibling.style.display = 'flex'
+          }
+        }
+      })
+    })
+  }
+}

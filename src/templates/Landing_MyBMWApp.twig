@@ -31,48 +31,75 @@
     {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
     {{ MenuNavSection.render(data) }}
 
-
-
-
     {% set data = {
         'section_id': 'mybmw-app-services',
         'extraClasses': 'nm h2-33 s-padding-50 text-light',
         'title': '',
         'slider_list' : [
             {
-                'title': "Vérrouillez & déverrouillez<br />votre BMW à distance.",
-                'icon': 'app-icon-1',
-                'videoUrl': 'img/mybmwapp/tmp-mobile.png'
+                'title': "Verrouillez & déverrouillez<br />votre BMW à distance.",
+                'icon': 'img/mybmwapp/app-icon-1.png',
+                'videoUrl': 'img/mybmwapp/slide-1.mp4'
             },
             {
-                'title': "2 - Vérrouillez & déverrouillez<br />votre BMW à distance.",
-                'icon': 'lock',
-                'videoUrl': 'img/mybmwapp/tmp-reversemobile.png'
+                'title': "2 - Verrouillez & déverrouillez<br />votre BMW à distance.",
+                'icon': 'img/mybmwapp/app-icon-2.png',
+                'videoUrl': 'img/mybmwapp/slide-1.mp4'
             },
             {
-                'title': "3 - Vérrouillez & déverrouillez<br />votre BMW à distance.",
-                'icon': 'lock',
-                'videoUrl': 'img/mybmwapp/tmp-mobile.png'
+                'title': "3 - Verrouillez & déverrouillez<br />votre BMW à distance.",
+                'icon': 'img/mybmwapp/app-icon-3.png',
+                'videoUrl': 'img/mybmwapp/slide-1.mp4'
             },
         ],
     }%}
     {% import 'partials/SliderWithLinkedVideos.twig' as SliderWithLinkedVideos %}
     {{ SliderWithLinkedVideos.render(data) }}
 
-
     {% set data = {
         'section_id': 'details',
-        'unique_id': 1,
+        'unique_id': 5456,
         'title': 'Restez connecté à votre BMW,',
         'subtitle': 'quand vous voulez, où que vous soyez.',
+        'with_plus_icons': true,
+        'extraClasses': '',
+        'qrcode': 'img/mybmwapp/qr-code-temperature.png',
+        'qrcode_text': 'My BMW App, c’est <strong>tout l’univers de votre BMW</strong>, toujours à portée de main. Pour profiter dès maintenant de tous ses services indispensables, <strong>téléchargez l’application</strong> en scannant le QR code !',
+        'button_text': "Téléchargez l'app",
+        'button_title': "Téléchargez l'app",
+        'button_url': 'https://www.bmw.fr/fr/contact/demande-de-reprise.html',
+        'button_align': 'button-center',
+        'button_style': 'button-blue button-hover-dark-blue',
         'gallery' : [
             [
                 {
+                    'title': 'Planificateur de voyage',
+                    'extraClass' : 'double-width',
                     'img_src': 'img/mybmwapp/group-10-2.png',
                     'img_src_mobile': 'img/mybmwapp/group-10-2-mobile.png',
                     'img_alt': 'Préparez vos déplacement à l\'aide du planificateur de voyage, avec My BMW App.',
-                    'title': 'Planificateur de voyage',
-                    'extraClass' : 'double-width'
+                    'poppin_title': "PILOTEZ LA TEMPÉRATURE DE VOTRE BMW.",
+                    'poppin_text': "La température est tombée ou une grosse vague de chaleur est annoncée. My BMW App vous permet de <strong>gérer à distance la climatisation</strong> de votre voiture afin de vous garantir la température idéale lors de votre prochain trajet . Le confort parfait pour profiter au mieux de votre BMW !",
+                    'poppin_steps': [
+                        {
+                            'text': 'Connectez vous sur l’application',
+                            'img_src': 'img/mybmwapp/test.jpg',
+                            'img_src_mobile': 'img/mybmwapp/test.jpg',
+                            'img_alt': 'Préparez vos déplacement à l\'aide du planificateur de voyage, avec My BMW App.',
+                        },
+                        {
+                            'text': 'Ouvrez l’onglet ….. pour ensuite allez chercher la fonctionnalité «  ……….. »',
+                            'img_src': 'img/mybmwapp/test.jpg',
+                            'img_src_mobile': 'img/mybmwapp/test.jpg',
+                            'img_alt': 'Préparez vos déplacement à l\'aide du planificateur de voyage, avec My BMW App.',
+                        },
+                        {
+                            'text': 'Vous pouvez ajuster la température directement avec le curseur',
+                            'img_src': 'img/mybmwapp/test.jpg',
+                            'img_src_mobile': 'img/mybmwapp/test.jpg',
+                            'img_alt': 'Préparez vos déplacement à l\'aide du planificateur de voyage, avec My BMW App.',
+                        }
+                    ],
                 },
                 {
                     'img_src': 'img/mybmwapp/group-8.png',
@@ -110,32 +137,34 @@
 
     {% set data = {
         'section_id': 'professionnels',
-        'title': 'Avec My BMW App, gardez votre<br />BMW toujours à portée de main',
+        'title': 'AVEC MY BMW APP, GARDEZ VOTRE BMW TOUJOURS À PORTÉE DE MAIN',
         'img_src': 'img/mybmwapp/tmp-bg-blue-section.png',
-        'img_src_mobile': 'img/iX3/iX3-b2b-mobile.jpg',
+        'img_src_mobile': 'img/mybmwapp/tmp-bg-blue-section.png',
         'img_alt': 'Pour les professionnels',
-        'extraClasses': ' blue-bg thin-font mybmwapp-section',
-        'text': "My BMW App vous permet, au quotidien, de profiter à distance de nombreuses fonctionnalités connectées à votre BMW : Verrouillage et déverrouillage à distance, prise de RDV atelier, optimisation des dépenses d’énergie liées à la recharge...<br/>L’application indispensable pour profiter chaque jour, au mieux, de votre BMW !",
+        'click_image_to_video': 'img/mybmwapp/bg-pro.mp4',
+        'extraClasses': 's-pb-60-100 blue-bg thin-font mybmwapp-section keep-title-with-content-on-mobile h2-33',
+        'text': "<div>My BMW App vous permet, au quotidien, de <strong>profiter à distance</strong> de nombreuses fonctionnalités connectées à votre BMW : Verrouillage et déverrouillage à distance, prise de RDV atelier, optimisation des dépenses d’énergie liées à la recharge...<br/><strong>L’application</strong> indispensable pour profiter chaque jour, au mieux, de votre BMW !</div>",
         'list' : [
             {
                 'text': "Vous ne trouvez plus votre voiture ? <strong>Localisez-la !</strong>",
             },
             {
-                'text': 'Une vague de froid ? Pilotez la température à distance !',
+                'text': 'Une vague de froid ? <strong>Pilotez la température</strong> à distance !',
             },
             {
-                'text': "Un trajet important ? Contrôlez le niveau de charge depuis votre appli !",
+                'text': "Un trajet important ? <strong>Contrôlez le niveau de charge</strong> depuis votre appli !",
             },
         ],
         'button_text': 'Télécharger l\'App',
         'button_title': 'Télécharger l\'application MyBMW App',
         'button_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demande-de-contact.html?product=G08&activite=VAE',
+        'button_style': 'button-white-outline',
     }%}
     {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
     {{ ProfessionalsSectionV2.render(data) }}
 
 
-    {% set data = {
+    {# {% set data = {
         'section_id': 'les-garanties',
         'extraClasses': 'nm h2-33 s-padding-50 text-light',
         'title': 'VOS QUESTIONS SUR BMW APP :',
@@ -159,6 +188,6 @@
         ],
     }%}
     {% import 'partials/AccordionFAQSection.twig' as AccordionFAQSection %}
-    {{ AccordionFAQSection.render(data) }}
+    {{ AccordionFAQSection.render(data) }} #}
 
 {% endblock %}

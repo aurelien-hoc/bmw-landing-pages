@@ -9,7 +9,7 @@
                         {% else %}
                             <div class="professionals-v2-image only-mobile">
                         {% endif %}
-                                <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}" loading="lazy">
+                                <img class="img-fluid" src="{{ data.img_src_mobile }}" alt="{{ data.img_alt }}">
                                 {% if data.icon_hover_image %}
                                     {{ data.icon_hover_image }}
                                 {% endif %}
@@ -50,7 +50,14 @@
                 {% else %}
                     <div class="professionals-v2-image only-desktop">
                 {% endif %}
-                        <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" loading="lazy">
+                        <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" style="{% if data.click_image_to_video %}cursor: pointer;{% endif %}">
+                        {% if data.click_image_to_video %}
+                            <video class="video-target-from-image" src="{{ data.click_image_to_video }}" playsinline autoplay loop muted></video>
+                            <button class="play-pause-button playing">
+                                <span class="play-icon"></span>
+                                <span class="pause-icon"></span>
+                            </button>
+                        {% endif %}
                         {% if data.icon_hover_image %}
                             {{ data.icon_hover_image }}
                         {% endif %}

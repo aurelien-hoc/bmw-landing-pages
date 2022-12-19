@@ -8,29 +8,34 @@
             <div class="icon-slider-with-videos">
                 <div class="slider-container">
                     <div class="controls" data-glide-el="controls">
-                        <button class="prev" data-glide-dir="<">Start</button>
-                        <button class="next" data-glide-dir=">">End</button>
+                        <button class="prev" data-glide-dir="<">{% include './InlineSvgs/ChevronLeftIcon.twig' %}</button>
+                        <button class="next" data-glide-dir=">">{% include './InlineSvgs/ChevronRightIcon.twig' %}</button>
                     </div>
 
                     <div class="glide slider-glide">
                         <div class="glide__track" data-glide-el="track">
                             <ul class="glide__slides">
                                 {% for item in data.slider_list %}
-                                <li class="glide__slide {% if loop.first %} active{% endif %}" data-video="{{ item.video }}">
-                                    <div class="application-ust">
-                                        <i class="{{ item.icon | raw }}"></i>
-                                        <h3>{{ item.title | raw }}</h3>
-                                    </div>
-                                </li>
+                                    <li class="glide__slide {% if loop.first %} active{% endif %}" data-video="{{ item.video }}">
+                                        <div class="application-ust">
+                                            <i class="{{ item.icon | raw }}" style="background-image: url('{{ item.icon }}');"></i>
+                                            <h3>{{ item.title | raw }}</h3>
+                                        </div>
+                                    </li>
                                 {% endfor %}
-
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="video-container">
                     {% for item in data.slider_list %}
-                        <img src="{{ item.videoUrl }}" alt="" {% if not loop.first %}class="hide"{% endif %}>
+                        <div class="{% if not loop.first %}hide{% endif %}">
+                            <video src="{{ item.videoUrl }}" playsinline autoplay loop muted></video>
+                            <button class="play-pause-button playing">
+                                <span class="play-icon"></span>
+                                <span class="pause-icon"></span>
+                            </button>
+                        </div>
                     {% endfor %}
                 </div>
             </div>
