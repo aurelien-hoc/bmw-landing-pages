@@ -5,7 +5,7 @@
                 <h1>{{ data.header_title }}</h1>
             </div>
             <div class="bloc-images">
-                <a href="{{ data.image_1_link }}" class="entete-image image1" style="background-image:url({{ data.image_1_bg_img }});" {% if data.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                <a href="{{ data.image_1_link }}" class="entete-image image1 {% if data.image_1_center_bg %}center-position{% endif %}" style="background-image:url({{ data.image_1_bg_img }});" {% if data.external %}target="_blank"{% else %}target="_parent"{% endif %}>
                     <div class="container-icon">
                         <div class="icon-plus">
                             <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
@@ -27,7 +27,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="{{ data.image_2_link }}" class="entete-image image2" style="background-image:url({{ data.image_2_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                <a href="{{ data.image_2_link }}" class="entete-image image2 {% if data.image_2_center_bg %}center-position{% endif %}" style="background-image:url({{ data.image_2_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
                     <div class="container-icon">
                         <div class="icon-plus">
                             <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
@@ -49,7 +49,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="{{ data.image_3_link }}" class="entete-image image3" style="background-image:url({{ data.image_3_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
+                <a href="{{ data.image_3_link }}" class="entete-image image3 {% if data.image_3_center_bg %}center-position{% endif %}" style="background-image:url({{ data.image_3_bg_img }});" {% if data.image_1.external %}target="_blank"{% else %}target="_parent"{% endif %}>
                     <div class="container-icon">
                         <div class="icon-plus">
                             <img src="img/icon-plus-black.svg" height="24px" width="24px" alt="plus" />
