@@ -19,18 +19,16 @@ export function initializeSliderWithLinkedVideosSection() {
                     gap: 0,
                 })
                 glide.on(['mount.after', 'run'], function() {
-                    console.log('load video')
                     const currentIndex = glide.index;
-                    console.log(currentIndex)
-
                     document.querySelectorAll('.video-container > *').forEach(function (elem, index) {
+                        let video = elem.querySelector('video')
                         elem.classList.add('hide');
-                        if (elem.tagName === 'video') {
+                        if (video) {
                             video.pause();
                         }
                         if (currentIndex === index) {
                             elem.classList.remove('hide');
-                            if (elem.tagName === 'video') {
+                            if (video) {
                                 video.currentTime = 0;
                                 video.play();
                             }

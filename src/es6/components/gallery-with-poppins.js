@@ -35,9 +35,18 @@ export function initializeGalleryWithPoppins() {
       })
 
       poppinButtons.forEach(poppinButton => {
-        poppinButton.addEventListener('click', () => {
+        poppinButton.addEventListener('click', (event) => {
           gallery.classList.add('display-popup')
-          document.getElementById(poppinButton.getAttribute('data-target')).classList.add('active')
+          let displayPopup = document.getElementById(poppinButton.getAttribute('data-target'));
+          if (window.matchMedia('(max-width: 768px)').matches) {
+            console.log(event.target.getBoundingClientRect().top)
+            setTimeout(() => {
+              displayPopup.parentNode.style.top = event.target.getBoundingClientRect().top + 'px'
+            }, 20)
+
+          }
+          displayPopup.classList.add('active')
+
         })
       })
 
