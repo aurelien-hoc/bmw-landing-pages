@@ -179,4 +179,23 @@
       }
     }
   }
+
+  &.disable-click-effects {
+    .section-two-columns-and-image-top-columns {
+      .col {
+        &:not(.active) {
+          opacity: 1;
+          cursor: default;
+        }
+      }
+    }
+
+    .image-pin-btn {
+      cursor: default;
+    }
+
+    .pin-transparent-square {
+      cursor: default;
+    }
+  }
 }

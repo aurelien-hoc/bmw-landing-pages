@@ -39,19 +39,19 @@
                 <div class="btn-container">
                     {% if data.button_left_text and data.button_left_title and data.button_left_url %}
                         <div class="button button-right">
-                            <a target="_parent" class="button-block {% if data.button_left_style %} {{ data.button_left_style }}{% else %}button-blue{% endif %}" href="{{ data.button_left_url }}" title="{{ data.button_left_title }}">{{ data.button_left_text }}</a>
+                            <a target="_blank" class="button-block {% if data.button_left_style %} {{ data.button_left_style }}{% else %}button-blue{% endif %}" href="{{ data.button_left_url }}" title="{{ data.button_left_title }}">{{ data.button_left_text }}</a>
                         </div>
                     {% endif %}
                     {% if data.button_right_text and data.button_right_title and data.button_right_url %}
                         <div class="button button-left">
-                            <a target="_parent" class="button-block {% if data.button_right_style %} {{ data.button_right_style }}{% else %}button-black-af{% endif %}" href="{{ data.button_right_url }}" title="{{ data.button_right_title }}">{{ data.button_right_text }}</a>
+                            <a target="_blank" class="button-block {% if data.button_right_style %} {{ data.button_right_style }}{% else %}button-black-af{% endif %}" href="{{ data.button_right_url }}" title="{{ data.button_right_title }}">{{ data.button_right_text }}</a>
                         </div>
                     {% endif %}
                 </div>
             {% else %}
                 {% if data.button_text and data.button_title and data.button_url %}
                     <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
-                        <a target="_parent" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                        <a target="_blank" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                     </div>
                 {% endif %}
             {% endif %}
