@@ -31,7 +31,12 @@
             {{ data.text|raw }}
             {% if data.button_bottom_text and data.button_bottom_title and data.button_bottom_url %}
                 <div class="{% if data.button_bottom_align %}{{ data.button_bottom_align }}{% else %}button-center{% endif %}">
-                    <a target="_parent" class="button-block{% if data.button_bottom_style %} {{ data.button_bottom_style }}{% else %} button-blue{% endif %}" href="{{ data.button_bottom_url }}" title="{{ data.button_bottom_title }}">{{ data.button_bottom_text }}</a>
+                    <a target="_parent" class="button-block {% if data.button_bottom_style %} {{ data.button_bottom_style }}{% else %}button-blue{% endif %}" href="{{ data.button_bottom_url }}" title="{{ data.button_bottom_title }}">{{ data.button_bottom_text }}</a>
+                </div>
+            {% endif %}
+            {% if data.button_link_text and data.button_link_title and data.button_link_url %}
+                <div class="{% if data.button_link_align %}{{ data.button_link_align }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block{% if data.button_link_style %} {{ data.button_link_style }}{% else %} button-blue{% endif %}" href="{{ data.button_link_url }}" title="{{ data.button_link_title }}">{{ data.button_link_text }}</a>
                 </div>
             {% endif %}
         </div>

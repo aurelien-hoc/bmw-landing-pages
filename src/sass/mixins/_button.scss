@@ -110,13 +110,18 @@
 
 @mixin button-with-arrow {
   display: flex;
-  max-width: 345px;
+  width: max-content;
+  max-width: none;
   padding: 13px 0;
   background: transparent;
   font-size: 16px !important;
   color: $color-black !important;
   border: none;
   text-align: left;
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 
   &:focus,
   &:hover {
