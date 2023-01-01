@@ -239,6 +239,34 @@
 
   h2 {
     margin: 0 0 10px;
+
+    .with-small-in-h2 & {
+      text-transform: uppercase;
+
+      small {
+
+        @media (max-width: 768px) {
+          font-size: 60%;
+          font-weight: 700;
+          text-transform: none;
+          display: block;
+
+          &::after {
+            content: ' :';
+            display: inline;
+          }
+        }
+
+        @media (min-width: 769px) {
+          font-size: inherit;
+
+          &::after {
+            content: ',';
+            display: inline;
+          }
+        }
+      }
+    }
   }
 
   h3 {

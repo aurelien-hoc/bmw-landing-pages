@@ -1,5 +1,27 @@
 .section-gallery-with-poppins {
 
+  &.display-popup {
+
+    //@media (max-width: 768px) {
+    //  position: relative;
+    //}
+
+    &::before {
+
+      @media (max-width: 768px) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        content: '';
+        display: block;
+        z-index: 5;
+      }
+    }
+  }
+
   h2 {
     font-size: 28px;
     line-height: 40px;
@@ -35,65 +57,6 @@
 
     @media (max-width: 768px) {
       display: none !important;
-    }
-  }
-
-  .gallery-poppin-container {
-    display: flex;
-    flex-direction: column;
-    row-gap: 27px;
-    position: relative;
-    @media (max-width: 768px) {
-      position: static;
-    }
-  }
-
-  .gallery-poppin-line {
-    display: flex;
-    column-gap: 27px;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-      row-gap: 27px;
-    }
-  }
-
-  .gallery-poppin-block {
-    flex: 33.3334%;
-    position: relative;
-    cursor: pointer;
-    overflow: hidden;
-    border: 0;
-    background: 0;
-    outline: 0;
-    padding: 0;
-    border-radius: 13px;
-
-    img {
-      max-width: 100%;
-      display: block;
-      transform-origin: center;
-      transition: all $duration ease-in-out;
-
-      @media (max-width: 768px) {
-        margin: 0 auto;
-      }
-
-      @media (min-width: 769px) {
-        height: 413px;
-      }
-    }
-
-    &.double-width {
-      flex: calc((100% * 0.666667) + 27px);
-    }
-
-    &:hover,
-    &:focus {
-
-      img {
-        transform: scale(1.06);
-      }
     }
   }
 
@@ -140,6 +103,87 @@
   }
 }
 
+.gallery-poppin-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: 27px;
+  position: relative;
+
+  @media (max-width: 768px) {
+    position: static;
+  }
+}
+
+.gallery-poppin-block {
+  flex: 33.3334%;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border: 0;
+  background: 0;
+  outline: 0;
+  padding: 0;
+  border-radius: 13px;
+
+  img {
+    max-width: 100%;
+    display: block;
+    transform-origin: center;
+    transition: all $duration ease-in-out;
+
+    @media (max-width: 768px) {
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    @media (min-width: 769px) {
+      height: 413px;
+    }
+  }
+
+  &.double-width {
+    flex: calc((100% * 0.666667) + 27px);
+  }
+
+  &:hover,
+  &:focus {
+
+    img {
+
+      @media (min-width: 769px) {
+        transform: scale(1.06);
+      }
+    }
+  }
+}
+
+.gallery-poppin-line {
+  display: flex;
+  column-gap: 27px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    row-gap: 27px;
+  }
+
+  &:nth-child(2) {
+
+    .gallery-poppin-block {
+
+      &:nth-child(2),
+      &:nth-child(3) {
+
+        .section-gallery-with-poppins:not(.see-more) & {
+
+          @media (max-width: 768px) {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
 .gallery-poppin {
   background: #F4F4F6;
   position: absolute;
@@ -148,6 +192,7 @@
   left: 0;
   width: 100%;
   align-items: center;
+  z-index: 6;
 
   @media (max-width: 768px) {
     padding: 80px 20px 0;
@@ -156,6 +201,7 @@
   @media (min-width: 769px) {
     border-radius: 12px;
     height: 100%;
+    top: 0 !important;
   }
 
   .display-popup & {
@@ -235,6 +281,7 @@
 
 .gallery-poppin-poppin-image {
   position: relative;
+  overflow: hidden;
 
   @media (max-width: 768px) {
   }
@@ -245,19 +292,42 @@
   }
 
   img {
+    transition: opacity $duration linear, transform $duration linear;
+    transform: scale(1);
+    transform-origin: center;
+    opacity: 1;
+
+    @media (max-width: 768px) {
+      margin: 0 auto;
+    }
 
     @media (min-width: 769px) {
       position: absolute;
       bottom: 0;
-      left: 0;
-      height: auto;
-      width: 100%;
+      left: 5%;
+      height: 90%;
+      width: auto;
+    }
+  }
+
+  .gallery-poppin-poppin-image-holder:not(.active) img {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+
+  .img-from-top {
+
+    img {
+
+      @media (min-width: 769px) {
+        top: 0;
+        bottom: auto;
+      }
     }
   }
 }
 
 .gallery-poppin-poppin-content {
-
 
   @media (max-width: 768px) {
     margin-bottom: 30px;
@@ -490,6 +560,24 @@
 .gallery-poppin-poppin-image-holder {
 
   &:not(.active) {
-    display: none;
+    visibility: hidden;
+  }
+}
+
+.poppin-carousel-see-more {
+  background: 0;
+  padding: 10px;
+  cursor: pointer;
+  border: 0;
+  margin-top: 20px;
+
+  img {
+    margin-right: 5px;
+    transform-origin: center;
+    transition: all $duration linear;
+
+    .see-more & {
+      transform: rotateX(180deg);
+    }
   }
 }

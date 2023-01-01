@@ -6,32 +6,20 @@
         'extra_class': 'no-border menu-white normal-case text-13',
         'menu_links' : [
             {
-                'text': 'My BMW APP',
+                'text': 'Profitez à 100% de votre BMW',
                 'id_nav': 'my-bmw-app',
             },
             {
-                'text': 'Profitez à 100% de votre BMW.',
-                'id_nav': 'profitez-bmw',
+                'text': 'Restez connecté à votre BMW',
+                'id_nav': 'restez-connecte-a-votre-bmw',
             },
             {
-                'text': 'Pilotez la température',
-                'id_nav': 'lorem',
+                'text': 'Gardez votre BMW à portée de main',
+                'id_nav': 'gardez-votre-bmw-a-portee-de-main',
             },
             {
-                'text': 'Localisez votre voiture',
-                'id_nav': 'lorem2',
-            },
-            {
-                'text': 'Contrôlez le niveau de charge',
-                'id_nav': 'lorem3',
-            },
-            {
-                'text': 'Optimisez les dépenses',
-                'id_nav': 'lorem3',
-            },
-            {
-                'text': 'Gérez l’entretien',
-                'id_nav': 'lorem3',
+                'text': 'Vos questions sur BMW App',
+                'id_nav': "vos-questions-sur-bmw-app",
             },
         ]
     }%}
@@ -40,7 +28,7 @@
     {{ MenuNavSection.render(data) }}
 
     {% set data = {
-        'section_id': 'mybmw-app-services',
+        'section_id': 'mybmw-app',
         'extraClasses': 'nm h2-33 s-padding-50 text-light',
         'title': '',
         'slider_list' : [
@@ -65,7 +53,7 @@
     {{ SliderWithLinkedVideos.render(data) }}
 
     {% set data = {
-        'section_id': 'details',
+        'section_id': 'restez-connecte-a-votre-bmw',
         'unique_id': 5456,
         'title': 'Restez connecté à votre BMW,',
         'subtitle': 'quand vous voulez, où que vous soyez.',
@@ -119,31 +107,28 @@
                     'img_alt': 'Localisez facilement votre BMW, directement depuis My BMW App',
                     'title': 'Localisez votre BMW',
                     'poppin_title': "Localisez votre BMW.",
-                    'poppin_text': "Vous pensiez à autre chose dans le parking de l’aéroport et ne
-                                    parvenez plus à retrouver votre BMW au milieu de la foule de
-                                    voitures garées. Pas de panique, votre application My BMW App
-                                    vous permet de la localiser à distance, de la faire klaxonner ou de
-                                    faire un appel de phare... Pour mieux vous retrouver !",
+                    'poppin_text': "Vous pensiez à autre chose dans le parking de l’aéroport et ne parvenez plus à retrouver votre BMW au milieu de la foule de voitures garées. Pas de panique, votre application My BMW App vous permet de la localiser à distance, de la faire klaxonner ou de faire un appel de phare… Pour mieux vous retrouver !",
                     'poppin_steps': [
-                    {
-                        'text': 'Step1',
-                        'img_src': 'img/mybmwapp/test.jpg',
-                        'img_src_mobile': 'img/mybmwapp/test.jpg',
-                        'img_alt': '',
-                    },
-                    {
-                        'text': 'Step2',
-                        'img_src': 'img/mybmwapp/test.jpg',
-                        'img_src_mobile': 'img/mybmwapp/test.jpg',
-                        'img_alt': '',
-                    },
-                    {
-                        'text': 'Step2',
-                        'img_src': 'img/mybmwapp/test.jpg',
-                        'img_src_mobile': 'img/mybmwapp/test.jpg',
-                        'img_alt': '',
-                    }
-                ],
+                        {
+                            'text': "Connectez vous sur l’application et cliquez sur l’icône <strong>carte</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-2-step-01.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-2-step-01.png',
+                            'img_alt': "Cliquez sur l'icone carte",
+                            'img_from_top': true,
+                        },
+                        {
+                            'text': "Cliquez sur la pastille <strong>voiture</strong> à droite de l’écran.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-2-step-02.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-2-step-02.png',
+                            'img_alt': 'Cliquez sur la pastille voiture',
+                        },
+                        {
+                            'text': "Votre BMW apparait localisée <strong>en temps réel</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-2-step-03.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-2-step-03.png',
+                            'img_alt': 'Temps réel',
+                        },
+                    ],
                 }
             ],
             [
@@ -153,12 +138,15 @@
                     'img_alt': 'Vérifiez le niveau de charge de votre BMW, directement depuis My BMW App',
                     'title': 'Vérifiez le niveau de charge de votre BMW, directement depuis My BMW App',
                     'poppin_title': "Contrôlez le niveau de charge de votre BMW.",
-                    'poppin_text': "Avec My BMW App, contrôlez à distance le niveau de charge de
-                                    votre BMW. Pour cela il vous suffit d’ouvrir l’onglet « véhicule » et
-                                    de voir l’autonomie dont vous disposez pour vos futurs
-                                    déplacements. Et si vous avez besoin de trouver une borne de
-                                    chargement sur votre trajet, My BMW App vous indique la plus
-                                    proche et vous y conduit.",
+                    'poppin_text': "Avec My BMW App, contrôlez à distance le niveau de charge de votre BMW. Pour cela il vous suffit d’ouvrir l’onglet « véhicule » et de voir l’autonomie dont vous disposez pour vos futurs déplacements. Et si vous avez besoin de trouver une borne de chargement sur votre trajet, My BMW App vous indique la plus proche et vous y conduit.",
+                    'poppin_steps': [
+                        {
+                            'text': "Connectez-vous sur l’application, et consultez <strong>le niveau de charge</strong> de votre BMW en temps réel.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-4-step-01.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-4-step-01.png',
+                            'img_alt': "Batterie",
+                        },
+                    ],
                 },
                 {
                     'img_src': 'img/mybmwapp/group-7-copy-2.png',
@@ -166,10 +154,39 @@
                     'img_alt': 'Optimisez vos dépenses d\'énergie liée à la recharge de votre BMW, avec My BMW App',
                     'title': 'Optimisez vos dépenses d\'énergie liée à la recharge de votre BMW, avec My BMW App',
                     'poppin_title': "Optimisez les dépenses d’énergie de votre BMW.",
-                    'poppin_text': "Avec My BMW App, vous avez la possibilité de déterminer vos
-                                    horaires de charge afin de bénéficier des meilleurs prix. Et le
-                                    matin, votre BMW sera toujours prête et chargée, pour vous
-                                    accompagner dans tous vos trajets.",
+                    'poppin_text': "Avec My BMW App, vous avez la possibilité de déterminer vos horaires de charge afin de bénéficier des meilleurs prix. Et le matin, votre BMW sera toujours prête et chargée, pour vous accompagner dans tous vos trajets. ",
+                    'poppin_steps': [
+                        {
+                            'text': "Faites défiler et cliquez sur « <strong>tout voir</strong> » dans l'onglet <strong>ÉLECTROMOBILITÉ</strong>",
+                            'img_src': 'img/mybmwapp/gallery-poppin-3-step-01.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-3-step-01.png',
+                            'img_alt': "Cliquez sur l'icone carte",
+                        },
+                        {
+                            'text': "Cliquez sur « <strong>Plan de Recharge</strong> » dans l’onglet <strong>ÉLECTROMOBILITÉ</strong>",
+                            'img_src': 'img/mybmwapp/gallery-poppin-3-step-02.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-3-step-02.png',
+                            'img_alt': 'Onglet ÉLECTROMOBILITÉ',
+                        },
+                        {
+                            'text': "Cliquez sur <strong>RÉGLAGES RECHARGE ET CLIMATISATION</strong>",
+                            'img_src': 'img/mybmwapp/gallery-poppin-3-step-03.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-3-step-03.png',
+                            'img_alt': 'RÉGLAGES RECHARGE ET CLIMATISATION',
+                        },
+                        {
+                            'text': "Cliquez ensuite sur l’onglet « <strong>modifier</strong> » en haut à droite de l’écran",
+                            'img_src': 'img/mybmwapp/gallery-poppin-3-step-04.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-3-step-04.png',
+                            'img_alt': 'Modifier',
+                        },
+                        {
+                            'text': "Sélectionnez <strong>Recharger immédiatement</strong> et ensuite vous avez accès à la <strong>recharge dans la plage horaire</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-3-step-05.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-3-step-05.png',
+                            'img_alt': 'Recharger immédiatement',
+                        },
+                    ],
                 },
                 {
                     'img_src': 'img/mybmwapp/group-7-copy-4.png',
@@ -177,10 +194,27 @@
                     'img_alt': 'Verrouillez ou déverrouillez votre BMW, directement depuis My BMW APP',
                     'title': 'Verrouillez ou déverrouillez votre BMW, directement depuis My BMW APP',
                     'poppin_title': "Gérez l’entretien de votre BMW.",
-                    'poppin_text': "Une opération de maintenance à planifier ? Recevez vos alertes et
-                                    convenez d’un rendez-vous en concession directement depuis My
-                                    BMW App. Vous n’avez qu’à choisir votre concessionnaire préféré
-                                    et la date qui vous convient.",
+                    'poppin_text': "Une opération de maintenance à planifier ? Recevez vos alertes et convenez d’un rendez-vous en concession directement depuis My BMW App. Vous n’avez qu’à choisir votre concessionnaire préféré et la date qui vous convient. ",
+                    'poppin_steps': [
+                        {
+                            'text': "Connectez vous sur l’application et appuyez sur l'icône <strong>cadenas</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-5-step-01.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-5-step-01.png',
+                            'img_alt': "Onglet ÉLECTROMOBILITÉ",
+                        },
+                        {
+                            'text': "Cliquez sur <strong>VERROUILLER</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-5-step-02.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-5-step-02.png',
+                            'img_alt': 'Cliquez sur la pastille voiture',
+                        },
+                        {
+                            'text': "Votre BMW est désormais vérrouillée, pour la déverouiller cliquez sur l’icône du <strong>cadenas ouvert</strong>.",
+                            'img_src': 'img/mybmwapp/gallery-poppin-5-step-03.png',
+                            'img_src_mobile': 'img/mybmwapp/gallery-poppin-5-step-03.png',
+                            'img_alt': 'Temps réel',
+                        },
+                    ],
                 },
             ]
         ]
@@ -191,14 +225,14 @@
 
 
     {% set data = {
-        'section_id': 'professionnels',
-        'title': 'AVEC MY BMW APP, GARDEZ VOTRE BMW TOUJOURS À PORTÉE DE MAIN',
+        'section_id': 'gardez-votre-bmw-a-portee-de-main',
+        'title': '<small>Avec my BMW App</small> gardez votre bmw toujours à portée de main',
         'img_src': 'img/mybmwapp/tmp-bg-blue-section.png',
         'img_src_mobile': 'img/mybmwapp/tmp-bg-blue-section.png',
         'img_alt': 'Pour les professionnels',
         'click_image_to_video': 'img/mybmwapp/bg-pro.mp4',
         'always_visible_video': true,
-        'extraClasses': 's-pb-60-100 blue-bg thin-font mybmwapp-section keep-title-with-content-on-mobile h2-33',
+        'extraClasses': 's-pb-60-100 blue-bg thin-font mybmwapp-section keep-title-with-content-on-mobile h2-33 with-small-in-h2',
         'text': "<div>My BMW App vous permet, au quotidien, de <strong>profiter à distance</strong> de nombreuses fonctionnalités connectées à votre BMW : Verrouillage et déverrouillage à distance, prise de RDV atelier, optimisation des dépenses d’énergie liées à la recharge...<br /><strong>L’application indispensable</strong> pour profiter chaque jour, au mieux, de votre BMW !</div>",
         'list' : [
             {
@@ -213,10 +247,13 @@
         ],
         'button_text': 'Télécharger l\'App',
         'button_title': 'Télécharger l\'application MyBMW App',
-        'button_url': 'https://www.bmw.fr/fr/contact/toute-la-gamme/demande-de-contact.html?product=G08&activite=VAE',
+        'button_url': 'http://b.mw/mybmwapp',
         'button_style': 'button-white-outline',
     }%}
     {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
     {{ ProfessionalsSectionV2.render(data) }}
+
+
+    <div id="vos-questions-sur-bmw-app"></div>
 
 {% endblock %}

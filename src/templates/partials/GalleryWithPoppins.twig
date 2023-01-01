@@ -30,7 +30,7 @@
                                 <div class="gallery-poppin-poppin-image">
 
                                     {% for step in block.poppin_steps %}
-                                        <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="gallery-poppin-poppin-image-holder{% if loop.first %} active{% endif %}">
+                                        <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="gallery-poppin-poppin-image-holder{% if loop.first %} active{% endif %}{% if step.img_from_top %} img-from-top{% endif %}">
                                             <img src="{{ step.img_src }}" alt="{{ step.img_alt }}" class="img-fluid only-desktop"/>
                                             <img src="{{ step.img_src_mobile }}" alt="{{ step.img_alt }}" class="img-fluid only-mobile"/>
                                         </div>
@@ -66,6 +66,9 @@
                         {% endfor %}
                     {% endfor %}
                 </div>
+            </div>
+            <div class="button-center only-mobile">
+                <button class="poppin-carousel-see-more" data-switch-text="Voir moins"><img src="img/caret-down.svg" alt=""><span class="text">Voir plus</span></button>
             </div>
         {% endif %}
     </div>

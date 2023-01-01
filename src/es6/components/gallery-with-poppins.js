@@ -11,9 +11,18 @@ export function initializeGalleryWithPoppins() {
   if (galleries.length > 0) {
     galleries.forEach(gallery => {
 
-      let poppinButtons = gallery.querySelectorAll('.gallery-poppin-block'),
+      let poppin = gallery.querySelector('.gallery-poppin'),
+          poppinButtons = gallery.querySelectorAll('.gallery-poppin-block'),
           poppinCloseBtn = gallery.querySelector('.gallery-poppin-close'),
-          poppinBlocks = gallery.querySelectorAll('.gallery-poppin-poppin-block ')
+          poppinBlocks = gallery.querySelectorAll('.gallery-poppin-poppin-block '),
+          seeMoreBtn = gallery.querySelector('.poppin-carousel-see-more')
+
+      seeMoreBtn.addEventListener('click', () => {
+        let text = seeMoreBtn.getAttribute('data-switch-text')
+        seeMoreBtn.setAttribute('data-switch-text', seeMoreBtn.querySelector('.text').textContent)
+        seeMoreBtn.querySelector('.text').innerHTML = text
+        gallery.classList.toggle('see-more')
+      })
 
       poppinBlocks.forEach(poppinBlock => {
         let stepButtons = poppinBlock.querySelectorAll('ol li'),
@@ -37,15 +46,24 @@ export function initializeGalleryWithPoppins() {
       poppinButtons.forEach(poppinButton => {
         poppinButton.addEventListener('click', (event) => {
           gallery.classList.add('display-popup')
-          let displayPopup = document.getElementById(poppinButton.getAttribute('data-target'));
+          let poppinBlock = document.getElementById(poppinButton.getAttribute('data-target')),
+              stepButtons = poppinBlock.querySelectorAll('ol li'),
+              stepImages = poppinBlock.querySelectorAll('.gallery-poppin-poppin-image-holder')
+          stepButtons.forEach(stepButton => {
+            stepButton.classList.remove('active')
+          })
+          stepImages.forEach(stepImage => {
+            stepImage.classList.remove('active')
+          })
+          stepButtons[0].classList.add('active')
+          stepImages[0].classList.add('active')
           if (window.matchMedia('(max-width: 768px)').matches) {
-            console.log(event.target.getBoundingClientRect().top)
+            // console.log(event.target.getBoundingClientRect().top)
             setTimeout(() => {
-              displayPopup.parentNode.style.top = event.target.getBoundingClientRect().top + 'px'
+              poppin.style.top = event.target.getBoundingClientRect().top + 'px'
             }, 20)
-
           }
-          displayPopup.classList.add('active')
+          poppinBlock.classList.add('active')
 
         })
       })
