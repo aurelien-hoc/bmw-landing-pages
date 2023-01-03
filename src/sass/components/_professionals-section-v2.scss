@@ -77,6 +77,14 @@
     }
   }
 
+  &.mybmwapp-section {
+    .professionals-v2-list {
+      @media (max-width: 768px) {
+        max-width: 80%;
+      }
+    }
+  }
+
   .button-center {
     margin-top: 35px;
   }
@@ -466,7 +474,18 @@
       pointer-events: all;
     }
   }
+
+  .mybmwapp-section & {
+    h2 {
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    small {
+      margin-bottom: 6px;
+    }
+      }
 }
+
 
 .video-target-from-image {
   display: none;
