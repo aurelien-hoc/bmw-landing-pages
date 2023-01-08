@@ -528,7 +528,7 @@
 
   @media (min-width: 769px) {
     width: 130px;
-    padding: 20px;
+    padding: 15px;
   }
 
   img {
@@ -576,6 +576,8 @@
   cursor: pointer;
   border: 0;
   margin-top: 20px;
+  font-weight: 700;
+  outline: 0;
 
   img {
     margin-right: 5px;

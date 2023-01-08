@@ -50,13 +50,18 @@
                 {% else %}
                     <div class="professionals-v2-image only-desktop">
                 {% endif %}
+                        {% if not data.always_visible_gif %}
                         <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}" style="{% if data.click_image_to_video %}cursor: pointer;{% endif %}">
+                        {% endif %}
                         {% if data.click_image_to_video %}
                             <video class="video-target-from-image{% if data.always_visible_video %} show-video-on-load{% endif %}" src="{{ data.click_image_to_video }}" playsinline autoplay loop muted></video>
                             <button class="play-pause-button playing">
                                 <span class="play-icon"></span>
                                 <span class="pause-icon"></span>
                             </button>
+                        {% endif %}
+                        {% if data.always_visible_gif %}
+                            <img class="gif-bg img-fluid" src="{{ data.gif_src }}" alt="">
                         {% endif %}
                         {% if data.icon_hover_image %}
                             {{ data.icon_hover_image }}

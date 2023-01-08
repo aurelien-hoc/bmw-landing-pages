@@ -1,5 +1,6 @@
 // import {inIframe, iFrameIsLoaded} from './utilities'
 // const throttle = require('lodash/throttle')
+import {inIframe} from './utilities'
 
 /**
  * Initialize focus on scroll sections
@@ -22,6 +23,20 @@ export function initializeGalleryWithPoppins() {
         seeMoreBtn.setAttribute('data-switch-text', seeMoreBtn.querySelector('.text').textContent)
         seeMoreBtn.querySelector('.text').innerHTML = text
         gallery.classList.toggle('see-more')
+        if (!gallery.classList.contains('see-more')) {
+          let scrollTarget = seeMoreBtn,
+              offset = inIframe() ? iframeOffsetTop : 0,
+              scrollDistance = scrollTarget.offsetTop + offset - (inIframe ? window.parent.innerHeight * 0.90 : window.clientHeight * 0.90)
+
+          console.log(inIframe ? window.parent.innerHeight * 0.90 : window.clientHeight)
+          inIframe() ? window.parent.scrollTo({
+            top: scrollDistance,
+            behavior: 'smooth'
+          }) : window.scrollTo({
+            top: scrollDistance,
+            behavior: 'smooth'
+          })
+        }
       })
 
       poppinBlocks.forEach(poppinBlock => {

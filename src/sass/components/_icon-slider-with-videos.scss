@@ -10,7 +10,7 @@
   }
 
   .slider-glide {
-    background: #f5f5f6;
+    //background: #f5f5f6;
     height: 100%;
 
     .glide__track,
@@ -25,6 +25,10 @@
     min-width: 0;
     background: #f5f5f6;
     position: relative;
+
+    @media (min-width: 769px) {
+      border-radius: 14px 0 0 14px;
+    }
 
     @media (max-width: 768px) {
       order: 5;
@@ -132,6 +136,11 @@
     justify-content: center;
     position: relative;
     overflow: hidden;
+
+    @media (min-width: 769px) {
+      border-radius: 0 14px 14px 0;
+    }
+
     @media (max-width: 768px) {
       width: auto;
       margin: 0 -20px;
