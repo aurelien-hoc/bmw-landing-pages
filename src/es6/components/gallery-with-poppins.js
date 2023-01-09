@@ -60,6 +60,10 @@ export function initializeGalleryWithPoppins() {
 
       poppinButtons.forEach(poppinButton => {
         poppinButton.addEventListener('click', (event) => {
+          // close active popin
+          if(document.querySelector('.gallery-poppin-poppin-block.active')) {
+            document.querySelector('.gallery-poppin-poppin-block.active').classList.remove('active')
+          }
           gallery.classList.add('display-popup')
           let poppinBlock = document.getElementById(poppinButton.getAttribute('data-target')),
               stepButtons = poppinBlock.querySelectorAll('ol li'),
@@ -75,7 +79,14 @@ export function initializeGalleryWithPoppins() {
           if (window.matchMedia('(max-width: 768px)').matches) {
             // console.log(event.target.getBoundingClientRect().top)
             setTimeout(() => {
-              poppin.style.top = event.target.getBoundingClientRect().top + 'px'
+              let poppinPositionTop = inIframe() ? event.target.getBoundingClientRect().top : event.target.offsetTop,
+                  scrollDistance = poppinPositionTop
+              poppin.style.top = poppinPositionTop + 'px'
+              if ('parentIFrame' in window) {
+                parentIFrame.scrollTo(0, scrollDistance)
+              } else {
+                window.scrollTo(0, scrollDistance)
+              }
             }, 20)
           }
           poppinBlock.classList.add('active')
