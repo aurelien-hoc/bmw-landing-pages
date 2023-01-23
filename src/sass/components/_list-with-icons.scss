@@ -194,3 +194,18 @@
 
   }
 }
+
+.increase-number-size {
+  .steps li::before {
+    width: 62px;
+    height: 62px;
+    line-height: 40px;
+    font-size: 21px;
+  }
+
+  @media (min-width: 769px) {
+    .steps li::before {
+      top: -17px;
+    }
+  }
+}
