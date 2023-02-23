@@ -51,7 +51,7 @@
         'button_title': '',
         'image_width_desktop': '50%',
         'image_margin_desktop': '3%',
-        'text': '<p>Afin de bien préparer la suite à donner à votre contrat, BMW Financial Services vous adresse un courrier 9 mois avant son terme. Vous y retrouverez toutes informations essentielles sur votre contrat ainsi que les différentes possibilités qui se présentent à vous :</p>',
+        'text': '<p>Afin de bien préparer la suite à donner à votre contrat, BMW Financial Services vous adresse un courrier 6 mois avant son terme. Vous y retrouverez toutes informations essentielles sur votre contrat ainsi que les différentes possibilités qui se présentent à vous :</p>',
         'list' : [
             {
                 'text': "Renouveler votre contrat pour une nouvelle BMW",
@@ -61,7 +61,7 @@
             },
         ],
         'text2' : '<p>Quelle que soit votre décision, communiquez-la à BMW au plus tard 4 semaines avant la date de fin de votre contrat :<br>
-        — Dans votre <strong>espace client MyBMW Financial Services</strong> : <a href="https://www.bmw.fr/myfi" traget="_blank">www.bmw.fr/myfi</a><br>
+        — Dans votre <strong>espace client MyBMW Financial Services</strong> : <a href="https://www.bmw.fr/myfi" target="_blank">www.bmw.fr/myfi</a><br>
         — Au centre d’interaction client <strong>par téléphone</strong> au <a href="tel:0969 322 039">0969 322 039</a> (appel non surtaxé) ou par <strong>e-mail</strong> : <a href="mailto:contact.finance@bmw.fr" traget="_blank">contact.finance@bmw.fr</a></p>'
     }%}
     {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
@@ -69,33 +69,33 @@
 
     {% set data = {
         'section_id': 'points-restitution-bmw',
-        'extraClasses': 'section-light-blue text-white h2-33',
+        'extraClasses': 'section-light-blue text-white h2-33 disable-click-effects',
         'title': "RESTITUEZ VOTRE BMW EN TOUTE SIMPLICITÉ.",
         'text': "<p>Que vous ayez décidé de renouveler votre contrat avec une nouvelle BMW ou de vous libérer de tout engagement en restituant votre BMW actuelle, voici les étapes à suivre pour restituer votre voiture en toute sérénité.</p>",
         'columns' : [
             {
                 'img_src': 'img/LOA/img-mobile-restitution-1.png',
-                'img_alt': 'Pré-expertise gratuite et optionnelle.',
-                'title': 'Pré-expertise gratuite et optionnelle.',
+                'img_alt': 'Pré-inspection gratuite et optionnelle.',
+                'title': 'Pré-inspection gratuite et optionnelle.',
                 'text': 'Si vous le souhaitez, <strong>prenez contact avec votre concessionnaire</strong> BMW quelques semaines avant la fin de votre contrat afin de bien anticiper votre restitution. Il procédera avec vous à une pré-inspection pour évaluer les éventuelles réparations à effectuer avant la restitution finale.',
             },
             {
                 'img_src': 'img/LOA/img-mobile-restitution-2.png',
                 'img_alt': 'Rendez-vous de restitution.',
                 'title': 'Rendez-vous de restitution.',
-                'text': 'Environ 3 semaines avant la fin de votre contrat, vous êtes contacté par le service mandaté par BMW pour organiser votre restitution <strong>chez le concessionnaire BMW de votre choix.</strong> Vous convenez ensemble d’un rendez-vous <strong>selon vos disponibilités</strong>. Celui-ci vous sera confirmé par e-mail et rappelé par SMS.',
+                'text': 'Environ 3 semaines avant la fin de votre contrat, vous serez contacté par le service mandaté par BMW pour organiser votre restitution <strong>chez le concessionnaire BMW de votre choix</strong>. Vous conviendrez ensemble d’un rendez-vous <strong>selon vos disponibilités.</strong> Celui-ci vous sera confirmé par e-mail et rappelé par SMS.',
             },
             {
                 'img_src': 'img/LOA/img-mobile-restitution-3.png',
                 'img_alt': 'Restitution.',
                 'title': 'Restitution.',
-                'text': 'Le jour de la restitution, un inspecteur procède avec vous à l’examen précis de votre BMW. Tous les dommages ainsi que le <strong>kilométrage du véhicule</strong> sont notifiés dans le procès-verbal de <strong>restitution</strong>. Seuls les dommages excédants l’usure normale de votre BMW et le surkilométrage sont facturés.',
+                'text': 'Le jour de la restitution, un inspecteur procèdera avec vous à l’évaluation précise de votre BMW. Seuls les dommages excédants l’usure normale de votre BMW et le surkilométrage sont facturés.',
             },
             {
                 'img_src': 'img/LOA/img-mobile-restitution-4.png',
                 'img_alt': 'Procès-verbal de restitution.',
                 'title': 'Procès-verbal de restitution.',
-                'text': 'En signant le procès-verbal de restitution, vous acceptez et validez l’expertise de l’inspecteur. <strong>Aucune surprise</strong> : vous prenez immédiatement connaissance du montant à régler au titre des dommages constatés donnant lieu à une facturation. La facture vous est adressée quelques jours après la restitution.',
+                'text': "En signant le procès-verbal de restitution, vous accepterez et validerez l’inspection de l’inspecteur. Un courrier d'information vous parviendra avec le détail de la facturation des éventuels frais de restitution. Les échéances de maintenance seront contrôlées à la restitution, tout retard et/ou non-respect pourront être facturés.",
             },
         ],
         'pin_transparent_square': true,
@@ -122,11 +122,11 @@
         ],
         'button_text': 'Téléchargez le guide de restitution',
         'button_title': 'Téléchargez le guide de restitution',
-        'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf.asset.1671009964326.pdf',
+        'button_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf',
         'two_button': false,
         'button_left_text': 'Téléchargez le guide de restitution',
         'button_left_title': 'Téléchargez le guide de restitution',
-        'button_left_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf.asset.1671009964326.pdf',
+        'button_left_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/BMW-Guide-de-restitution.pdf',
         'button_right_text': 'Voir la vidéo',
         'button_right_title': 'Voir la vidéo',
         'button_right_url': '#',
@@ -137,21 +137,21 @@
     {% set data = {
         'section_id': '',
         'extraClasses': 'nm h2-33 text-light s-padding-50 section-gray-light-2',
-        'title': 'Lors de la restitution, votre BMW sera examinée par un inspecteur. Restez serein en anticipant votre rendez-vous. Pour cela, vérifiez que votre BMW soit :',
+        'title': 'À la restitution, votre BMW devra répondre aux critères suivants :',
         'title_with_icon': true,
         'with_check_icons': true,
         'steps_left' : [
             {
                 'title': "",
-                'text': "Être en parfait état de fonctionnement.",
+                'text': "En parfait état de fonctionnement.",
             },
             {
                 'title': "",
-                'text': "Être révisée selon les recommandations de BMW.",
+                'text': "Révisée selon les intervalles de maintenance recommandées par BMW.",
             },
             {
                 'title': "",
-                'text': "Être nettoyée intérieurement et extérieurement.",
+                'text': "Nettoyée intérieurement et extérieurement.",
             },
         ],
         'steps_right' : [
@@ -161,7 +161,7 @@
             },
             {
                 'title': "",
-                'text': "Être restituée avec 4 pneus été ou 4 saisons.",
+                'text': "Restituée avec 4 pneus été ou 4 saisons.",
             },
             {
                 'title': "",
@@ -180,7 +180,7 @@
         'title': 'RENOUVELEZ VOTRE CONTRAT ET PRENEZ LE VOLANT D’UNE NOUVELLE BMW.',
         'img_src': 'img/LLD/renouvllement-contrat-LLD.png',
         'img_alt': 'bmw-plaisir-conduite',
-        'text': "Vous avez décidé de poursuivre l'aventure BMW tout en bénéficiant des avantages de la Location Longue Durée ? Contactez votre concessionnaire BMW quelques semaines avant la fin de votre contrat afin de lui faire part de votre décision. Votre conseiller vous présentera les nouveaux modèles de la gamme BMW, les véhicules neufs et d'occasion en stock en concession, et vous proposera une offre sur mesure adaptée à vos besoins.",
+        'text': "Vous souhaitez poursuivre l’aventure BMW et reprendre un nouveau <br>véhicule ? Contactez votre concessionnaire BMW quelques semaines avant la fin de votre contrat afin de lui faire part de votre décision. Votre conseiller vous présentera les nouveaux modèles de la gamme BMW, les véhicules neufs et d'occasion en stock en concession, et vous proposera une offre sur mesure adaptée à vos besoins.",
     }%}
     {% import 'partials/TextAndImage.twig' as TextAndImage %}
     {{ TextAndImage.render(data) }}

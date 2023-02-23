@@ -39,6 +39,11 @@
                     <a target="_parent" class="button-block{% if data.button_link_style %} {{ data.button_link_style }}{% else %} button-blue{% endif %}" href="{{ data.button_link_url }}" title="{{ data.button_link_title }}">{{ data.button_link_text }}</a>
                 </div>
             {% endif %}
+            {% if data.button_link_text_2 and data.button_link_title_2 and data.button_link_url_2 %}
+                <div class="{% if data.button_link_align_2 %}{{ data.button_link_align_2 }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block{% if data.button_link_style_2 %} {{ data.button_link_style_2 }}{% else %} button-blue{% endif %}" href="{{ data.button_link_url_2 }}" title="{{ data.button_link_title_2 }}">{{ data.button_link_text_2 }}</a>
+                </div>
+            {% endif %}
         </div>
     </div>
 </section>
