@@ -77,6 +77,14 @@
     }
   }
 
+  &.mybmwapp-section {
+    .professionals-v2-list {
+      @media (max-width: 768px) {
+        max-width: 80%;
+      }
+    }
+  }
+
   .button-center {
     margin-top: 35px;
   }
@@ -88,6 +96,122 @@
         font-weight: normal;
         text-decoration: underline;
       }
+    }
+  }
+
+
+  &.thin-font {
+    font-weight: 100;
+    h2, p {
+      font-weight: 100;
+    }
+
+  }
+
+  &.blue-bg {
+    background: #002B4A;
+    color: #FFF;
+
+    .professionals-v2-content {
+      @media (min-width: 769px) {
+        padding: 52px 80px;
+      }
+    }
+
+    .professionals-v2-image-mobile {
+      margin: 0;
+    }
+
+    .professionals-v2-image-mobile-content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .professionals-v2-list {
+      @media (max-width: 768px) {
+        margin-bottom: 0;
+      }
+    }
+
+    ul {
+      margin-top: 36px;
+    }
+    li {
+      svg {
+        background: #FFF;
+        border-radius: 50%;
+        display: block;
+        width: 16px;
+        height: 16px;
+        padding: 2px;
+        path {
+          stroke: #052845;
+        }
+      }
+      p {
+        color: #FFF;
+      }
+    }
+  }
+
+  &.mybmwapp-section {
+    @media (max-width: 768px) {
+      .professionals-v2-image.only-desktop {
+        display: block;
+        img {
+          width: 100%;
+          max-width: 500px;
+          margin: 0 auto;
+        }
+      }
+      .professionals-v2-image.only-mobile {
+        display: none;
+      }
+    }
+    @media (min-width: 769px) {
+      .professionals-v2-image {
+        min-height: 420px;
+        video,
+        img {
+          position: absolute;
+          bottom: 0;
+          right: 0;
+          width: 110%;
+          max-width: 110%;
+        }
+
+        .video-target-from-image {
+          height: 100%;
+          width: auto;
+          z-index: 0;
+          max-width: none;
+        }
+      }
+      .professionals-v2-list {
+        max-width: 480px;
+      }
+      .professionals-v2-content {
+        padding-left: 0;
+        line-height: 1.56;
+        z-index: 2;
+        h2 {
+          margin-bottom: 30px;
+        }
+      }
+    }
+  }
+
+  .play-pause-button {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    display: none;
+    z-index: 2;
+
+    @media (min-width: 769px) {
+      right: 0;
+      top: auto;
+      bottom: 20px;
     }
   }
 }
@@ -123,6 +247,38 @@
 
   h2 {
     margin: 0 0 10px;
+
+    .with-small-in-h2 & {
+      text-transform: uppercase;
+
+      @media (max-width: 768px) {
+        padding-top: 10px;
+      }
+
+      small {
+
+        @media (max-width: 768px) {
+          font-size: 60%;
+          font-weight: 700;
+          text-transform: none;
+          display: block;
+
+          &::after {
+            content: ' :';
+            display: inline;
+          }
+        }
+
+        @media (min-width: 769px) {
+          font-size: inherit;
+
+          &::after {
+            content: ',';
+            display: inline;
+          }
+        }
+      }
+    }
   }
 
   h3 {
@@ -257,6 +413,14 @@
       opacity: 0.58;
     }
   }
+
+  .gif-bg {
+
+    @media (min-width: 769px) {
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 }
 
 .professionals-v2-image,
@@ -322,4 +486,70 @@
       pointer-events: all;
     }
   }
+
+  .mybmwapp-section & {
+    h2 {
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    small {
+      margin-bottom: 6px;
+    }
+      }
+}
+
+
+.video-target-from-image {
+  display: none;
+  max-width: 100%;
+}
+
+.play-pause-button {
+  background: 0;
+  border: 0;
+  width: 25px;
+  height: 25px;
+  background: $color-white;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 15px 0 rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+.play-icon:before {
+  content: '';
+  height : 0;
+  width : 0;
+  border-top : 4px solid transparent;
+  border-bottom : 5px solid transparent;
+  display: inline-block;
+  border-left : 9px solid #052845;
+}
+
+.pause-icon:before {
+  content: '';
+  width: 3px;
+  height: 8px;
+  background-color: #052845;
+  display: inline-block;
+  margin-right: 3px;
+}
+
+.pause-icon:after {
+  content: '';
+  width: 3px;
+  height: 8px;
+  background-color: #052845;
+  display: inline-block;
+}
+
+.play-pause-button.playing .play-icon {
+  display: none;
+}
+
+.play-pause-button:not(.playing) .pause-icon {
+  display: none;
 }

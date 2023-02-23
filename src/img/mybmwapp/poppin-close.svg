@@ -1,0 +1,17 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter x="-22.9%" y="-22.9%" width="145.8%" height="145.8%" filterUnits="objectBoundingBox" id="cjngs3yx6a">
+            <feOffset dy="2" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.150513549 0" in="shadowBlurOuter1" result="shadowMatrixOuter1"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <g filter="url(#cjngs3yx6a)" transform="rotate(45 9.236 67.178)" fill="none" fill-rule="evenodd">
+        <path d="M26.207 52.414c14.474 0 26.207-11.733 26.207-26.207S40.681 0 26.207 0 0 11.733 0 26.207s11.733 26.207 26.207 26.207z" fill="#FFF"/>
+        <path d="M27.084 11.696c.232.232.363.548.363.876v12.396h12.395a1.24 1.24 0 0 1 0 2.479H27.447v12.395a1.24 1.24 0 1 1-2.48 0V27.447H12.573a1.24 1.24 0 1 1 0-2.48h12.396V12.573a1.24 1.24 0 0 1 1.239-1.24c.329 0 .644.131.877.364z" fill="#000"/>
+    </g>
+</svg>

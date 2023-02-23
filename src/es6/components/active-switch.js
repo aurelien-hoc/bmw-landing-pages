@@ -1,7 +1,7 @@
 /**
  * Initialize simple active switches
  */
-export function initializeactiveSwitches() {
+export function initializeActiveSwitches() {
 
   const activeSwitches = document.querySelectorAll('.active-switch')
 

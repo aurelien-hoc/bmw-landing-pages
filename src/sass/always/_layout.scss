@@ -160,6 +160,14 @@ section {
   }
 }
 
+.s-pb-60-100 {
+  margin-bottom: 60px;
+
+  @media (min-width: 769px) {
+    margin-bottom: 100px;
+  }
+}
+
 .text-light {
   font-weight: 300;
 }

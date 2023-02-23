@@ -1,0 +1,46 @@
+{% macro render(data) %}
+<section {% if data.section_id %}id="{{ data.section_id }}"{% endif %} class="section-icon-slider-videos{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.custom_icon %} custom-icon{% endif %}">
+    <div class="container">
+        {% if data.title %}
+            <h2>{{ data.title }}</h2>
+        {% endif %}
+        {% if data.slider_list %}
+            <div class="icon-slider-with-videos">
+                <div class="slider-container">
+                    <div class="controls" data-glide-el="controls">
+                        <button class="prev" data-glide-dir="<">{% include './InlineSvgs/ChevronLeftIcon.twig' %}</button>
+                        <button class="next" data-glide-dir=">">{% include './InlineSvgs/ChevronRightIcon.twig' %}</button>
+                    </div>
+
+                    <div class="glide slider-glide">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides">
+                                {% for item in data.slider_list %}
+                                    <li class="glide__slide {% if loop.first %} active{% endif %}" data-video="{{ item.video }}">
+                                        <div class="application-ust">
+                                            <i class="{{ item.icon | raw }}" style="background-image: url('{{ item.icon }}');"></i>
+                                            <h3>{{ item.title | raw }}</h3>
+                                        </div>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-container">
+                    {% for item in data.slider_list %}
+                        <div class="{% if not loop.first %}hide{% endif %}">
+                            <video src="{{ item.videoUrl }}" playsinline autoplay loop muted></video>
+                            <button class="play-pause-button playing">
+                                <span class="play-icon"></span>
+                                <span class="pause-icon"></span>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endmacro %}
