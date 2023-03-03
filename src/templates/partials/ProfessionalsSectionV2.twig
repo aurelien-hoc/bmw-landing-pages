@@ -38,6 +38,11 @@
                             </li>
                         {% endfor %}
                     </ul>
+                    {% if data.button_between_text and data.button_between_title and data.button_between_url %}
+                        <div class="{% if data.button_between_align %}{{ data.button_between_align }}{% else %}button-center{% endif %} button-between">
+                            <a target="_parent" class="button-block{% if data.button_between_style %} {{ data.button_between_style }}{% else %} button-blue{% endif %}" href="{{ data.button_between_url }}" title="{{ data.button_between_title }}">{{ data.button_between_text }}</a>
+                        </div>
+                    {% endif %}
                     {{ data.text2|raw }}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
