@@ -97,7 +97,7 @@
       flex-shrink:1;
       width: 100%;
       text-align: center;
-      padding-top: 25px;
+      padding-top: 17px;
 
       h3 {
         font-size: 23px;
@@ -114,6 +114,19 @@
 
       p {
         font-size:16px;
+      }
+    }
+  }
+
+  &.smaller-icon {
+    .list-with-icons-icon {
+      width: 46px !important;
+      height: 46px !important;
+      margin: 0 auto !important;
+      .img {
+        width: 36px !important;
+        height: 36px !important;
+        display: block;
       }
     }
   }
@@ -182,7 +195,7 @@
     margin: 0;
 
     @media (max-width: 768px) {
-      margin: 25px 0 0 0;
+      margin: 10px 0 0 0;
     }
   }
 }
