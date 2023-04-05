@@ -532,3 +532,15 @@
     opacity: 1;
   }
 }
+
+.table-three-col {
+  .table-slidable-col {
+    width: 25%;
+  }
+
+  .table-slidable-desktop-titles {
+    .table-slidable-col:first-child {
+      width: 20% !important;
+    }
+  }
+}

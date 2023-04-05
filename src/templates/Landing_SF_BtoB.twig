@@ -1,0 +1,264 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+
+    {% set IconLeft %}
+        {% include './partials/InlineSvgs/PrevIcon.twig' %}
+    {% endset %}
+    {% set IconRight %}
+        {% include './partials/InlineSvgs/NextIcon.twig' %}
+    {% endset %}
+    {% set ValidIcon %}
+        {% include './partials/InlineSvgs/ValidIcon.twig' %}
+    {% endset %}
+    {% set InvalidIcon %}
+        {% include './partials/InlineSvgs/InvalidIcon.twig' %}
+    {% endset %}
+    {% set QuestionIcon %}
+        {% include './partials/InlineSvgs/QuestionIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'table-three-col',
+        'custom_arrow_left': IconLeft,
+        'custom_arrow_right': IconRight,
+        'bottom_legal_marks': [
+            {
+                'text': "*Des frais peuvent être ajoutés sur cette opération",
+            },
+        ],
+        'column_slides' : [
+            {
+                'questions': [
+                    {
+                        'question': "Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Apport",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                            },
+                            {
+                                'title': "Entretien",
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                            },
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "LOA",
+                'slide_color': '#68a7ff',
+                'questions': [
+                    {
+                        'question': "Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Apport",
+                                'data': "0 à 25%",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "Possible",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Possible",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "Inclus *",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            },
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "LLD",
+                'slide_color': '#1C69D4',
+                'questions': [
+                    {
+                        'question': "Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Apport",
+                                'data': "0 à 25%",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "Obligatoire",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "Impossible",
+                                'icon': InvalidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "Inclus",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Possible *",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "Possible *",
+                                'icon': ValidIcon,
+                            },
+                        ]
+                    }
+                ]
+            },
+            {
+                'top_label': "CRÉDIT",
+                'slide_color': '#023579',
+                'questions': [
+                    {
+                        'question': "Dois-je ajouter un apport ?",
+                        'elements': [
+                            {
+                                'title': "Apport",
+                                'data': "Libre",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quelles options s’offrent à<br> moi en fin de contrat ?",
+                        'elements': [
+                            {
+                                'title': "Restitution du véhicule",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            },
+                            {
+                                'title': "Rachat du véhicule",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Quels services sont inclus<br> dans mon contrat ?",
+                        'elements': [
+                            {
+                                'title': "Extension de garantie",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Entretien",
+                                'data': "En option",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                    {
+                        'question': "Puis-je réajuster les modalités<br> de mon contrat en cours ?",
+                        'elements': [
+                            {
+                                'title': "Ajuster la durée contrat",
+                                'data': "Possible *",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'title': "Ajuster le kilométrage",
+                                'data': "N/A",
+                                'icon': QuestionIcon,
+                            },
+                        ]
+                    }
+                ]
+            },
+        ],
+    }%}
+    {% import 'partials/TableSlidable.twig' as TableSlidable %}
+    {{ TableSlidable.render(data) }}
+{% endblock %}
