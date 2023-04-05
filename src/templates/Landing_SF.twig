@@ -299,8 +299,8 @@
                             },
                             {
                                 'title': "Rachat du véhicule",
-                                'data': "Oui",
-                                'icon': ValidIcon,
+                                'data': "N/A",
+                                'icon': QuestionIcon,
                             }
                         ]
                     },
@@ -416,6 +416,24 @@
     }%}
     {% import 'partials/TableSlidable.twig' as TableSlidable %}
     {{ TableSlidable.render(data) }}
+
+    {% set VideoPlayIcon %}
+        {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'video-bmw-LOA',
+        'extraClasses': 's-padding-bottom-50 h2-33 h3-24',
+        'title': 'Tout savoir sur la LOA, la LLD et le crédit<br> en moins de 2 minutes',
+        'clickable_image': true,
+        'icon_hover_image': VideoPlayIcon,
+        'img_src': 'img/sf/SF-visuel-vidéo-YT.png',
+        'img_alt': 'Tout savoir sur la LOA, la LLD et le crédit en moins de 2 minutes.',
+        'clickable_image_link_target': '_blank',
+        'clickable_image_link_url': 'https://youtu.be/uqW-0joM1x8',
+
+    }%}
+    {% import 'partials/EmbedVideoSection.twig' as EmbedVideoSection %}
+    {{ EmbedVideoSection.render(data) }}
 
     {% set ListBlueCheckIcon %}
         {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}

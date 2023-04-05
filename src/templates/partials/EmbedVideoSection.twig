@@ -1,0 +1,25 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-video{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %}>
+    <div class="container">
+        <h2>{{ data.title }} <span>{{ data.subtitle }}</span></h2>
+        {% if data.video_embed_url %}
+        <iframe width="{{ data.iframe_width }}"
+                height="{{ data.iframe_height }}"
+                src="{{ data.video_embed_url }}"
+                title="{{ data.video_embed_title }}"
+                frameborder="0"
+                allow="{{ data.video_embed_allow_option }}"
+                allowfullscreen>
+        </iframe>
+        {% endif %}
+        {% if data.clickable_image %}
+        <a class="professionals-v2-image" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
+            <img class="img-fluid" src="{{ data.img_src }}" alt="{{ data.img_alt }}">
+            {% if data.icon_hover_image %}
+                {{ data.icon_hover_image }}
+            {% endif %}
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
