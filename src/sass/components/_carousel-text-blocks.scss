@@ -1,0 +1,295 @@
+$carouselTextBlocksAnimation : 0.7s;
+
+.carousel-text-blocks-section {
+
+}
+
+.carousel-text-blocks {
+
+  @media (max-width: 768px) {
+  }
+
+  @media (min-width: 769px) {
+    cursor: inherit;
+  }
+
+  .carousel-text-blocks-glide {
+
+    @media (max-width: 768px) {
+      margin: 0 -20px;
+      padding-left: 40px;
+      //padding-right: 20px;
+    }
+  }
+
+  .glide__slides {
+
+    @media (min-width: 769px) {
+      gap: 32px;
+    }
+  }
+
+  .glide__slide {
+
+    @media (min-width: 769px) {
+      width: 33.33334% !important;
+      user-select: initial;
+    }
+  }
+
+  .glide__track {
+
+    @media (min-width: 769px) {
+    }
+  }
+
+  .glide__slides,
+  .glide__track {
+
+    @media (min-width: 769px) {
+      transform: none !important;
+      width: 100% !important;
+    }
+
+    @media (max-width: 768px) {
+      overflow: visible;
+    }
+  }
+
+  .glide__bullets {
+    align-items: center;
+    justify-content: center;
+    height: 14px;
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 20px;
+
+    @media (min-width: 769px) {
+      display: none;
+    }
+  }
+
+  .glide__bullet {
+    box-shadow: none;
+    border-color: #a1a1a1;
+    background-color: #a1a1a1;
+    height: 10px;
+    width: 10px;
+    margin-top: 0;
+    margin-bottom: 0;
+
+    &--active {
+      border-color: $color-blue;
+      background-color: $color-blue;
+      height: 14px;
+      width: 14px;
+    }
+  }
+}
+
+.carousel-text-blocks-item {
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 769px) {
+    width: 100%;
+    flex-shrink: 1;
+    min-height: 100%;
+    height: auto;
+  }
+
+  h3,
+  p,
+  a {
+
+    @media (max-width: 768px) {
+      color: $color-white;
+      flex-shrink: 0;
+    }
+  }
+
+  h3 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+
+    @media (min-width: 769px) {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      color: $color-white;
+    }
+
+    @media (max-width: 768px) {
+      margin: 300px auto 10px;
+      transition: all $carouselTextBlocksAnimation ease;
+    }
+  }
+
+  h4 {
+    margin: 0 0 15px;
+
+    @media (min-width: 769px) {
+    }
+
+    @media (max-width: 768px) {
+    }
+  }
+
+  p {
+    font-weight: 300;
+    line-height: 1.44;
+    margin: 0 0 30px;
+
+    @media (min-width: 769px) {
+      flex-grow: 1;
+    }
+
+    @media (max-width: 768px) {
+      margin: 0;
+    }
+  }
+
+  a {
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: auto;
+
+    @media (min-width: 769px) {
+      color: $color-black;
+    }
+
+    @media (max-width: 768px) {
+      margin: auto 0 30px;
+    }
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+
+    svg {
+      width: 8px;
+      height: 12px;
+      margin: 0 5px 0 0;
+    }
+
+    polyline {
+      stroke: $color-white;
+
+      @media (min-width: 769px) {
+        stroke: $color-blue;
+      }
+    }
+  }
+
+  small {
+    display: block;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+  }
+
+  a,
+  p {
+
+    @media (min-width: 769px) {
+      height: auto !important;
+    }
+
+    @media (max-width: 768px) {
+      transition: height $carouselTextBlocksAnimation ease, opacity $carouselTextBlocksAnimation ease;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+  }
+
+  &.glide__slide--active {
+
+    h3 {
+
+      @media (max-width: 768px) {
+        margin: 30px auto 30px;
+      }
+    }
+
+    a,
+    p {
+
+      @media (max-width: 768px) {
+        opacity: 1;
+        height: auto;
+      }
+    }
+  }
+}
+
+.carousel-text-blocks-image {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+
+  @media (min-width: 769px) {
+    margin: 0 0 15px;
+  }
+
+  @media (max-width: 768px) {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    padding: 0 15px;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: darken;
+
+    @media (min-width: 769px) {
+      //opacity: 0.89;
+      //background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, #000 100%);
+    }
+
+    @media (max-width: 768px) {
+      opacity: 0;
+      z-index: -1;
+      transition: all $carouselTextBlocksAnimation ease;
+      background-image: linear-gradient(219deg, rgba(15, 14, 14, 0.45) 97%, rgba(36, 36, 36, 0.96) 2%);
+      backdrop-filter: blur(2px);
+    }
+  }
+
+  .glide__slide--active & {
+
+    @media (max-width: 768px) {
+    }
+
+    &::before {
+
+      @media (max-width: 768px) {
+        opacity: 1;
+      }
+    }
+  }
+
+  img {
+
+    @media (max-width: 768px) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      object-fit: cover;
+    }
+  }
+}

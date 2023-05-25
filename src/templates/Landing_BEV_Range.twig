@@ -1,0 +1,290 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'extra_class': 'no-border menu-white normal-case text-13',
+        'menu_links' : [
+            {
+                'text': 'Découvrez les véhicules électriques',
+                'id_nav': 'decouvrez-les-vehicules-electriques',
+            },
+            {
+                'text': 'L’offre IONITY',
+                'id_nav': 'l-offre-ionity',
+            },
+            {
+                'text': 'L’électromobilité par BMW',
+                'id_nav': 'l-electromobilite-par-bmw',
+            },
+            {
+                'text': 'My BMW App',
+                'id_nav': "my-bmw-app",
+            },
+        ]
+    }%}
+    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
+    {{ MenuNavSection.render(data) }}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'decouvrez-les-vehicules-electriques',
+        'uid': '91654',
+        'list_custom_icon': ListBlueCheckIcon,
+        'title': "CHOISISSEZ VOTRE BMW 100% ÉLECTRIQUE.",
+        'nav_title': "Découvrez les autres modèles.",
+        'opt_1': "À PARTIR DE :",
+        'opt_2': "RECHARGE IONITY ILLIMITÉE :",
+        'opt_3': "AUTONOMIE (WLTP):",
+        'opt_4': "RECHARGE RAPIDE :",
+        'cars' : [
+            {
+                'model_name': 'BMW iX1',
+                'img_alt': 'BMW iX1',
+                'opt_1': "<b>490€</b>/Mois<sup>(1)</sup> FINITION xLINE",
+                'opt_2': "<b>1 an offert</b>",
+                'opt_3': "<b>439</b> Kilomètres",
+                'opt_4': "<b>08</b> Min pour 100Km",
+                'button_1_style': "button-block button-blue",
+                'button_1_text': "Je découvre",
+                'button_1_title': "Je découvre",
+                'button_1_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/iX1/2022/bmw-ix1-highlights-new.html',
+                'button_2_style': "button-block button-gray",
+                'button_2_text': "Je demande une offre",
+                'button_2_title': "Je demande une offre",
+                'button_2_url': 'https://www.bmw.fr/forms/contact/demander-une-offre.html?modelRange=U11E',
+                'img_full': 'img/bev-range/iX1.png',
+                'img_thumb': 'img/bev-range/iX1-thumb.png',
+            },
+            {
+                'model_name': 'BMW iX3',
+                'img_alt': 'BMW iX3',
+                'opt_1': "<b>590€</b>/Mois<sup>(2)</sup> FINITION INSPIRING",
+                'opt_2': "<b>1 an offert</b>",
+                'opt_3': "<b>461</b> Kilomètres",
+                'opt_4': "<b>07</b> Min pour 100Km",
+                'button_1_style': "button-block button-blue",
+                'button_1_text': "Je découvre",
+                'button_1_title': "Je découvre",
+                'button_1_url': 'https://www.bmw.fr/fr/tous-les-modeles/x-series/iX3/2021/bmw-ix3-apercu.html',
+                'button_2_style': "button-block button-gray",
+                'button_2_text': "Je demande une offre",
+                'button_2_title': "Je demande une offre",
+                'button_2_url': 'https://www.bmw.fr/forms/contact/demander-une-offre.html?modelRange=G08',
+                'img_full': 'img/bev-range/iX3.png',
+                'img_thumb': 'img/bev-range/iX3-thumb.png',
+            },
+            {
+                'model_name': 'BMW i4',
+                'img_alt': 'BMW i4',
+                'opt_1': "<b>590€</b>/Mois<sup>(3)</sup> eDrive35 M Sport",
+                'opt_2': "<b>1 an offert</b>",
+                'opt_3': "<b>589</b> Kilomètres",
+                'opt_4': "<b>04</b> Min pour 100Km",
+                'button_1_style': "button-block button-blue",
+                'button_1_text': "Je découvre",
+                'button_1_title': "Je découvre",
+                'button_1_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/i4/2021/bmw-i4-apercu.html',
+                'button_2_style': "button-block button-gray",
+                'button_2_text': "Je demande une offre",
+                'button_2_title': "Je demande une offre",
+                'button_2_url': 'https://www.bmw.fr/forms/contact/demander-une-offre.html?modelRange=G26E',
+                'img_full': 'img/bev-range/i4.png',
+                'img_thumb': 'img/bev-range/i4-thumb.png',
+            },
+			{
+                'model_name': 'BMW iX',
+                'img_alt': 'BMW iX',
+                'opt_1': "<b>890€</b>/Mois<sup>(4)</sup>",
+                'opt_2': "<b>1 an offert</b>",
+                'opt_3': "<b>630</b> Kilomètres",
+                'opt_4': "<b>08</b> Min pour 100Km",
+                'button_1_style': "button-block button-blue",
+                'button_1_text': "Je découvre",
+                'button_1_title': "Je découvre",
+                'button_1_url': 'https://www.bmw.fr/fr/tous-les-modeles/bmw-i/bmw-ix/2021/bmw-ix.html',
+                'button_2_style': "button-block button-gray",
+                'button_2_text': "Je demande une offre",
+                'button_2_title': "Je demande une offre",
+                'button_2_url': 'https://www.bmw.fr/forms/contact/demander-une-offre.html?modelRange=I20',
+                'img_full': 'img/bev-range/iX.png',
+                'img_thumb': 'img/bev-range/iX-thumb.png',
+            },
+        ]
+    }%}
+    {% import 'partials/CarouselCars.twig' as CarouselCars %}
+    {{ CarouselCars.render(data) }}
+
+    {% set ListBlueCheckIcon %}
+        {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': 'l-offre-ionity',
+        'uid': '0165418',
+        'list_custom_icon': ListBlueCheckIcon,
+        'title': "SIMPLIFIEZ VOTRE RECHARGE.",
+        'text': "Avec <strong>BMW Charging</strong>, rechargez votre BMW électrique partout, selon vos besoins. En <strong>ville</strong>, sur <strong>autoroute</strong> ou à la <strong>maison</strong>, vous profitez de la solution de recharge la mieux adaptée. Vous accédez également à un <strong>réseau de recharge</strong> en constante expansion, y compris aux stations de recharge rapide du réseau <strong>IONITY</strong> pour une expérience de recharge haute performance.",
+        'img_src': 'img/bev-range/bitmap-copy@2x.jpg',
+        'img_src_mobile': 'img/bev-range/bitmap-copy-8@2x.jpg',
+        'img_alt': "############################",
+        'tag_img': "img/bev-range/icon-gas-white.svg",
+        'tag_text': "IONITY ILLIMITÉE<br>PENDANT 1 AN",
+        'button_text': "Je découvre BMW Charging",
+        'button_title': "Je découvre BMW Charging",
+        'button_url': '#############################',
+        'offer_title' : "Offre Active",
+        'offer_price' : "Gratuit",
+        'offer_price_subline' : "<strong>Pendant 1 an</strong> puis 4.99€<small>/mois</small> <small> (sans engagement)</small>",
+        'offer_list' : [
+            {
+                'text': "Bénéficiez de tarifs <strong>fixes</strong> et <strong>attractifs</strong> avec votre offre BMW Charging",
+            },
+            {
+                'text': "Rechargez-vous <strong>facilement</strong> lors de vos déplacements <strong>à l’étranger</strong>",
+            },
+            {
+                'text': "L’accès au <strong>réseau IONITY</strong> est inclus dans votre offre <strong>BMW Charging</strong>",
+            },
+
+        ]
+    }%}
+    {% import 'partials/RechargeSectionV5.twig' as RechargeSectionV5 %}
+    {{ RechargeSectionV5.render(data) }}
+
+
+    {% set data = {
+        'section_id': 'l-electromobilite-par-bmw',
+        'extraClasses': '',
+        'title': 'MA MOBILITÉ ÉLECTRIQUE AVEC BMW.',
+        'blocks' : [
+            {
+                'title': 'Voyagez en 100% électrique ',
+                'text' : "Découvrez la liberté de voyager sans limites grâce aux BMW 100% électriques et à leur autonomie généreuse. Profitez d'une distance parcourue adaptée à tous vos trajets et savourez pleinement le plaisir de conduire BMW.",
+                'cta_text': "En savoir plus sur l’autonomie",
+                'cta_title': "En savoir plus sur l’autonomie",
+                'cta_url': "https://www.bmw.fr/fr/topics/univers/electromobility/l-autonomie.html",
+                'img_src_mobile': 'img/bev-range/cover-hub-elec-copy-3@2x.jpg',
+                'img_src_desktop': 'img/bev-range/bitmap@2x.jpg',
+                'img_alt': '###############',
+                'title_over_image': "<small>BMW PRÉSENTE</small> L'AUTONOMIE",
+            },
+            {
+                'title': 'Rechargez-vous facilement où que vous soyez.',
+                'text' : "Profitez de nos solutions de recharge pratiques et rechargez votre BMW 100% électrique à domicile, en ville ou sur autoroute. Simplifiez vos voyages grâce au planificateur d'itinéraires électriques BMW et localisez aisément des bornes de recharge à proximité grâce à l'application My BMW App. Rien de plus simple pour rester chargé et prêt à prendre la route.",
+                'cta_text': "En savoir plus sur la recharge",
+                'cta_title': "En savoir plus sur la recharge",
+                'cta_url': "https://www.bmw.fr/fr/topics/univers/electromobility/la-recharge.html",
+                'img_src_mobile': 'img/bev-range/bitmap-copy-6@2x.jpg',
+                'img_src_desktop': 'img/bev-range/bitmap@2xfs.jpg',
+                'img_alt': '###############',
+                'title_over_image': "<small>BMW PRÉSENTE</small> LA RECHARGE",
+            },
+            {
+                'title': 'Financez votre BMW 100% électrique.',
+                'text' : "Trouvez la solution de financement qui correspond parfaitement à votre situation pour l'achat de votre BMW 100% électrique. Découvrez nos différentes options : LOA (Location avec Option d'Achat), LLD (Location Longue Durée) ou crédit. Profitez d'une flexibilité totale pour concrétiser votre projet en toute sérénité.",
+                'cta_text': "En savoir plus sur le financement",
+                'cta_title': "En savoir plus sur le financement",
+                'cta_url': "https://www.bmw.fr/fr/topics/univers/electromobility/les-aides-gouvernementales.html",
+                'img_src_mobile': 'img/bev-range/cover-hub-elec-copy-2@2x.jpg',
+                'img_src_desktop': 'img/bev-range/cover-hub-elec@2x.jpg',
+                'img_alt': '###############',
+                'title_over_image': "<small>BMW PRÉSENTE</small> LES SOLUTIONS DE FINANCEMENT",
+            },
+        ]
+    }%}
+    {% import 'partials/CarouselTextBlocks.twig' as CarouselTextBlocks %}
+    {{ CarouselTextBlocks.render(data) }}
+
+
+
+    {% set data = {
+        'section_id': 'my-bmw-app',
+        'title': '<small>Avec My BMW App</small> gardez votre bmw toujours à portée de main',
+        'img_src': 'img/mybmwapp/tmp-bg-blue-section.png',
+        'img_src_mobile': 'img/mybmwapp/tmp-bg-blue-section.png',
+        'img_alt': 'Pour les professionnels',
+        'always_visible_gif': true,
+        'gif_src': 'img/mybmwapp/bg-pro.gif',
+        'extraClasses': 'nm s-pb-60-100 blue-bg blue-bg-darker thin-font mybmwapp-section keep-title-with-content-on-mobile h2-33 with-small-in-h2 full-width-list',
+        'list' : [
+            {
+                'text': "Contrôlez le niveau de charge de votre BMW. ",
+            },
+            {
+                'text': 'Planifiez vos trajets avec les recharges sur votre itinéraire.',
+            },
+            {
+                'text': "Pré-climatisez l'habitacle de votre BMW à distance. ",
+            },
+        ],
+        'button_text': 'Téléchargez l\'App',
+        'button_title': 'Téléchargez l\'application My BMW App',
+        'button_url': 'http://b.mw/mybmwapp',
+        'button_style': 'button-white-outline',
+    }%}
+    {# Backup : options pour afficher une vidéo avec bouton play/pause à la place du gif
+
+        'click_image_to_video': 'img/mybmwapp/bg-pro.mp4',
+        'always_visible_video': true,
+    #}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+
+    {% set data = {
+        'type': 'gray-bg',
+        'energy_diagnostics': [
+            {
+                'title': 'BMW i4',
+                'src': 'img/bev-range/0-diagnostic.png',
+                'alt': 'Diagnostique énergie xDrive40',
+            },
+            {
+                'title': 'BMW iX',
+                'src': 'img/bev-range/0-diagnostic.png',
+                'alt': 'Diagnostique énergie xDrive50'
+            },
+            {
+                'title': 'BMW iX1',
+                'src': 'img/bev-range/0-diagnostic.png',
+                'alt': 'Diagnostique énergie BMW iX1'
+            },
+            {
+                'title': 'BMW iX3',
+                'src': 'img/bev-range/0-diagnostic.png',
+                'alt': 'Diagnostique énergie BMW iX3'
+            }
+        ],
+        'html': "BMW iX1 xDrive30 xLine Pack Premium inclus. LLD 36 MOIS 30 000 KM. A partir de 490 €/mois (1).<br>
+        Sans apport. Extension de garantie incluse.<br><br>
+        (1) Exemple pour une BMW iX1 xDrive30 xLine Pack Premium inclus. 36 loyers linéaires : 490 €/mois. Location Longue Durée sur 36 mois et pour 30000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX1 xDrive30 xLine Pack Premium inclus dans les concessions participantes avant le 30/06/2023 sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 18.8 kWh/100km. Autonomie en cycle mixte : 456 km ; autonomie en ville : 567 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW iX1 XDRIVE30 M SPORT avec options. 36 loyers linéaires : 695 € / mois. Consommation d'énergie électrique : 18.8 kWh/100km. Autonomie en cycle mixte : 456 km ; autonomie en ville : 567 km.<br><br>
+        BMW iX3 Inspiring. LLD 36 mois 30 000 km. A partir de 590 €/mois (2).<br>
+        Sans apport. Extension de garantie incluse.<br><br>
+        (2) Exemple pour une BMW iX3 Inspiring. 36 loyers linéaires : 590 €/mois.
+Location Longue Durée sur 36 mois et pour 30000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX3 Inspiring dans les concessions participantes avant le 30/06/2023 sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 18.5 kWh/100km. Autonomie en cycle mixte : 461 km ; autonomie en ville : 574 km.Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW iX3 Inspiring avec options. 36 loyers linéaires : 615 € / mois. Consommation d'énergie électrique : 18.5 kWh/100km. Autonomie en cycle mixte : 461 km ; autonomie en ville : 574 km<br><br>
+        BMW i4 eDrive35 M Sport. LLD 36 mois 30 000 km. A partir de 590 €/MOIS (3).<br>
+        Sans apport. Extension de garantie incluse.<br><br>
+        (3) Exemple pour une BMW i4 eDrive35 M Sport. 36 loyers linéaires : 590 €/mois.<br>
+        Location Longue Durée sur 36 mois et pour 30000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i4 eDrive35 M Sport dans les concessions participantes avant le 30/06/2023 sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 16.5 kWh/100km. Autonomie en cycle mixte : 577 km ; autonomie en ville : 677 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW i4 eDrive40 avec options. 36 loyers linéaires : 930 € / mois. Consommation d'énergie électrique : 16.5 kWh/100km. Autonomie en cycle mixte : 577 km ; autonomie en ville : 677 km.<br><br>
+        BMW iX xDRIVE40 PACK SPORT INCLUS. LLD 36 MOIS 30 000 KM. A PARTIR DE 890 €/MOIS (1).<br>
+        SANS APPORT. EXTENSION DE GARANTIE INCLUSE.<br><br>
+        (4) Exemple pour une BMW iX xDrive40 Pack Sport inclus. 36 loyers linéaires : 890 €/mois.
+        Location Longue Durée sur 36 mois et pour 30000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX xDrive40 Pack Sport inclus dans les concessions participantes avant le 30/06/2023 sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 19.4 kWh/100km. Autonomie en cycle mixte : 425 km ; autonomie en ville : 492 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée<br><br>
+        Modèle Présenté : BMW iX xDrive40 avec options à 1055 €/mois sans apport. LLD 36 mois. 30 000<br><br>
+        *Recharge illimitée sur le réseau Ionity, exclusivement en France, pour une durée de 12 mois sauf en cas d’augmentation du tarif « Ionity Plus ». **Offre de BMW France, SA au capital de 2 805 000 € - RCS Versailles 722 000 965, valable pour toute commande d’une BMW 100% électrique neuve, hors Taxis et Loueur courte durée, auprès d’un Concessionnaire participant du réseau BMW en France, du 01/01/2023 au 31/12/2023**, sous réserve de création d’un compte BMW Charging par le client dans les 30 jours suivant la livraison du véhicule. La présente offre sera active à compter de la création du compte BMW Charging. L’offre est réservée à la recharge exclusive du véhicule BMW dont le n° de châssis aura été renseigné lors de la création du compte et pour un usage raisonnable dudit véhicule. La carte BMW Charging est personnelle et ne peut pas être prêtée à un tiers, ni faire l’objet d’un usage commercial. Le bénéfice de l’offre n’est pas cessible ; il reste attaché au compte BMW Charging créé par le client. BMW France se réserve le droit de procéder à tout contrôle afin de vérifier qu’aucune utilisation frauduleuse de la carte BMW Charging n’ait été opérée par le client. En cas d’une telle constatation, BMW France mettra un terme au bénéfice de l’offre.<br>
+        ** En cas d’augmentation du prix du kWh du tarif « Ionity Plus », communiqué sur le site bmw.charging.fr, de plus de 40% par rapport au tarif en vigueur au 31 décembre 2022 et liée uniquement à une hausse du coût de l’énergie, l’Offre de BMW France ne sera plus valable pour toute nouvelle commande d’une BMW 100% électrique neuve à compter de la date d’entrée en vigueur du nouveau tarif « Ionity Plus ».<br><br>
+
+        <b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+        Pensez à covoiturer. <br>
+        Au quotidien, prenez les transports en commun.<br>
+        #SeDéplacerMoinsPolluer</b><br><br>",
+    }%}
+    {% import 'partials/LegalNoticesSection.twig' as LegalNoticesSection %}
+    {{ LegalNoticesSection.render(data) }}
+
+{% endblock %}
