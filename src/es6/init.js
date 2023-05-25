@@ -27,6 +27,8 @@ import {initializeSliderWithLinkedVideosSection} from './components/slider-with-
 import {initializeGalleryWithPoppins} from './components/gallery-with-poppins'
 import {initializeClickableImagesToVideos} from './components/click-image-to-video'
 import {initializePlayPauseButtons} from './components/play-pause-videos-button'
+import {initializeCarouselTextBlocks} from './components/carousel-text-blocks'
+import {initializeCarouselCars} from './components/carousel-cars'
 // import {initializeAnimatedTexts} from './components/animated-text'
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -60,6 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeGalleryWithPoppins()
   initializeClickableImagesToVideos()
   initializePlayPauseButtons()
+  initializeCarouselTextBlocks()
+  initializeCarouselCars()
 
   if (document.querySelector('.cloudimage-360')) {
     window.CI360.init();

@@ -77,6 +77,14 @@
     }
   }
 
+  &.full-width-list {
+
+    .professionals-v2-list {
+      max-width: 100% !important;
+      margin: 0 0 20px;
+    }
+  }
+
   &.mybmwapp-section {
     .professionals-v2-list {
       @media (max-width: 768px) {
@@ -156,6 +164,10 @@
         color: #FFF;
       }
     }
+  }
+
+  &.blue-bg-darker {
+    background: #052845;
   }
 
   &.mybmwapp-section {
