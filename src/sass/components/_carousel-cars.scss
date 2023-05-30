@@ -318,6 +318,11 @@
   @media (max-width: 768px) {
   }
 
+  span {
+    pointer-events: none;
+    display: block;
+  }
+
   button {
     padding: 0;
     border: 0;
