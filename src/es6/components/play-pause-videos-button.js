@@ -7,7 +7,7 @@ export function initializePlayPauseButtons() {
   if (playPauseButtons) {
     playPauseButtons.forEach(playPauseButton => {
       const video = playPauseButton.previousElementSibling
-      console.log(video)
+      // console.log(video)
 
       playPauseButton.addEventListener('click', () => {
 

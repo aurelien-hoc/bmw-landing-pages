@@ -28,7 +28,7 @@ export function initializeGalleryWithPoppins() {
               offset = inIframe() ? iframeOffsetTop : 0,
               scrollDistance = scrollTarget.offsetTop + offset - (inIframe ? window.parent.innerHeight * 0.90 : window.clientHeight * 0.90)
 
-          console.log(inIframe ? window.parent.innerHeight * 0.90 : window.clientHeight)
+          // console.log(inIframe ? window.parent.innerHeight * 0.90 : window.clientHeight)
           inIframe() ? window.parent.scrollTo({
             top: scrollDistance,
             behavior: 'smooth'
