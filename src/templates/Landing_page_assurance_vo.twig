@@ -1,0 +1,211 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+    {% set IconLeft %}
+        {% include './partials/InlineSvgs/PrevIcon.twig' %}
+    {% endset %}
+    {% set IconRight %}
+        {% include './partials/InlineSvgs/NextIcon.twig' %}
+    {% endset %}
+    {% set ValidIcon %}
+        {% include './partials/InlineSvgs/ValidIcon.twig' %}
+    {% endset %}
+    {% set InvalidIcon %}
+        {% include './partials/InlineSvgs/InvalidIcon.twig' %}
+    {% endset %}
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'h2-33 s-padding-50 section-gray-lg-2 margin-bottom-none',
+        'title': 'NOS ASSURANCES ET GARANTIES<br/> DANS LE CADRE D\'UN FINANCEMENT.',
+        'custom_arrow_left': IconLeft,
+        'custom_arrow_right': IconRight,
+        'btn-hide': true,
+        'bottom_legal_marks': [
+            {
+                'text': "* BPS (BMW Premium Selection) — GVA (Garantie Valeur d’Achat) – GPF (Garantie Perte Financière) – PF (protection Perte Financière)",
+            },
+        ],
+        'column_slides' : [
+            {
+                'columns': [
+                    {
+                        'lines': [
+                            {
+                                'title': "Location avec Option d’Achat (LOA)",
+                            },
+                            {
+                                'title': "Crédit",
+                            },
+                            {
+                                'title': "Crédit Ballon",
+                            },
+                        ]
+                    },
+                ]
+            },
+            {
+                'top_label': "Extension de garantie",
+                'top_label_link': "#",
+                'top_label_link_title': "BPS",
+                'columns': [
+                    {
+                        'lines': [
+                            {
+                                'slide_color': '#68A7FF',
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#023579',
+                                'center_element': true,
+                                'title': "Crédit",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#0095AA',
+                                'center_element': true,
+                                'title': "Crédit Ballon",
+                                'data': "",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                ]
+            },
+            {
+                'top_label': "Assurance Auto",
+                'top_label_link': "#",
+                'top_label_link_title': "BMW ASSURANCE",
+                'columns': [
+                    {
+                        'lines': [
+                            {
+                                'slide_color': '#68A7FF',
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#023579',
+                                'center_element': true,
+                                'title': "Crédit",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#0095AA',
+                                'center_element': true,
+                                'title': "Crédit Ballon",
+                                'data': "",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                ]
+            },
+            {
+                'top_label': "Protection Personnelle",
+                'top_label_link': "#",
+                'top_label_link_title': "DI+",
+                'columns': [
+                    {
+                        'lines': [
+                            {
+                                'slide_color': '#68A7FF',
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#023579',
+                                'center_element': true,
+                                'title': "Crédit",
+                                'data': "",
+                                'icon': ValidIcon,
+                            },
+                            {
+                                'slide_color': '#0095AA',
+                                'center_element': true,
+                                'title': "Crédit Ballon",
+                                'data': "",
+                                'icon': ValidIcon,
+                            }
+                        ]
+                    },
+                ]
+            },
+            {
+                'top_label': "Protections Financières",
+                'top_label_links': [
+                    {
+                        'link': '#PROTECTION_FINANCIÈRES',
+                        'title': "GVA",
+                    },
+                    {
+                        'link': '#PROTECTION_FINANCIÈRES',
+                        'title': "GPF",
+                    }
+                ],
+                'columns': [
+                    {
+                        'lines': [
+                            {
+                                'center_element': true,
+                                'title': "Location avec Option d’Achat (LOA)",
+                                'data': "",
+                                'icons': [
+                                    {
+                                        'slide_color': '#68A7FF',
+                                        'icon': ValidIcon,
+                                    },
+                                    {
+                                        'slide_color': '#68A7FF',
+                                        'icon': ValidIcon,
+                                    }
+                                ],
+                            },
+                        {
+                            'center_element': true,
+                            'title': "Crédit",
+                            'data': "",
+                            'icons': [
+                                {
+                                    'slide_color': '#023579',
+                                    'icon': ValidIcon,
+                                },
+                                {
+                                    'slide_color': '#023579',
+                                    'icon': ValidIcon,
+                                }
+                            ],
+                        },
+                        {
+                            'center_element': true,
+                            'title': "Crédit Ballon",
+                            'data': "",
+                            'icons': [
+                                {
+                                    'slide_color': '#0095AA',
+                                    'icon': ValidIcon,
+                                },
+                                {
+                                    'slide_color': '#0095AA',
+                                    'icon': ValidIcon,
+                                }
+                            ],
+                        },
+                        ]
+                    },
+                ]
+            },
+        ],
+    }%}
+    {% import 'partials/SimpleTableSlidable.twig' as SimpleTableSlidable %}
+    {{ SimpleTableSlidable.render(data) }}
+
+{% endblock %}
