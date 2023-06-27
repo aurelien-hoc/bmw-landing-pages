@@ -421,6 +421,10 @@
     width: 28%;
     padding-left: 0;
   }
+
+  .table-slidable-section.table-slidable-3-columns & {
+      width: 25%;
+  }
 }
 
 .table-slidable-question {
