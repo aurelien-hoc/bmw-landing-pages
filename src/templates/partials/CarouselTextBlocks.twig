@@ -1,0 +1,43 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-carousel-text-blocks">
+        <div class="container">
+            <div class="carousel-text-blocks">
+                {% if data.title %}
+                    <h2>{{ data.title }}</h2>
+                {% endif %}
+                {% if data.blocks %}
+                    <div class="glide carousel-text-blocks-glide">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides">
+                                {% for item in data.blocks %}
+                                    <li class="glide__slide carousel-text-blocks-item">
+                                        <div class="carousel-text-blocks-image">
+                                            <img class="img-fluid only-desktop" src="{{ item.img_src_desktop }}" alt="{{ item.img_alt }}">
+                                            <img class="img-fluid only-mobile" src="{{ item.img_src_mobile }}" alt="{{ item.img_alt }}">
+                                            <h3>{{ item.title_over_image }}</h3>
+                                            <p class="only-mobile">{{ item.text }}</p>
+                                            <a class="only-mobile" href="{{ item.cta_url }}" title="{{ item.cta_title }}" target="_blank">{% include './InlineSvgs/ChevronRightIcon.twig' %}{{ item.cta_text }}</a>
+                                        </div>
+                                        <h4 class="only-desktop">{{ item.title }}</h4>
+                                        <p class="only-desktop">{{ item.text }}</p>
+                                        <a class="only-desktop" href="{{ item.cta_url }}" title="{{ item.cta_title }}" target="_blank">{% include './InlineSvgs/ChevronRightIcon.twig' %}{{ item.cta_text }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="glide__bullets" data-glide-el="controls[nav]">
+                            {% for item in data.blocks %}
+                                <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if data.BLUE_CTA_url and data.BLUE_CTA_text %}
+                    <div class="button-center">
+                        <a target="_parent" class="button-block button-blue" href="{{ data.BLUE_CTA_url }}" title="{{ data.BLUE_CTA_title }}" target="_blank">{{ data.BLUE_CTA_text }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

@@ -44,7 +44,7 @@ module.exports = {
         dest: project.dest,
     }],
     css: {
-        src: './src/sass/*.scss',
+        src: './src/sass/**/*.scss',
         dest: project.dest + '/css/',
         disablePurge: true,
         contentForPurgeCSS: [

@@ -1,0 +1,67 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-carousel-cars">
+        <div class="container">
+            <h2>{{ data.title }}</h2>
+        </div>
+        <div class="carousel-cars">
+            <div class="carousel-cars-model-name">
+                <div class="container">
+                    <img src="img/i-logo.svg" alt=""><h3>{{ data.cars[0].model_name }}</h3>
+                </div>
+            </div>
+            <div class="carousel-cars-car">
+                <div class="container">
+                    <img class="img-fluid only-desktop" src="{{ data.cars[0].img_full }}" alt="{{ data.cars[0].img_alt }}">
+                    <span class="current-car-thumbs" style="display: none;"><img class="img-fluid side-1" alt="{{ data.cars[0].img_alt }}" src="{{ data.cars[0].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[0].img_alt }}" src="{{ data.cars[0].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[0].img_alt }}" src="{{ data.cars[0].img_thumb|replace({'.png': '-3.png'}) }}"></span>
+                </div>
+            </div>
+            <div class="carousel-cars-arrows" data-glide-el="controls">
+                <div class="container">
+                    <button class="carousel-cars-arrow carousel-cars-arrow-left">{% include './InlineSvgs/ArrowRoundLeftIcon.twig' %}</button>
+                    <button class="carousel-cars-arrow carousel-cars-arrow-right">{% include './InlineSvgs/ArrowRoundRightIcon.twig' %}</button>
+                </div>
+            </div>
+            <div class="carousel-cars-info">
+                <div class="container">
+                    <ul>
+                        <li>
+                            <h4>{{ data.opt_1 }}</h4>
+                            <p>{{ data.cars[0].opt_1 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_2 }}</h4>
+                            <p>{{ data.cars[0].opt_2 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_3 }}</h4>
+                            <p>{{ data.cars[0].opt_3 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_4 }}</h4>
+                            <p>{{ data.cars[0].opt_4 }}</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="button-center">
+                    {% if data.cars[0].button_1_url and data.cars[0].button_1_text %}
+                        <a target="_parent" class="button-block{% if data.cars[0].button_1_style %} {{ data.cars[0].button_1_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_1_url }}" title="{{ data.cars[0].button_1_title }}" target="_blank">{{ data.cars[0].button_1_text }}</a>
+                    {% endif %}
+                    {% if data.cars[0].button_2_url and data.cars[0].button_2_text %}
+                        <a target="_parent" class="button-block{% if data.cars[0].button_2_style %} {{ data.cars[0].button_2_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_2_url }}" title="{{ data.cars[0].button_2_title }}" target="_blank">{{ data.cars[0].button_2_text }}</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="carousel-cars-nav">
+                <div class="container">
+                    <h4>{{ data.nav_title }}</h4>
+                    <div class="carousel-cars-btns">
+                        <button data-img="{{ data.cars[1].img_full }}" data-alt="{{ data.cars[1].model_name }}" data-opt-a="{{ data.cars[1].opt_1 }}" data-opt-b="{{ data.cars[1].opt_2 }}"  data-opt-c="{{ data.cars[1].opt_3 }}" data-opt-d="{{ data.cars[1].opt_4 }}" data-cta-a-text="{{ data.cars[1].button_1_text }}" data-cta-a-url="{{ data.cars[1].button_1_url }}" data-cta-a-title="{{ data.cars[1].button_1_title }}" data-cta-a-style="{{ data.cars[1].button_1_style }}" data-cta-b-text="{{ data.cars[1].button_2_text }}" data-cta-b-url="{{ data.cars[1].button_2_url }}" data-cta-b-title="{{ data.cars[1].button_2_title }}" data-cta-b-style="{{ data.cars[1].button_2_style }}">{{ data.cars[1].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
+                        <button data-img="{{ data.cars[2].img_full }}" data-alt="{{ data.cars[2].model_name }}" data-opt-a="{{ data.cars[2].opt_1 }}" data-opt-b="{{ data.cars[2].opt_2 }}" data-opt-c="{{ data.cars[2].opt_3 }}" data-opt-d="{{ data.cars[2].opt_4 }}" data-cta-a-text="{{ data.cars[2].button_1_text }}" data-cta-a-url="{{ data.cars[2].button_1_url }}" data-cta-a-title="{{ data.cars[2].button_1_title }}" data-cta-a-style="{{ data.cars[2].button_1_style }}" data-cta-b-text="{{ data.cars[2].button_2_text }}" data-cta-b-url="{{ data.cars[2].button_2_url }}" data-cta-b-title="{{ data.cars[2].button_2_title }}" data-cta-b-style="{{ data.cars[2].button_2_style }}">{{ data.cars[2].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
+                        <button data-img="{{ data.cars[3].img_full }}" data-alt="{{ data.cars[3].model_name }}" data-opt-a="{{ data.cars[3].opt_1 }}" data-opt-b="{{ data.cars[3].opt_2 }}" data-opt-c="{{ data.cars[3].opt_3 }}" data-opt-d="{{ data.cars[3].opt_4 }}" data-cta-a-text="{{ data.cars[3].button_1_text }}" data-cta-a-url="{{ data.cars[3].button_1_url }}" data-cta-a-title="{{ data.cars[3].button_1_title }}" data-cta-a-style="{{ data.cars[3].button_1_style }}" data-cta-b-text="{{ data.cars[3].button_2_text }}" data-cta-b-url="{{ data.cars[3].button_2_url }}" data-cta-b-title="{{ data.cars[3].button_2_title }}" data-cta-b-style="{{ data.cars[3].button_2_style }}">{{ data.cars[3].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
+                        <button data-img="{{ data.cars[4].img_full }}" data-alt="{{ data.cars[4].model_name }}" data-opt-a="{{ data.cars[4].opt_1 }}" data-opt-b="{{ data.cars[4].opt_2 }}" data-opt-c="{{ data.cars[4].opt_3 }}" data-opt-d="{{ data.cars[4].opt_4 }}" data-cta-a-text="{{ data.cars[4].button_1_text }}" data-cta-a-url="{{ data.cars[4].button_1_url }}" data-cta-a-title="{{ data.cars[4].button_1_title }}" data-cta-a-style="{{ data.cars[4].button_1_style }}" data-cta-b-text="{{ data.cars[4].button_2_text }}" data-cta-b-url="{{ data.cars[4].button_2_url }}" data-cta-b-title="{{ data.cars[4].button_2_title }}" data-cta-b-style="{{ data.cars[4].button_2_style }}">{{ data.cars[4].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}
