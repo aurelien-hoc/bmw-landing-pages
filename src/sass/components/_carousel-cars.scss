@@ -15,6 +15,235 @@
     padding-bottom: 15px;
     margin-bottom: 15px;
   }
+
+  &.version-2 {
+
+    b sup {
+      font-size: 18px;
+    }
+
+    .carousel-cars-info ul {
+
+      @media (min-width: 769px) {
+        gap: 80px;
+      }
+    }
+
+    .carousel-cars-arrows {
+
+      .container {
+
+        @media (min-width: 769px) {
+          position: relative;
+          min-height: 42px;
+        }
+      }
+    }
+
+    .carousel-cars-arrow {
+
+      @media (min-width: 769px) {
+        position: absolute;
+        top: -140px;
+      }
+
+      use {
+        fill: #201e1e;
+      }
+    }
+
+    .carousel-cars-arrow-left {
+
+      @media (min-width: 769px) {
+        left: 20px;
+      }
+    }
+
+    .carousel-cars-arrow-right {
+
+      @media (min-width: 769px) {
+        right: 20px;
+      }
+    }
+
+    .carousel-cars-thumbs img {
+      display: block !important;
+      transition: all $duration ease-in-out;
+    }
+
+    h4 {
+      border-color: $color-white;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: $color-white;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.63px;
+      margin: 20px 0 0;
+    }
+
+    h4,
+    .carousel-cars-info p {
+      color: $color-white;
+    }
+
+    .carousel-cars-info p span {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.53px;
+    }
+
+    .carousel-cars-nav {
+      background: $color-white;
+
+      &::before {
+        background-image: url('../img/bev-range/top-arrow-white.svg');
+      }
+    }
+
+    .carousel-cars-btns {
+
+      button {
+        color: $color-black;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+
+        &:hover,
+        &:focus {
+
+          img {
+            transform: scale(1);
+          }
+        }
+
+        img {
+          margin: 0 auto;
+        }
+
+        svg {
+          height: 10px;
+          width: auto;
+          margin: 0 2px 0 0;
+        }
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    .carousel-cars-info {
+      background-color: #1b1818;
+      background-image: linear-gradient(0deg, #2d2b2b 4%, #1b1818 81%);
+    }
+
+    .carousel-cars-arrows {
+
+      @media (min-width: 769px) {
+        background: #1b1818;
+      }
+    }
+
+    .button-block {
+      border-radius: 3px;
+    }
+
+    .glide__slides,
+    .glide__track {
+      overflow: visible;
+    }
+
+    .glide__track {
+      padding-left: 38%;
+    }
+
+    .glide__slides {
+
+    }
+
+    .glide__slide {
+
+
+      &.glide__slide--active {
+
+        button {
+          color: $color-blue;
+        }
+
+        img {
+          transform: scale(1.07) !important;
+        }
+      }
+    }
+
+    .glide__bullets {
+      position: static;
+      display: flex;
+      align-items: center;
+      transform: none;
+      justify-content: center;
+      margin: 30px auto 0;
+    }
+
+    .glide__bullet {
+      border: 0 !important;
+      height: 12px;
+      width: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+
+      &::before {
+        display: block;
+        content: '';
+        height: 8px;
+        width: 8px;
+        background: #a1a1a1;
+        transition: all $duration linear;
+        border-radius: 50%;
+      }
+
+      &.glide__bullet--active {
+
+        &::before {
+          background: $color-black;
+          height: 12px;
+          width: 12px;
+        }
+      }
+    }
+
+    img {
+      opacity: 1;
+      transform: scale(1);
+      transform-origin: center;
+
+      &.fly-image {
+        transition: all 400ms ease-in-out;
+        opacity: 0;
+        transform: translate(-15%, 4%) scale(1.12);
+      }
+
+      &.active {
+        transition: none;
+        opacity: 0;
+        transform: translate(15%, -4%) scale(0.8);
+      }
+
+      &.animated {
+        transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        transform: translate(0%, 0%) scale(1);
+      }
+    }
+  }
 }
 
 .carousel-cars {

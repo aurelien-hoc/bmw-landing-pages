@@ -1,7 +1,105 @@
 $carouselTextBlocksAnimation : 0.7s;
 
-.carousel-text-blocks-section {
+.section-carousel-text-blocks {
 
+  &.version-bev-v2 {
+
+    .button-block {
+      border-radius: 3px;
+    }
+
+    h2 {
+
+      @media (min-width: 769px) {
+        margin-bottom: 40px;
+      }
+    }
+
+    .carousel-text-blocks-image {
+      border-radius: 0 !important;
+
+      @media (min-width: 769px) {
+        margin: 0 0 28px;
+      }
+    }
+
+    h3 {
+      font-weight: 300;
+
+      small {
+        font-weight: 700;
+      }
+    }
+
+    h4 {
+      margin: 0 0 10px;
+    }
+
+    .carousel-text-blocks-item p {
+      margin: 0 0 20px;
+    }
+
+    .glide__bullets {
+      position: static;
+      display: flex;
+      align-items: center;
+      transform: none;
+      justify-content: center;
+      margin: 30px auto 0;
+
+      @media (max-width: 768px) {
+        display: flex;
+      }
+
+      @media (min-width: 769px) {
+        display: none;
+      }
+    }
+
+    .glide__bullet {
+      border: 0 !important;
+      height: 12px;
+      width: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      background: 0;
+
+      &::before {
+        display: block;
+        content: '';
+        height: 8px;
+        width: 8px;
+        background: #a1a1a1;
+        transition: all $duration linear;
+        border-radius: 50%;
+      }
+
+      &.glide__bullet--active {
+
+        &::before {
+          background: $color-black;
+          height: 12px;
+          width: 12px;
+        }
+      }
+    }
+  }
+
+  .carousel-text-blocks-item {
+
+    &.glide__slide--active {
+      backdrop-filter: blur(3px);
+    }
+  }
+
+  .carousel-text-blocks-image::before {
+
+    @media (max-width: 768px) {
+      background-image: linear-gradient(219deg, rgba(15, 14, 14, 0.75) 97%, rgba(36, 36, 36, 0.96) 2%);
+    }
+  }
 }
 
 .carousel-text-blocks {
