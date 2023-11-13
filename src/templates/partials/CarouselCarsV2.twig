@@ -1,0 +1,98 @@
+{% macro render(data) %}{% spaceless %}
+    <section id="{{ data.section_id }}" class="section-carousel-cars{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+        <div class="container">
+            <h2>{{ data.title }}</h2>
+        </div>
+        <div class="carousel-cars">
+            <div class="carousel-cars-model-name">
+                <div class="container">
+                    <img src="img/i-logo.svg" alt=""><h3>{{ data.cars[0].model_name }}</h3>
+                </div>
+            </div>
+            <div class="carousel-cars-car">
+                <div class="container">
+                    <img class="img-fluid only-desktop" loading="eager" src="{{ data.cars[0].img_full }}" alt="{{ data.cars[0].img_alt }}">
+                </div>
+            </div>
+            <div class="carousel-cars-arrows" data-glide-el="controls">
+                <div class="container">
+                    <button class="carousel-cars-arrow carousel-cars-arrow-left">{% include './InlineSvgs/ArrowRoundLeftIcon.twig' %}</button>
+                    <button class="carousel-cars-arrow carousel-cars-arrow-right">{% include './InlineSvgs/ArrowRoundRightIcon.twig' %}</button>
+                </div>
+            </div>
+            <div class="carousel-cars-info">
+                <div class="container">
+                    <ul>
+                        <li>
+                            <h4>{{ data.opt_1 }}</h4>
+                            <p>{{ data.cars[0].opt_1 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_2 }}</h4>
+                            <p>{{ data.cars[0].opt_2 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_3 }}</h4>
+                            <p>{{ data.cars[0].opt_3 }}</p>
+                        </li>
+                        <li>
+                            <h4>{{ data.opt_4 }}</h4>
+                            <p>{{ data.cars[0].opt_4 }}</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="button-center">
+                    {% if data.cars[0].button_1_url and data.cars[0].button_1_text %}
+                        <a target="_parent" class="button-block{% if data.cars[0].button_1_style %} {{ data.cars[0].button_1_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_1_url }}" title="{{ data.cars[0].button_1_title }}" target="_blank">{{ data.cars[0].button_1_text }}</a>
+                    {% endif %}
+                    {% if data.cars[0].button_2_url and data.cars[0].button_2_text %}
+                        <a target="_parent" class="button-block{% if data.cars[0].button_2_style %} {{ data.cars[0].button_2_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_2_url }}" title="{{ data.cars[0].button_2_title }}" target="_blank">{{ data.cars[0].button_2_text }}</a>
+                    {% endif %}
+                </div>
+                <h5>{{ data.nav_title }}</h5>
+            </div>
+            <div class="carousel-cars-nav glide glide-carousel-cars-v2">
+                <div class="container">
+                    <div class="glide__track" data-glide-el="track">
+                        <ul class="glide__slides carousel-cars-btns texts-carousel-list">
+
+                            {% for car in data.cars %}
+
+                                <li class="glide__slide">
+
+
+                                    <button data-img="{{ car.img_full }}"
+                                            data-alt="{{ car.model_name }}"
+                                            data-opt-a="{{ car.opt_1 }}"
+                                            data-opt-b="{{ car.opt_2 }}"
+                                            data-opt-c="{{ car.opt_3 }}"
+                                            data-opt-d="{{ car.opt_4 }}"
+                                            data-cta-a-text="{{ car.button_1_text }}"
+                                            data-cta-a-url="{{ car.button_1_url }}"
+                                            data-cta-a-title="{{ car.button_1_title }}"
+                                            data-cta-a-style="{{ car.button_1_style }}"
+                                            data-cta-b-text="{{ car.button_2_text }}"
+                                            data-cta-b-url="{{ car.button_2_url }}"
+                                            data-cta-b-title="{{ car.button_2_title }}"
+                                            data-cta-b-style="{{ car.button_2_style }}"
+                                    >
+                                        <span class="carousel-cars-thumbs">
+                                            <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
+                                        </span>
+                                        {% include './InlineSvgs/ChevronRightIcon.twig' %} {{ car.img_alt }}
+                                    </button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+                    <div class="glide__bullets" data-glide-el="controls[nav]">
+                        {% for car in data.cars %}
+                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endspaceless %}{% endmacro %}

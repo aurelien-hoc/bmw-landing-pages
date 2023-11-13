@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-carousel-cars">
+    <section id="{{ data.section_id }}" class="section-carousel-cars{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
         <div class="container">
             <h2>{{ data.title }}</h2>
         </div>
@@ -55,10 +55,74 @@
                 <div class="container">
                     <h4>{{ data.nav_title }}</h4>
                     <div class="carousel-cars-btns">
-                        <button data-img="{{ data.cars[1].img_full }}" data-alt="{{ data.cars[1].model_name }}" data-opt-a="{{ data.cars[1].opt_1 }}" data-opt-b="{{ data.cars[1].opt_2 }}"  data-opt-c="{{ data.cars[1].opt_3 }}" data-opt-d="{{ data.cars[1].opt_4 }}" data-cta-a-text="{{ data.cars[1].button_1_text }}" data-cta-a-url="{{ data.cars[1].button_1_url }}" data-cta-a-title="{{ data.cars[1].button_1_title }}" data-cta-a-style="{{ data.cars[1].button_1_style }}" data-cta-b-text="{{ data.cars[1].button_2_text }}" data-cta-b-url="{{ data.cars[1].button_2_url }}" data-cta-b-title="{{ data.cars[1].button_2_title }}" data-cta-b-style="{{ data.cars[1].button_2_style }}">{{ data.cars[1].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
-                        <button data-img="{{ data.cars[2].img_full }}" data-alt="{{ data.cars[2].model_name }}" data-opt-a="{{ data.cars[2].opt_1 }}" data-opt-b="{{ data.cars[2].opt_2 }}" data-opt-c="{{ data.cars[2].opt_3 }}" data-opt-d="{{ data.cars[2].opt_4 }}" data-cta-a-text="{{ data.cars[2].button_1_text }}" data-cta-a-url="{{ data.cars[2].button_1_url }}" data-cta-a-title="{{ data.cars[2].button_1_title }}" data-cta-a-style="{{ data.cars[2].button_1_style }}" data-cta-b-text="{{ data.cars[2].button_2_text }}" data-cta-b-url="{{ data.cars[2].button_2_url }}" data-cta-b-title="{{ data.cars[2].button_2_title }}" data-cta-b-style="{{ data.cars[2].button_2_style }}">{{ data.cars[2].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
-                        <button data-img="{{ data.cars[3].img_full }}" data-alt="{{ data.cars[3].model_name }}" data-opt-a="{{ data.cars[3].opt_1 }}" data-opt-b="{{ data.cars[3].opt_2 }}" data-opt-c="{{ data.cars[3].opt_3 }}" data-opt-d="{{ data.cars[3].opt_4 }}" data-cta-a-text="{{ data.cars[3].button_1_text }}" data-cta-a-url="{{ data.cars[3].button_1_url }}" data-cta-a-title="{{ data.cars[3].button_1_title }}" data-cta-a-style="{{ data.cars[3].button_1_style }}" data-cta-b-text="{{ data.cars[3].button_2_text }}" data-cta-b-url="{{ data.cars[3].button_2_url }}" data-cta-b-title="{{ data.cars[3].button_2_title }}" data-cta-b-style="{{ data.cars[3].button_2_style }}">{{ data.cars[3].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
-                        <button data-img="{{ data.cars[4].img_full }}" data-alt="{{ data.cars[4].model_name }}" data-opt-a="{{ data.cars[4].opt_1 }}" data-opt-b="{{ data.cars[4].opt_2 }}" data-opt-c="{{ data.cars[4].opt_3 }}" data-opt-d="{{ data.cars[4].opt_4 }}" data-cta-a-text="{{ data.cars[4].button_1_text }}" data-cta-a-url="{{ data.cars[4].button_1_url }}" data-cta-a-title="{{ data.cars[4].button_1_title }}" data-cta-a-style="{{ data.cars[4].button_1_style }}" data-cta-b-text="{{ data.cars[4].button_2_text }}" data-cta-b-url="{{ data.cars[4].button_2_url }}" data-cta-b-title="{{ data.cars[4].button_2_title }}" data-cta-b-style="{{ data.cars[4].button_2_style }}">{{ data.cars[4].img_alt }}<span class="carousel-cars-thumbs"><img class="img-fluid side-1" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-1.png'}) }}"><img class="img-fluid side-2" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-2.png'}) }}"><img class="img-fluid side-3" alt="{{ data.cars[4].img_alt }}" src="{{ data.cars[4].img_thumb|replace({'.png': '-3.png'}) }}"></span></button>
+                        <button data-img="{{ data.cars[1].img_full }}"
+                                data-alt="{{ data.cars[1].model_name }}"
+                                data-opt-a="{{ data.cars[1].opt_1 }}"
+                                data-opt-b="{{ data.cars[1].opt_2 }}"
+                                data-opt-c="{{ data.cars[1].opt_3 }}"
+                                data-opt-d="{{ data.cars[1].opt_4 }}"
+                                data-cta-a-text="{{ data.cars[1].button_1_text }}"
+                                data-cta-a-url="{{ data.cars[1].button_1_url }}"
+                                data-cta-a-title="{{ data.cars[1].button_1_title }}"
+                                data-cta-a-style="{{ data.cars[1].button_1_style }}"
+                                data-cta-b-text="{{ data.cars[1].button_2_text }}"
+                                data-cta-b-url="{{ data.cars[1].button_2_url }}"
+                                data-cta-b-title="{{ data.cars[1].button_2_title }}"
+                                data-cta-b-style="{{ data.cars[1].button_2_style }}"
+                        >
+                            {{ data.cars[1].img_alt }}
+                            <span class="carousel-cars-thumbs">
+                                <img class="img-fluid side-1" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-1.png'}) }}">
+                                <img class="img-fluid side-2" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-2.png'}) }}">
+                                <img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[1].img_thumb|replace({'.png': '-3.png'}) }}">
+                            </span>
+                        </button>
+
+                        <button data-img="{{ data.cars[2].img_full }}"
+                                data-alt="{{ data.cars[2].model_name }}"
+                                data-opt-a="{{ data.cars[2].opt_1 }}"
+                                data-opt-b="{{ data.cars[2].opt_2 }}"
+                                data-opt-c="{{ data.cars[2].opt_3 }}"
+                                data-opt-d="{{ data.cars[2].opt_4 }}"
+                                data-cta-a-text="{{ data.cars[2].button_1_text }}"
+                                data-cta-a-url="{{ data.cars[2].button_1_url }}"
+                                data-cta-a-title="{{ data.cars[2].button_1_title }}"
+                                data-cta-a-style="{{ data.cars[2].button_1_style }}"
+                                data-cta-b-text="{{ data.cars[2].button_2_text }}"
+                                data-cta-b-url="{{ data.cars[2].button_2_url }}"
+                                data-cta-b-title="{{ data.cars[2].button_2_title }}"
+                                data-cta-b-style="{{ data.cars[2].button_2_style }}"
+                        >
+                            {{ data.cars[2].img_alt }}
+                            <span class="carousel-cars-thumbs">
+                                <img class="img-fluid side-1" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-1.png'}) }}">
+                                <img class="img-fluid side-2" alt="{{ data.cars[2].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-2.png'}) }}">
+                                <img class="img-fluid side-3" alt="{{ data.cars[1].img_alt }}" src="{{ data.cars[2].img_thumb|replace({'.png': '-3.png'}) }}">
+                            </span>
+                        </button>
+
+                        <button data-img="{{ data.cars[3].img_full }}"
+                                data-alt="{{ data.cars[3].model_name }}"
+                                data-opt-a="{{ data.cars[3].opt_1 }}"
+                                data-opt-b="{{ data.cars[3].opt_2 }}"
+                                data-opt-c="{{ data.cars[3].opt_3 }}"
+                                data-opt-d="{{ data.cars[3].opt_4 }}"
+                                data-cta-a-text="{{ data.cars[3].button_1_text }}"
+                                data-cta-a-url="{{ data.cars[3].button_1_url }}"
+                                data-cta-a-title="{{ data.cars[3].button_1_title }}"
+                                data-cta-a-style="{{ data.cars[3].button_1_style }}"
+                                data-cta-b-text="{{ data.cars[3].button_2_text }}"
+                                data-cta-b-url="{{ data.cars[3].button_2_url }}"
+                                data-cta-b-title="{{ data.cars[3].button_2_title }}"
+                                data-cta-b-style="{{ data.cars[3].button_2_style }}"
+                        >
+                            {{ data.cars[3].img_alt }}
+                            <span class="carousel-cars-thumbs">
+                                <img class="img-fluid side-1" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-1.png'}) }}">
+                                <img class="img-fluid side-2" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-2.png'}) }}">
+                                <img class="img-fluid side-3" alt="{{ data.cars[3].img_alt }}" src="{{ data.cars[3].img_thumb|replace({'.png': '-3.png'}) }}">
+                            </span>
+                        </button>
                     </div>
                 </div>
             </div>
