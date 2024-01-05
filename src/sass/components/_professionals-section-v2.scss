@@ -237,6 +237,25 @@
       bottom: 20px;
     }
   }
+
+  .button-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    flex-direction: column;
+
+    @media (min-width: 769px) {
+      flex-direction: row;
+    }
+
+    .button-center {
+      width: 100%;
+
+      @media (min-width: 769px) {
+        width: 50%;
+      }
+    }
+  }
 }
 
 .professionals-section-v2 {
@@ -575,4 +594,15 @@
 
 .play-pause-button:not(.playing) .pause-icon {
   display: none;
+}
+
+.list-with-no-margin {
+  .professionals-v2-list {
+    margin: 0;
+    max-width: 100% !important;
+  }
+
+  &.blue-bg ul {
+    margin: 0 0 32px 0 !important;
+  }
 }
