@@ -192,7 +192,7 @@
     {% import 'partials/TwoColumnsAndImageBelow.twig' as TwoColumnsAndImageBelow %}
     {{ TwoColumnsAndImageBelow.render(data) }}
 
-    {% set data = {
+    {#{% set data = {
         'section_id': 'solutions-de-financement',
         'extraClasses': ' s-padding-80 nm style-compact h2-33 h3-24 text-light h2-uppercase',
         'text_position': 'left',
@@ -207,10 +207,10 @@
         'button_style': 'button-black-outline-thin',
     }%}
     {% import 'partials/TextAndImage.twig' as TextAndImage %}
-    {{ TextAndImage.render(data) }}
+    {{ TextAndImage.render(data) }}#}
 
 
-    {% set ListBlueCheckIcon %}
+    {#{% set ListBlueCheckIcon %}
         {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
     {% endset %}
     {% set data = {
@@ -245,7 +245,7 @@
         'button_style': 'button-hover-dark-blue',
     }%}
     {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
-    {{ ProfessionalsSectionV2.render(data) }}
+    {{ ProfessionalsSectionV2.render(data) }}#}
 
     {# {% set data = {
         'type': 'section-gray-lg s-padding-60 text-black nm',
