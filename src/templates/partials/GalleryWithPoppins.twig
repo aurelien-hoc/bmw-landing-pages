@@ -10,7 +10,7 @@
                     <div class="gallery-poppin-line">
                         {% for block in galleryLine %}
                             {% set loopIndex = loopIndex + 1 %}
-                            <button class="gallery-poppin-block {{ block.extraClass }}" data-target="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}">
+                            <button class="gallery-poppin-block {{ block.extraClass }}" data-target="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}" data-poppin-index="{{ loopIndex - 1 }}">
                                 <img src="{{ block.img_src }}" alt="{{ block.img_alt }}" class="image-desktop"/>
                                 <img src="{{ block.img_src_mobile }}" alt="{{ block.img_alt }}" class="image-mobile"/>
                                 {% if data.with_plus_icons %}
@@ -20,51 +20,73 @@
                         {% endfor %}
                     </div>
                 {% endfor %}
-                <div id="gallery-poppin-{{ randomId }}-poppin" class="gallery-poppin">
-                    <button class="gallery-poppin-close"></button>
-                    {% set loopIndex = 0 %}
-                    {% for galleryLine in data.gallery %}
-                        {% for block in galleryLine %}
-                            {% set loopIndex = loopIndex + 1 %}
-                            <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}" class="gallery-poppin-poppin-block {{ block.extraClass }}">
-                                <div class="gallery-poppin-poppin-image">
+                <div id="gallery-poppin-{{ randomId }}-poppin" class="glide gallery-poppin">
 
-                                    {% for step in block.poppin_steps %}
-                                        <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="gallery-poppin-poppin-image-holder{% if loop.first %} active{% endif %}{% if step.img_from_top %} img-from-top{% endif %}">
-                                            <img src="{{ step.img_src }}" alt="{{ step.img_alt }}" class="img-fluid only-desktop"/>
-                                            <img src="{{ step.img_src_mobile }}" alt="{{ step.img_alt }}" class="img-fluid only-mobile"/>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                                <div class="gallery-poppin-poppin-content">
-                                    <h3>{{ block.poppin_title }}</h3>
-                                    <p>{{ block.poppin_text }}</p>
-                                    {% if data.button_text and data.button_title and data.button_url %}
-                                        <div class="only-mobile{% if data.button_align %} {{ data.button_align }}{% else %} button-center{% endif %}">
-                                            <a target="_parent" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
-                                        </div>
-                                    {% endif %}
-                                    <ol>
-                                        {% for step in block.poppin_steps %}
-                                            <li data-target="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="{% if loop.first %}active{% endif %}"><span>{{ step.text }}</span></li>
-                                        {% endfor %}
-                                    </ol>
-                                    <div class="gallery-poppin-qr-code only-desktop">
-                                        {% if data.qrcode %}
-                                            <div class="gallery-poppin-qrcode-container">
-                                                <div class="gallery-poppin-qrcode">
-                                                    <img src="{{ data.qrcode }}" alt="QR Code"/>
-                                                </div>
-                                                <div class="gallery-poppin-qrcode-text">
-                                                    <p>{{ data.qrcode_text }}</p>
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="glide__bullets" data-glide-el="controls[nav]">
+                        {% set loopIndex = 0 %}
+                        {% for galleryLine in data.gallery %}
+                            {% for block in galleryLine %}
+                                {% set loopIndex = loopIndex + 1 %}
+                                <button class="glide__bullet" data-glide-dir="={{ loopIndex }}"></button>
+                            {% endfor %}
                         {% endfor %}
-                    {% endfor %}
+                    </div>
+
+                    <button class="gallery-poppin-close"></button>
+                    <div class="glide__track" data-glide-el="track">
+                        {% set loopIndex = 0 %}
+                        <div class="glide__slides">
+                            {% for galleryLine in data.gallery %}
+                                {% for block in galleryLine %}
+                                    {% set loopIndex = loopIndex + 1 %}
+                                    <div class="glide__slide">
+                                    <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}" class="gallery-poppin-poppin-block active {{ block.extraClass }}">
+                                        <div class="gallery-poppin-poppin-image">
+                                            {% for step in block.poppin_steps %}
+                                                <div id="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="gallery-poppin-poppin-image-holder{% if loop.first %} active{% endif %}{% if step.img_from_top %} img-from-top{% endif %}">
+                                                    <img src="{{ step.img_src }}" alt="{{ step.img_alt }}" class="img-fluid only-desktop"/>
+                                                    <img src="{{ step.img_src_mobile }}" alt="{{ step.img_alt }}" class="img-fluid only-mobile"/>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="gallery-poppin-poppin-content">
+                                            <h3>{{ block.poppin_title }}</h3>
+                                            <p>{{ block.poppin_text }}</p>
+                                            {% if data.button_text and data.button_title and data.button_url %}
+                                                <div class="only-mobile{% if data.button_align %} {{ data.button_align }}{% else %} button-center{% endif %}">
+                                                    <a target="_parent" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                            <ol>
+                                                {% for step in block.poppin_steps %}
+                                                    <li data-target="gallery-poppin-{{ randomId }}-poppin-block-{{ loopIndex }}-step-{{ loop.index - 1 }}-image" class="{% if loop.first %}active{% endif %}"><span>{{ step.text }}</span></li>
+                                                {% endfor %}
+                                            </ol>
+                                            <div class="gallery-poppin-qr-code only-desktop">
+                                                {% if data.qrcode %}
+                                                    <div class="gallery-poppin-qrcode-container">
+                                                        <div class="gallery-poppin-qrcode">
+                                                            <img src="{{ data.qrcode }}" alt="QR Code"/>
+                                                        </div>
+                                                        <div class="gallery-poppin-qrcode-text">
+                                                            <p>{{ data.qrcode_text }}</p>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="glide__arrows" data-glide-el="controls">
+                        <button class="glide__arrow glide__arrow--left" data-glide-dir="<"></button>
+                        <button class="glide__arrow glide__arrow--right" data-glide-dir=">"></button>
+                    </div>
+
                 </div>
             </div>
             <div class="button-center only-mobile">
