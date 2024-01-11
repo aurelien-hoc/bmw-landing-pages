@@ -1,6 +1,7 @@
 // import {inIframe, iFrameIsLoaded} from './utilities'
 // const throttle = require('lodash/throttle')
 import {inIframe} from './utilities'
+import Glide from '@glidejs/glide'
 
 /**
  * Initialize focus on scroll sections
@@ -8,6 +9,7 @@ import {inIframe} from './utilities'
 export function initializeGalleryWithPoppins() {
 
   const galleries = document.querySelectorAll('.section-gallery-with-poppins')
+  let glide = null
 
   if (galleries.length > 0) {
     galleries.forEach(gallery => {
@@ -39,6 +41,9 @@ export function initializeGalleryWithPoppins() {
         }
       })
 
+
+
+
       poppinBlocks.forEach(poppinBlock => {
         let stepButtons = poppinBlock.querySelectorAll('ol li'),
             stepImages = poppinBlock.querySelectorAll('.gallery-poppin-poppin-image-holder')
@@ -52,18 +57,38 @@ export function initializeGalleryWithPoppins() {
             stepImages.forEach(stepImage => {
               stepImage.classList.remove('active')
             })
+            poppinBlock.querySelectorAll('ol li')
             stepButton.classList.add('active')
-            document.getElementById(stepButton.getAttribute('data-target')).classList.add('active')
+            console.log(stepButton)
+            console.log(stepButton.parentNode.parentNode.parentNode)
+            console.log('#' + stepButton.getAttribute('data-target'))
+
+            stepButton.parentNode.parentNode.parentNode.querySelector('#' + stepButton.getAttribute('data-target')).classList.add('active')
+          })
+        })
+
+        stepImages.forEach(stepImage => {
+
+          stepImage.addEventListener('click', () => {
+            stepButtons.forEach(stepButton => {
+              stepButton.classList.remove('active')
+            })
+            stepImages.forEach(stepImage => {
+              stepImage.classList.remove('active')
+            })
+            let nextImage = stepImage.nextElementSibling
+            if(!nextImage) {
+              nextImage = stepImages[0];
+            }
+
+            nextImage.classList.add('active')
+            document.querySelector('li[data-target="' + nextImage.getAttribute('id') + '"]').classList.add('active')
           })
         })
       })
 
       poppinButtons.forEach(poppinButton => {
         poppinButton.addEventListener('click', (event) => {
-          // close active popin
-          if(document.querySelector('.gallery-poppin-poppin-block.active')) {
-            document.querySelector('.gallery-poppin-poppin-block.active').classList.remove('active')
-          }
           gallery.classList.add('display-popup')
           let poppinBlock = document.getElementById(poppinButton.getAttribute('data-target')),
               stepButtons = poppinBlock.querySelectorAll('ol li'),
@@ -77,10 +102,13 @@ export function initializeGalleryWithPoppins() {
           stepButtons[0].classList.add('active')
           stepImages[0].classList.add('active')
           if (window.matchMedia('(max-width: 768px)').matches) {
-            // console.log(event.target.getBoundingClientRect().top)
+
             setTimeout(() => {
               let poppinPositionTop = inIframe() ? event.target.getBoundingClientRect().top : event.target.offsetTop,
                   scrollDistance = poppinPositionTop
+              if (window.matchMedia('(max-width: 768px)').matches) {
+                poppinPositionTop+=30
+              }
               poppin.style.top = poppinPositionTop + 'px'
               if ('parentIFrame' in window) {
                 parentIFrame.scrollTo(0, scrollDistance)
@@ -89,16 +117,35 @@ export function initializeGalleryWithPoppins() {
               }
             }, 20)
           }
-          poppinBlock.classList.add('active')
+
+          if (!glide) {
+            glide = new Glide(poppin, {
+              type: 'slider',
+              perView: 1,
+              gap: 0,
+              startAt: poppinButton.dataset.poppinIndex,
+              breakpoints: {
+                768: {
+                  gap: 20
+                }
+              }
+            })
+            glide.on('build.before', function (move) {
+
+            })
+            glide.on('run.before', function (move) {
+              console.log(move)
+            })
+            glide.mount()
+          } else {
+            glide.go('=' + poppinButton.dataset.poppinIndex)
+          }
 
         })
       })
 
       poppinCloseBtn.addEventListener('click', () => {
         gallery.classList.remove('display-popup')
-        poppinBlocks.forEach(poppinBlock => {
-          poppinBlock.classList.remove('active')
-        })
       })
     })
   }
