@@ -1,0 +1,45 @@
+{% extends 'layouts/PageWith360.twig' %}
+
+{% block content %}
+
+    {% set data = {
+        'list_no_margin': true,
+        'section_id': 'gardez-votre-bmw-a-portee-de-main',
+        'title': '<small>Avec <strong>my BMW App</strong></small> gardez votre bmw toujours à portée de main',
+        'img_src': 'img/mybmwapp/tmp-bg-blue-section.png',
+        'img_src_mobile': 'img/mybmwapp/tmp-bg-blue-section.png',
+        'img_alt': 'Pour les professionnels',
+        'always_visible_gif': true,
+        'clickable_image': true,
+        'clickable_image_link_target': '_blank',
+        'gif_src': 'img/mybmwapp/bg-pro.gif',
+        'extraClasses': 's-pb-60-100 blue-bg thin-font mybmwapp-section keep-title-with-content-on-mobile h2-33 with-small-in-h2',
+        'list' : [
+            {
+                'text': "Vous ne trouvez plus votre voiture ? <strong>Localisez-la.</strong>",
+            },
+            {
+                'text': 'Optimisez les <strong>dépsenses d\'énergie</strong> de votre BMW.',
+            },
+            {
+                'text': "Un trajet important ? <strong>Contrôlez le niveau de charge</strong> depuis votre appli.",
+            },
+        ],
+        'button_container': true,
+        'button_text': 'Découvrir l\'application',
+        'button_title': 'Découvrir l\'application',
+        'button_url': 'https://www.bmw.fr/fr/topics/offres-et-services/app-my-bmw-apercu.html',
+        'button_style': 'button-white',
+        'button_2_text': 'Téléchargez l\'App',
+        'button_2_title': 'Téléchargez l\'application MyBMW App',
+        'button_2_url': 'http://b.mw/mybmwapp',
+        'button_2_style': 'button-white-outline',
+    }%}
+
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+
+    <div id="vos-questions-sur-bmw-app"></div>
+
+{% endblock %}

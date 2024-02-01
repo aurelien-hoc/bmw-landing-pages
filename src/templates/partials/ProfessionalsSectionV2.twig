@@ -1,5 +1,5 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-professionals-section-v2 {% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" style="--image-width-desktop: {% if data.image_width_desktop %}{{ data.image_width_desktop }} !important;{% else %}460px;{% endif %} --image-margin-desktop: {% if data.image_margin_desktop %}{{ data.image_margin_desktop }} !important;{% else %}28px;{% endif %}">
+    <section id="{{ data.section_id }}" class="section-professionals-section-v2 {% if data.image_left %}image-left{% endif %}{% if data.light_background %} b2b-light-background nm{% endif %}{% if data.dark_image %} dark-image{% endif %}{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}{% if data.list_no_margin %} list-with-no-margin{% endif %}" style="--image-width-desktop: {% if data.image_width_desktop %}{{ data.image_width_desktop }} !important;{% else %}460px;{% endif %} --image-margin-desktop: {% if data.image_margin_desktop %}{{ data.image_margin_desktop }} !important;{% else %}28px;{% endif %}">
         <div class="container">
             <div class="professionals-section-v2">
                 <div class="professionals-v2-content">
@@ -44,11 +44,18 @@
                         </div>
                     {% endif %}
                     {{ data.text2|raw }}
+                    {% if data.button_container %}<div class="button-container">{% endif %}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
                             <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %} button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                         </div>
                     {% endif %}
+                    {% if data.button_2_text and data.button_2_title and data.button_2_url %}
+                        <div class="{% if data.button_2_align %}{{ data.button_2_align }}{% else %}button-center{% endif %}">
+                            <a target="_parent" class="button-block{% if data.button_2_style %} {{ data.button_2_style }}{% else %} button-blue{% endif %}" href="{{ data.button_2_url }}" title="{{ data.button_2_title }}">{{ data.button_2_text }}</a>
+                        </div>
+                    {% endif %}
+                    {% if data.button_container %}</div>{% endif %}
                 </div>
                 {% if data.clickable_image %}
                     <a class="professionals-v2-image only-desktop" href="{{ data.clickable_image_link_url ?: data.button_url }}" target="{% if data.clickable_image_link_target %}{{ data.clickable_image_link_target }}{% else %}_parent{% endif %}">
