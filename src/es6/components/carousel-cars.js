@@ -8,13 +8,17 @@ export function initializeCarouselCars() {
 
     // define
     const option_1 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(1) p'),
-      option_2 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) p'),
-      option_3 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(3) p'),
-      option_4 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(4) p'),
-      cta_1 = carCarousel.querySelector('.button-block:first-child'),
-      cta_2 = carCarousel.querySelector('.button-block:last-child'),
-      main_image = carCarousel.querySelector('.carousel-cars-car img'),
-      currentCarThumbs = carCarousel.querySelector('.current-car-thumbs')
+        option_2 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) p'),
+        option_3 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(3) p'),
+        option_4 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(4) p'),
+        option_1_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(1) h4'),
+        option_2_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) h4'),
+        option_3_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(3) h4'),
+        option_4_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(4) h4'),
+        cta_1 = carCarousel.querySelector('.button-block:first-child'),
+        cta_2 = carCarousel.querySelector('.button-block:last-child'),
+        main_image = carCarousel.querySelector('.carousel-cars-car img'),
+        currentCarThumbs = carCarousel.querySelector('.current-car-thumbs')
 
     if (moduleVersion === 1) {
 
@@ -78,13 +82,33 @@ export function initializeCarouselCars() {
     if (moduleVersion === 2) {
 
       const button = newCarButton,
-        { img, alt, optA, optB, optC, optD, ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset
+        { img, alt, optA, optB, optC, optD, optALabelOverride,optBLabelOverride,optCLabelOverride,optDLabelOverride,ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset
 
       carCarousel.querySelector('h3').innerHTML = alt
       option_1.innerHTML = optA
+      if(optALabelOverride){
+        option_1_label.innerHTML = optALabelOverride
+      }else{
+        option_1_label.innerHTML = option_1_label.dataset.default
+      }
       option_2.innerHTML = optB
+      if(optBLabelOverride){
+        option_2_label.innerHTML = optBLabelOverride
+      }else{
+        option_2_label.innerHTML = option_2_label.dataset.default
+      }
       option_3.innerHTML = optC
+      if(optBLabelOverride){
+        option_3_label.innerHTML = optCLabelOverride
+      }else{
+        option_3_label.innerHTML = option_3_label.dataset.default
+      }
       option_4.innerHTML = optD
+      if(optDLabelOverride){
+        option_4_label.innerHTML = optDLabelOverride
+      }else{
+        option_4_label.innerHTML = option_4_label.dataset.default
+      }
       cta_1.innerHTML = ctaAText
       cta_1.href = ctaAUrl
       cta_1.title = ctaATitle

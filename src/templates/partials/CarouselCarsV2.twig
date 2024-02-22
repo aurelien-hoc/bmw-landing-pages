@@ -24,19 +24,19 @@
                 <div class="container">
                     <ul>
                         <li>
-                            <h4>{{ data.opt_1 }}</h4>
+                            <h4 data-default="{{ data.opt_1 }}">{% if data.cars[0].opt_1_label_override %} {{ data.cars[0].opt_1_label_override }}{% else %}{{ data.opt_1 }}{% endif %}</h4>
                             <p>{{ data.cars[0].opt_1 }}</p>
                         </li>
                         <li>
-                            <h4>{{ data.opt_2 }}</h4>
+                            <h4 data-default="{{ data.opt_2 }}">{% if data.cars[0].opt_2_label_override %} {{ data.cars[0].opt_2_label_override }}{% else %}{{ data.opt_2 }}{% endif %}</h4>
                             <p>{{ data.cars[0].opt_2 }}</p>
                         </li>
                         <li>
-                            <h4>{{ data.opt_3 }}</h4>
+                            <h4 data-default="{{ data.opt_3 }}">{% if data.cars[0].opt_3_label_override %} {{ data.cars[0].opt_3_label_override }}{% else %}{{ data.opt_3 }}{% endif %}</h4>
                             <p>{{ data.cars[0].opt_3 }}</p>
                         </li>
                         <li>
-                            <h4>{{ data.opt_4 }}</h4>
+                            <h4 data-default="{{ data.opt_4 }}">{% if data.cars[0].opt_4_label_override %} {{ data.cars[0].opt_4_label_override }}{% else %}{{ data.opt_4 }}{% endif %}</h4>
                             <p>{{ data.cars[0].opt_4 }}</p>
                         </li>
                     </ul>
@@ -63,9 +63,21 @@
 
                                     <button data-img="{{ car.img_full }}"
                                             data-alt="{{ car.model_name }}"
+                                            {% if car.opt_1_label_override %}
+                                                data-opt-a-label-override="{{ car.opt_1_label_override }}"
+                                            {% endif %}
                                             data-opt-a="{{ car.opt_1 }}"
+                                            {% if car.opt_2_label_override %}
+                                                data-opt-b-label-override="{{ car.opt_2_label_override }}"
+                                            {% endif %}
                                             data-opt-b="{{ car.opt_2 }}"
+                                            {% if car.opt_3_label_override %}
+                                                data-opt-c-label-override="{{ car.opt_3_label_override }}"
+                                            {% endif %}
                                             data-opt-c="{{ car.opt_3 }}"
+                                            {% if car.opt_4_label_override %}
+                                                data-opt-d-label-override="{{ car.opt_4_label_override }}"
+                                            {% endif %}
                                             data-opt-d="{{ car.opt_4 }}"
                                             data-cta-a-text="{{ car.button_1_text }}"
                                             data-cta-a-url="{{ car.button_1_url }}"
