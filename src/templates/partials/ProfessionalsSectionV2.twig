@@ -47,7 +47,7 @@
                     {% if data.button_container %}<div class="button-container">{% endif %}
                     {% if data.button_text and data.button_title and data.button_url %}
                         <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
-                            <a target="_parent" class="button-block{% if data.button_style %} {{ data.button_style }}{% else %} button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                            <a {% if data.button_target_blank %}target="_blank" {% else %}target="_parent"{% endif %} class="button-block{% if data.button_style %} {{ data.button_style }}{% else %} button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
                         </div>
                     {% endif %}
                     {% if data.button_2_text and data.button_2_title and data.button_2_url %}
