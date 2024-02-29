@@ -55,30 +55,13 @@
                 <div class="container">
                     <div class="glide__track" data-glide-el="track">
                         <ul class="glide__slides carousel-cars-btns texts-carousel-list">
-
                             {% for car in data.cars %}
-
                                 <li class="glide__slide">
-
-
-                                    <button data-img="{{ car.img_full }}"
-                                            data-alt="{{ car.model_name }}"
-                                            {% if car.opt_1_label_override %}
-                                                data-opt-a-label-override="{{ car.opt_1_label_override }}"
-                                            {% endif %}
-                                            data-opt-a="{{ car.opt_1 }}"
-                                            {% if car.opt_2_label_override %}
-                                                data-opt-b-label-override="{{ car.opt_2_label_override }}"
-                                            {% endif %}
-                                            data-opt-b="{{ car.opt_2 }}"
-                                            {% if car.opt_3_label_override %}
-                                                data-opt-c-label-override="{{ car.opt_3_label_override }}"
-                                            {% endif %}
-                                            data-opt-c="{{ car.opt_3 }}"
-                                            {% if car.opt_4_label_override %}
-                                                data-opt-d-label-override="{{ car.opt_4_label_override }}"
-                                            {% endif %}
-                                            data-opt-d="{{ car.opt_4 }}"
+                                    <button data-img="{{ car.img_full }}" data-alt="{{ car.model_name }}"
+                                            {% if car.opt_1_label_override %}data-opt-a-label-override="{{ car.opt_1_label_override }}"{% endif %} data-opt-a="{{ car.opt_1 }}"
+                                            {% if car.opt_2_label_override %}data-opt-b-label-override="{{ car.opt_2_label_override }}"{% endif %} data-opt-b="{{ car.opt_2 }}"
+                                            {% if car.opt_3_label_override %}data-opt-c-label-override="{{ car.opt_3_label_override }}"{% endif %} data-opt-c="{{ car.opt_3 }}"
+                                            {% if car.opt_4_label_override %}data-opt-d-label-override="{{ car.opt_4_label_override }}"{% endif %} data-opt-d="{{ car.opt_4 }}"
                                             data-cta-a-text="{{ car.button_1_text }}"
                                             data-cta-a-url="{{ car.button_1_url }}"
                                             data-cta-a-title="{{ car.button_1_title }}"
@@ -86,8 +69,7 @@
                                             data-cta-b-text="{{ car.button_2_text }}"
                                             data-cta-b-url="{{ car.button_2_url }}"
                                             data-cta-b-title="{{ car.button_2_title }}"
-                                            data-cta-b-style="{{ car.button_2_style }}"
-                                    >
+                                            data-cta-b-style="{{ car.button_2_style }}">
                                         <span class="carousel-cars-thumbs">
                                             <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
                                         </span>
