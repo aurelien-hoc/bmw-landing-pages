@@ -2,8 +2,78 @@
 
 {% block content %}
     {% set data = {
+        'section_id': 'BMW_ASSURANCE',
+        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
+        'subtitle_before': 'Assurez votre BMW avec sérénité.',
+        'title': 'L’ASSURANCE AUTO : <br>BMW ASSURANCE<sup>1</sup>',
+        'img_src': 'img/assurance/infographie-bmw-assurance.png',
+        'img_src_mobile': 'img/assurance/infographie-bmw-assurance.png',
+        'image_text_mention': '',
+        'list_custom_icon': ListBlueCheckIcon,
+        'icon_hover_image': '',
+        'img_alt': 'Openlease',
+        'image_left': false,
+        'light_background': false,
+        'dark_image': false,
+        'clickable_image': false,
+        'clickable_image_link_target': '',
+        'clickable_image_link_url': '',
+        'button_url': 'https://www.assurance-bmw.fr/?utm_source=site_brand&utm_medium=link&utm_campaign=page_assurance',
+        'button_text': 'En savoir plus',
+        'button_title': 'En savoir plus',
+        'button_2_target_blank' : true,
+        'button_2_style': "button-black-outline",
+        'button_2_url': 'https://www.tarifassurance-bmw.fr/',
+        'button_2_text': 'Estimez votre tarif en ligne',
+        'button_2_title': 'Estimez votre tarif en ligne',
+        'button_2_target_blank' : true,
+        'image_width_desktop': '50%',
+        'image_margin_desktop': '3%',
+        'text': "<p>Voyagez l’esprit tranquille en bénéficiant d’un haut niveau de couverture grâce à l’assurance « Tous Risques » BMW Assurance<sup>1</sup>. Vous profitez d’une <strong>protection complète</strong> pour garantir votre BMW, vos effets personnels, et vous-même. Modulable, <strong>vous pouvez l’étoffer de garanties supplémentaires</strong> pour répondre parfaitement à vos besoins (formule petit kilométrage, conduite sur circuit, etc...). <br><br>BMW Assurance<sup>1</sup>, c'est aussi une offre spécifique pour votre BMW 100% électrique :</p>",
+        'list' : [
+            {
+                'text': "Prise en charge du câble électrique de votre véhicule en cas de vol ou de détérioration dans la limite d'un sinistre par an.",
+            },
+            {
+                'text': 'En cas de décharge totale de la batterie de votre véhicule, vous êtes remorqué vers la borne de recharge la plus proche.',
+            },
+        ],
+    }%}
+    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
+    {{ ProfessionalsSectionV2.render(data) }}
+
+    {% set data = {
         'section_id': '',
-        'extraClasses': 'nm h2-33 text-light s-padding-bottom-30',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue increase-number-size',
+        'subtitle_before': 'Une souscription simple et rapide.',
+        'title': 'PROFITEZ DE L’ASSURANCE AUTO POUR VOTRE BMW :',
+        'steps' : [
+            {
+                'title': "Demandez votre tarification",
+                'text': "Estimez votre tarif en quelques clics sur <a href='https://www.assurance-bmw.fr/'>www.assurance-bmw.fr</a> ou contactez un conseiller BMW Assurance au <a href='tel:09 70 80 88 82'>09 70 80 88 82.</a>",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Demandez votre tarification",
+            },
+            {
+                'title': "Obtenez votre devis",
+                'text': "Vous recevez une offre personnalisée pour votre BMW et adaptée à vos besoins.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Obtenez votre devis",
+            },
+            {
+                'title': "Finalisez votre souscription",
+                'text': "Convenez d’un rendez-vous téléphonique avec un conseiller BMW pour finaliser votre souscription.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Finalisez votre souscription",
+            },
+        ],
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
+
+    {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50',
         'title': 'L’EXCELLENCE JUSQUE DANS VOS CHOIX D’ASSURANCES.',
         'list' : [
             {
@@ -270,70 +340,6 @@
     {#{% set VideoPlayIcon %}
         {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
     {% endset %}#}
-    {% set data = {
-        'section_id': 'BMW_ASSURANCE',
-        'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-70 keep-title-with-content-on-mobile',
-        'subtitle_before': 'Assurez votre BMW avec sérénité.',
-        'title': 'L’ASSURANCE AUTO : <br>BMW ASSURANCE<sup>1</sup>',
-        'img_src': 'img/assurance/infographie-bmw-assurance.png',
-        'img_src_mobile': 'img/assurance/infographie-bmw-assurance.png',
-        'image_text_mention': '',
-        'list_custom_icon': ListBlueCheckIcon,
-        'icon_hover_image': '',
-        'img_alt': 'Openlease',
-        'image_left': false,
-        'light_background': false,
-        'dark_image': false,
-        'clickable_image': false,
-        'clickable_image_link_target': '',
-        'clickable_image_link_url': '',
-        'button_url': 'https://www.assurance-bmw.fr/?utm_source=site_brand&utm_medium=link&utm_campaign=page_assurance',
-        'button_text': 'En savoir plus',
-        'button_title': 'En savoir plus',
-        'button_target_blank' : true,
-        'image_width_desktop': '50%',
-        'image_margin_desktop': '3%',
-        'text': "<p>Voyagez l’esprit tranquille en bénéficiant d’un haut niveau de couverture grâce à l’assurance « Tous Risques » BMW Assurance<sup>1</sup>. Vous profitez d’une <strong>protection complète</strong> pour garantir votre BMW, vos effets personnels, et vous-même. Modulable, <strong>vous pouvez l’étoffer de garanties supplémentaires</strong> pour répondre parfaitement à vos besoins (formule petit kilométrage, conduite sur circuit, etc...). <br><br>BMW Assurance<sup>1</sup>, c'est aussi une offre spécifique pour votre BMW 100% électrique :</p>",
-        'list' : [
-            {
-                'text': "Prise en charge du câble électrique de votre véhicule en cas de vol ou de détérioration dans la limite d'un sinistre par an.",
-            },
-            {
-                'text': 'En cas de décharge totale de la batterie de votre véhicule, vous êtes remorqué vers la borne de recharge la plus proche.',
-            },
-        ],
-    }%}
-    {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
-    {{ ProfessionalsSectionV2.render(data) }}
-
-    {% set data = {
-        'section_id': '',
-        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue increase-number-size',
-        'subtitle_before': 'Une souscription simple et rapide.',
-        'title': 'PROFITEZ DE L’ASSURANCE AUTO POUR VOTRE BMW :',
-        'steps' : [
-            {
-                'title': "Demandez votre tarification",
-                'text': "Estimez votre tarif en quelques clics sur <a href='https://www.assurance-bmw.fr/'>www.assurance-bmw.fr</a> ou contactez un conseiller BMW Assurance au <a href='tel:09 70 80 88 82'>09 70 80 88 82.</a>",
-                'icon_src': 'img/reprise/reprise-list-1.svg',
-                'icon_alt': "Demandez votre tarification",
-            },
-            {
-                'title': "Obtenez votre devis",
-                'text': "Vous recevez une offre personnalisée pour votre BMW et adaptée à vos besoins.",
-                'icon_src': 'img/reprise/reprise-list-2.svg',
-                'icon_alt': "Obtenez votre devis",
-            },
-            {
-                'title': "Finalisez votre souscription",
-                'text': "Convenez d’un rendez-vous téléphonique avec un conseiller BMW pour finaliser votre souscription.",
-                'icon_src': 'img/reprise/reprise-list-3.svg',
-                'icon_alt': "Finalisez votre souscription",
-            },
-        ],
-    }%}
-    {% import 'partials/StepsSection.twig' as StepsSection %}
-    {{ StepsSection.render(data) }}
 
     {% set data = {
         'section_id': 'DI+',
