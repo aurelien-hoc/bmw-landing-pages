@@ -3,35 +3,6 @@
 {% block content %}
     {% set data = {
         'section_id': '',
-        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue increase-number-size',
-        'subtitle_before': 'Une souscription simple et rapide.',
-        'title': 'PROFITEZ DE L’ASSURANCE AUTO POUR VOTRE BMW :',
-        'steps' : [
-            {
-                'title': "Demandez votre tarification",
-                'text': "Estimez votre tarif en quelques clics sur <a href='https://www.assurance-bmw.fr/'>www.assurance-bmw.fr</a> ou contactez un conseiller BMW Assurance au <a href='tel:09 70 80 88 82'>09 70 80 88 82.</a>",
-                'icon_src': 'img/reprise/reprise-list-1.svg',
-                'icon_alt': "Demandez votre tarification",
-            },
-            {
-                'title': "Obtenez votre devis",
-                'text': "Vous recevez une offre personnalisée pour votre BMW et adaptée à vos besoins.",
-                'icon_src': 'img/reprise/reprise-list-2.svg',
-                'icon_alt': "Obtenez votre devis",
-            },
-            {
-                'title': "Finalisez votre souscription",
-                'text': "Convenez d’un rendez-vous téléphonique avec un conseiller BMW pour finaliser votre souscription.",
-                'icon_src': 'img/reprise/reprise-list-3.svg',
-                'icon_alt': "Finalisez votre souscription",
-            },
-        ],
-    }%}
-    {% import 'partials/StepsSection.twig' as StepsSection %}
-    {{ StepsSection.render(data) }}
-
-    {% set data = {
-        'section_id': '',
         'extraClasses': 'nm h2-33 text-light s-padding-50',
         'title': 'L’EXCELLENCE JUSQUE DANS VOS CHOIX D’ASSURANCES.',
         'list' : [
@@ -294,6 +265,35 @@
     {{ SimpleTableSlidable.render(data) }}
 
     {% set data = {
+        'section_id': '',
+        'extraClasses': 'nm h2-33 text-light s-padding-50 style-icons-round-blue section-light-blue increase-number-size',
+        'subtitle_before': 'Une souscription simple et rapide.',
+        'title': 'PROFITEZ DE L’ASSURANCE AUTO POUR VOTRE BMW :',
+        'steps' : [
+            {
+                'title': "Demandez votre tarification",
+                'text': "Estimez votre tarif en quelques clics sur <a href='https://www.assurance-bmw.fr/'>www.assurance-bmw.fr</a> ou contactez un conseiller BMW Assurance au <a href='tel:09 70 80 88 82'>09 70 80 88 82.</a>",
+                'icon_src': 'img/reprise/reprise-list-1.svg',
+                'icon_alt': "Demandez votre tarification",
+            },
+            {
+                'title': "Obtenez votre devis",
+                'text': "Vous recevez une offre personnalisée pour votre BMW et adaptée à vos besoins.",
+                'icon_src': 'img/reprise/reprise-list-2.svg',
+                'icon_alt': "Obtenez votre devis",
+            },
+            {
+                'title': "Finalisez votre souscription",
+                'text': "Convenez d’un rendez-vous téléphonique avec un conseiller BMW pour finaliser votre souscription.",
+                'icon_src': 'img/reprise/reprise-list-3.svg',
+                'icon_alt': "Finalisez votre souscription",
+            },
+        ],
+    }%}
+    {% import 'partials/StepsSection.twig' as StepsSection %}
+    {{ StepsSection.render(data) }}
+
+    {% set data = {
         'section_id': 'BMW_ASSURANCE',
         'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-50 keep-title-with-content-on-mobile',
         'subtitle_before': 'Assurez votre BMW avec sérénité.',
@@ -340,11 +340,11 @@
     {% set data = {
         'section_id': 'video-bmw-LOA',
         'extraClasses': 'nm s-padding-50 h2-33 h3-24',
-        'title': 'BMW Assurance | Assurez votre BMW avec sérénité',
+        'title': 'BMW Assurance | Assurez votre BMW avec sérénité.',
         'clickable_image': true,
         'icon_hover_image': VideoPlayIcon,
         'img_src': 'img/assurance/assurez-votre-BMW-serenite.jpg',
-        'img_alt': 'BMW Assurance | Assurez votre BMW avec sérénité',
+        'img_alt': 'BMW Assurance | Assurez votre BMW avec sérénité.',
         'clickable_image_link_target': '_blank',
         'clickable_image_link_url': 'https://www.youtube.com/watch?v=zd6pKEU5_PA',
 
