@@ -24,7 +24,7 @@ export function initializeCarouselCars() {
 
       // get
       const button = newCarButton,
-        { img, alt, optA, optB, optC, optD, ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset,
+        { img, alt, optA, optB, optC, optD, optAHide, optBHide, optCHide, optDHide, ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset,
         currentThumbs = currentCarThumbs.innerHTML,
         currentImg = main_image,
         currentAlt = currentImg.alt,
@@ -82,28 +82,54 @@ export function initializeCarouselCars() {
     if (moduleVersion === 2) {
 
       const button = newCarButton,
-        { img, alt, optA, optB, optC, optD, optALabelOverride,optBLabelOverride,optCLabelOverride,optDLabelOverride,ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset
+        { img, alt, optA, optB, optC, optD, optAHide, optBHide, optCHide, optDHide,  optALabelOverride,optBLabelOverride,optCLabelOverride,optDLabelOverride,ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset
 
       carCarousel.querySelector('h3').innerHTML = alt
+
+      const liOptionA = document.querySelector('.option-1'),
+       liOptionB = document.querySelector('.option-2'),
+       liOptionC = document.querySelector('.option-3'),
+       liOptionD = document.querySelector('.option-4')
+
       option_1.innerHTML = optA
+      if(optAHide === 'true') {
+        liOptionA.classList.add('hide')
+      } else {
+        liOptionA.classList.remove('hide')
+      }
       if(optALabelOverride){
         option_1_label.innerHTML = optALabelOverride
       }else{
         option_1_label.innerHTML = option_1_label.dataset.default
       }
       option_2.innerHTML = optB
+      if(optBHide === 'true') {
+        liOptionB.classList.add('hide')
+      } else {
+        liOptionB.classList.remove('hide')
+      }
       if(optBLabelOverride){
         option_2_label.innerHTML = optBLabelOverride
       }else{
         option_2_label.innerHTML = option_2_label.dataset.default
       }
       option_3.innerHTML = optC
+      if(optCHide === 'true') {
+        liOptionC.classList.add('hide')
+      } else {
+        liOptionC.classList.remove('hide')
+      }
       if(optBLabelOverride){
         option_3_label.innerHTML = optCLabelOverride
       }else{
         option_3_label.innerHTML = option_3_label.dataset.default
       }
       option_4.innerHTML = optD
+      if(optDHide === 'true') {
+        liOptionD.classList.add('hide')
+      } else {
+        liOptionD.classList.remove('hide')
+      }
       if(optDLabelOverride){
         option_4_label.innerHTML = optDLabelOverride
       }else{
@@ -118,7 +144,8 @@ export function initializeCarouselCars() {
       cta_2.title = ctaBTitle
       cta_2.classList = ctaBStyle
 
-      if (v2ClickOption) {
+
+        if (v2ClickOption) {
         const activeSlideIndex = Array.from(carCarousel.querySelectorAll('.carousel-cars-btns li:not(.glide__slide--clone)')).findIndex(li => li.contains(button)),
               correspondingDot = carCarousel.querySelectorAll('.glide__bullet')[activeSlideIndex]
 

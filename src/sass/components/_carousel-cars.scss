@@ -248,6 +248,10 @@
       }
     }
   }
+
+  .hide {
+    display: none !important;
+  }
 }
 
 .carousel-cars {
@@ -434,7 +438,7 @@
     padding: 0;
     list-style: none;
     gap: 30px;
-    justify-content: space-between;
+    justify-content: space-evenly;
 
     @media (min-width: 769px) {
       gap: 120px;
