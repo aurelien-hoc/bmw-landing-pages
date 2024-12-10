@@ -1,0 +1,7 @@
+<svg width="98" height="98" viewBox="0 0 98 98" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <circle fill="#FFF" cx="49" cy="49" r="49"/>
+        <circle stroke="#28292A" stroke-width="4" fill="#FFF" cx="49" cy="49" r="40"/>
+        <path fill="#28292A" d="M38 29v39l34-19.5z"/>
+    </g>
+</svg>
