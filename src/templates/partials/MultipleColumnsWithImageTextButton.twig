@@ -15,8 +15,14 @@
             {% if data.columns %}
                 {% for item in data.columns %}
                     <div class="column">
+                        {% if item.img_url %}
+                            <a href="{{ item.img_url }}" target="_blank">
+                        {% endif %}
                         {% if item.img_src %}
-                            <img src="{{ item.img_src }}" alt="{{ item.img_alt }}" class="img-fluid">
+                            <img src="{{ item.img_src }}" alt="{{ item.img_alt }}" class="img-fluid image-round">
+                        {% endif %}
+                        {% if item.img_url %}
+                            </a>
                         {% endif %}
                         {% if item.title %}
                             <h3>{{ item.title }}</h3>
