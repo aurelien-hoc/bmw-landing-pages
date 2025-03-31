@@ -1,0 +1,52 @@
+{% macro render(data) %}{% spaceless %}
+<section class="section-two-columns-with-image-and-text-below{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" {% if data.section_id %}id="{{ data.section_id }}"{% endif %} style="--column-left-width: {% if data.column_left_width %}{{ data.column_left_width }} !important;{% else %}48%;{% endif %} --column-right-width: {% if data.column_right_width %}{{ data.column_right_width }} !important;{% else %}48%;{% endif %} --column-space: {% if data.column_space %}{{ data.column_space }} !important;{% else %}4%;{% endif %}">
+    <div class="container">
+        <div class="header">
+            <div class="headlines" style="width:85%">
+                {% if data.subtitle_before %}
+                    <h3 class="subtitle_before">{{ data.subtitle_before }}</h3>
+                {% endif %}
+                {% if data.title %}
+                    <h2>{{ data.title }}</h2>
+                {% endif %}
+                {% if data.subtitle %}
+                    <h3 class="subtitle" >{{ data.subtitle }}</h3>
+                {% endif %}
+                {% if data.subtext %}
+                    <p style="font-size:1.5rem">{{ data.subtext }}</p>
+                {% endif %}
+            </div>
+            {% if data.button_text and data.button_title and data.button_url %}
+                <div class="{% if data.button_align %}{{ data.button_align }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block {% if data.button_style %} {{ data.button_style }}{% else %}button-blue{% endif %}" href="{{ data.button_url }}" title="{{ data.button_title }}">{{ data.button_text }}</a>
+                </div>
+            {% endif %}
+        </div>
+        <div class="container-image">
+            <div class="column-left">
+                <img src="{{ data.img_src_left }}" alt="{{ data.img_alt_left }}" class="img-fluid" loading="lazy">
+            </div>
+            <div class="column-right">
+                {{ data.text|raw }}
+            </div>
+        </div>
+        <div class="text-below" style="display:flex">
+            {% if data.button_bottom_text and data.button_bottom_title and data.button_bottom_url %}
+                <div class="{% if data.button_bottom_align %}{{ data.button_bottom_align }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block {% if data.button_bottom_style %} {{ data.button_bottom_style }}{% else %}button-blue{% endif %}" href="{{ data.button_bottom_url }}" title="{{ data.button_bottom_title }}">{{ data.button_bottom_text }}</a>
+                </div>
+            {% endif %}
+            {% if data.button_link_text and data.button_link_title and data.button_link_url %}
+                <div class="{% if data.button_link_align %}{{ data.button_link_align }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block{% if data.button_link_style %} {{ data.button_link_style }}{% else %} button-blue{% endif %}" href="{{ data.button_link_url }}" title="{{ data.button_link_title }}">{{ data.button_link_text }}</a>
+                </div>
+            {% endif %}
+            {% if data.button_link_text_2 and data.button_link_title_2 and data.button_link_url_2 %}
+                <div class="{% if data.button_link_align_2 %}{{ data.button_link_align_2 }}{% else %}button-center{% endif %}">
+                    <a target="_parent" class="button-block{% if data.button_link_style_2 %} {{ data.button_link_style_2 }}{% else %} button-blue{% endif %}" href="{{ data.button_link_url_2 }}" title="{{ data.button_link_title_2 }}">{{ data.button_link_text_2 }}</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endspaceless %}{% endmacro %}
