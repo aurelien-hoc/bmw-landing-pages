@@ -25,7 +25,7 @@
                 'icon_alt': "Des offres sur mesure",
             },
         ],
-    }%}
+    } %}
     {% import 'partials/ListWithIconsSection.twig' as ListWithIconsSection %}
     {{ ListWithIconsSection.render(data) }}
 
@@ -50,217 +50,302 @@
         'btn-hide': true,
         'bottom_legal_marks': [
             {
-                'text': "GVA (Garantie Valeur d’Achat) – GPF (Garantie Perte Financière) – PF (Perte Financière)",
+                'text': "GVA (Garantie Valeur d’Achat) – GPF (Garantie Perte Financière) – PF (Perte Financière) - BPS (BMW Premium Selection)",
             },
         ],
         'column_slides' : [
             {
                 'columns': [
+                {
+                    'lines': [
                     {
-                        'lines': [
-                            {
-                                'title': "Location avec Option d’Achat (LOA)",
-                            },
-                            {
-                                'title': "Location Longue Durée (LLD)",
-                            },
-                            {
-                                'title': "Crédit",
-                            },
-                            {
-                                'title': "OpenLease",
-                            },
-                        ]
+                        'title': "Location avec Option d’Achat (LOA)",
+                    },
+                    {
+                        'title': "Location Longue Durée (LLD)",
+                    },
+                    {
+                        'title': "Crédit",
+                    },
+                    {
+                        'title': "OpenLease",
+                    },
+                    {
+                        'title': "Crédit Ballon (uniquement pour les véhicules d’occasion)",
                     },
                 ]
+                },
+            ]
             },
             {
                 'top_label': "Assurance Auto",
                 'top_label_link': "#BMW_ASSURANCE",
                 'top_label_link_title': "BMW Assurance",
                 'columns': [
+                {
+                    'lines': [
                     {
-                        'lines': [
-                            {
-                                'slide_color': '#68A7FF',
-                                'center_element': true,
-                                'title': "Location avec Option d’Achat (LOA)",
-                                'data': "",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'slide_color': '#1C69D4',
-                                'center_element': true,
-                                'title': "Location Longue Durée (LLD)",
-                                'data': "",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'slide_color': '#023579',
-                                'center_element': true,
-                                'title': "Crédit",
-                                'data': "",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'slide_color': '#28292A',
-                                'center_element': true,
-                                'title': "OpenLease",
-                                'data': "",
-                                'icon': ValidIcon,
-                            }
-                        ]
+                        'slide_color': '#68A7FF',
+                        'center_element': true,
+                        'title': "Location avec Option d’Achat (LOA)",
+                        'data': "",
+                        'icon': ValidIcon,
                     },
+                    {
+                        'slide_color': '#1C69D4',
+                        'center_element': true,
+                        'title': "Location Longue Durée (LLD)",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#023579',
+                        'center_element': true,
+                        'title': "Crédit",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#28292A',
+                        'center_element': true,
+                        'title': "OpenLease",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#0095AA',
+                        'center_element': true,
+                        'title': "Crédit Ballon",
+                        'data': "",
+                        'icon': ValidIcon,
+                    }
                 ]
+                },
+            ]
             },
             {
                 'top_label': "Protection Personnelle",
                 'top_label_link': "#DI+",
                 'top_label_link_title': "DI+",
                 'columns': [
+                {
+                    'lines': [
                     {
-                        'lines': [
-                            {
-                                'slide_color': '#68A7FF',
-                                'center_element': true,
-                                'title': "Location avec Option d’Achat (LOA)",
-                                'data': "",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'slide_color': '#1C69D4',
-                                'opacity': '0.214',
-                                'center_element': true,
-                                'title': "Location Longue Durée (LLD)",
-                                'data': "",
-                                'icon': InvalidIcon,
-                            },
-                            {
-                                'slide_color': '#023579',
-                                'center_element': true,
-                                'title': "Crédit",
-                                'data': "",
-                                'icon': ValidIcon,
-                            },
-                            {
-                                'slide_color': '#28292A',
-                                'opacity': '0.214',
-                                'center_element': true,
-                                'title': "OpenLease",
-                                'data': "",
-                                'icon': InvalidIcon,
-                            }
-                        ]
+                        'slide_color': '#68A7FF',
+                        'center_element': true,
+                        'title': "Location avec Option d’Achat (LOA)",
+                        'data': "",
+                        'icon': ValidIcon,
                     },
+                    {
+                        'slide_color': '#1C69D4',
+                        'opacity': '0.214',
+                        'center_element': true,
+                        'title': "Location Longue Durée (LLD)",
+                        'data': "",
+                        'icon': InvalidIcon,
+                    },
+                    {
+                        'slide_color': '#023579',
+                        'center_element': true,
+                        'title': "Crédit",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#28292A',
+                        'opacity': '0.214',
+                        'center_element': true,
+                        'title': "OpenLease",
+                        'data': "",
+                        'icon': InvalidIcon,
+                    },
+                    {
+                        'slide_color': '#0095AA',
+                        'center_element': true,
+                        'title': "Crédit Ballon",
+                        'data': "",
+                        'icon': ValidIcon,
+                    }
                 ]
+                },
+            ]
             },
             {
                 'top_label': "Protections Financières",
                 'top_label_links': [
-                    {
-                        'link': '#PROTECTION_FINANCIÈRES',
-                        'title': "GVA",
-                    },
-                    {
-                        'link': '#PROTECTION_FINANCIÈRES',
-                        'title': "GPF",
-                    },
-                    {
-                        'link': '#PROTECTION_FINANCIÈRES',
-                        'title': "PF",
-                    }
-                ],
+                {
+                    'link': '#PROTECTION_FINANCIÈRES',
+                    'title': "GVA",
+                },
+                {
+                    'link': '#PROTECTION_FINANCIÈRES',
+                    'title': "GPF",
+                },
+                {
+                    'link': '#PROTECTION_FINANCIÈRES',
+                    'title': "PF",
+                }
+            ],
                 'columns': [
+                {
+                    'lines': [
                     {
-                        'lines': [
-                            {
-                                'center_element': true,
-                                'title': "Location avec Option d’Achat (LOA)",
-                                'data': "",
-                                'icons': [
-                                    {
-                                        'slide_color': '#68A7FF',
-                                        'icon': ValidIcon,
-                                    },
-                                    {
-                                        'slide_color': '#68A7FF',
-                                        'icon': ValidIcon,
-                                    },
-                                    {
-                                        'slide_color': '#1C69D4',
-                                        'opacity': '0.214',
-                                        'icon': InvalidIcon,
-                                    }
-                                ],
-                            },
-                            {
-                                'center_element': true,
-                                'title': "Location Longue Durée (LLD)",
-                                'data': "",
-                                'icons': [
-                                    {
-                                        'slide_color': '#1C69D4',
-                                        'opacity': '0.214',
-                                        'icon': InvalidIcon,
-                                    },
-                                    {
-                                        'slide_color': '#1C69D4',
-                                        'opacity': '0.214',
-                                        'icon': InvalidIcon,
-                                    },
-                                    {
-                                        'slide_color': '#1C69D4',
-                                        'icon': ValidIcon,
-                                    }
-                                ],
-                            },
+                        'center_element': true,
+                        'title': "Location avec Option d’Achat (LOA)",
+                        'data': "",
+                        'icons': [
                         {
-                            'center_element': true,
-                            'title': "Crédit",
-                            'data': "",
-                            'icons': [
-                                {
-                                    'slide_color': '#023579',
-                                    'icon': ValidIcon,
-                                },
-                                {
-                                    'slide_color': '#023579',
-                                    'icon': ValidIcon,
-                                },
-                                {
-                                    'slide_color': '#023579',
-                                    'opacity': '0.214',
-                                    'icon': InvalidIcon,
-                                }
-                            ],
+                            'slide_color': '#68A7FF',
+                            'icon': ValidIcon,
                         },
                         {
-                            'center_element': true,
-                            'title': "OpenLease",
-                            'data': "",
-                            'icons': [
-                                {
-                                    'slide_color': '#28292A',
-                                    'opacity': '0.214',
-                                    'icon': InvalidIcon,
-                                },
-                                {
-                                    'slide_color': '#28292A',
-                                    'opacity': '0.214',
-                                    'icon': InvalidIcon,
-                                },
-                                {
-                                    'slide_color': '#28292A',
-                                    'icon': ValidIcon,
-                                }
-                            ],
+                            'slide_color': '#68A7FF',
+                            'icon': ValidIcon,
                         },
-                        ]
+                        {
+                            'slide_color': '#1C69D4',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        },
+                    ],
+                    },
+                    {
+                        'center_element': true,
+                        'title': "Location Longue Durée (LLD)",
+                        'data': "",
+                        'icons': [
+                        {
+                            'slide_color': '#1C69D4',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        },
+                        {
+                            'slide_color': '#1C69D4',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        },
+                        {
+                            'slide_color': '#1C69D4',
+                            'icon': ValidIcon,
+                        },
+                    ],
+                    },
+                    {
+                        'center_element': true,
+                        'title': "Crédit",
+                        'data': "",
+                        'icons': [
+                        {
+                            'slide_color': '#023579',
+                            'icon': ValidIcon,
+                        },
+                        {
+                            'slide_color': '#023579',
+                            'icon': ValidIcon,
+                        },
+                        {
+                            'slide_color': '#023579',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        }
+                    ],
+                    },
+                    {
+                        'center_element': true,
+                        'title': "OpenLease",
+                        'data': "",
+                        'icons': [
+                        {
+                            'slide_color': '#28292A',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        },
+                        {
+                            'slide_color': '#28292A',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        },
+                        {
+                            'slide_color': '#28292A',
+                            'icon': ValidIcon,
+                        }
+                    ],
+                    },
+                    {
+                        'center_element': true,
+                        'title': "Crédit Ballon",
+                        'data': "",
+                        'icons': [
+                        {
+                            'slide_color': '#0095AA',
+                            'icon': ValidIcon,
+                        },
+                        {
+                            'slide_color': '#0095AA',
+                            'icon': ValidIcon,
+                        },
+                        {
+                            'slide_color': '#28292A',
+                            'opacity': '0.214',
+                            'icon': InvalidIcon,
+                        }
+                    ],
                     },
                 ]
+                },
+            ]
+            },
+            {
+                'top_label': "Extension de garantie (uniquement pour les véhicules d’occasion) ",
+                'top_label_link': "#",
+                'top_label_link_title': "BPS",
+                'columns': [
+                {
+                    'lines': [
+                    {
+                        'slide_color': '#68A7FF',
+                        'center_element': true,
+                        'title': "Location avec Option d’Achat (LOA)",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#28292A',
+                        'opacity': '0.214',
+                        'center_element': true,
+                        'title': "Location Longue Durée (LLD)",
+                        'data': "",
+                        'icon': InvalidIcon,
+                    },
+                    {
+                        'slide_color': '#023579',
+                        'center_element': true,
+                        'title': "Crédit",
+                        'data': "",
+                        'icon': ValidIcon,
+                    },
+                    {
+                        'slide_color': '#28292A',
+                        'opacity': '0.214',
+                        'center_element': true,
+                        'title': "OpenLease",
+                        'data': "",
+                        'icon': InvalidIcon,
+                    },
+                    {
+                        'slide_color': '#0095AA',
+                        'center_element': true,
+                        'title': "Crédit Ballon",
+                        'data': "",
+                        'icon': ValidIcon,
+                    }
+                ]
+                },
+            ]
             },
         ],
-    }%}
+    } %}
     {% import 'partials/SimpleTableSlidable.twig' as SimpleTableSlidable %}
     {{ SimpleTableSlidable.render(data) }}
 
@@ -289,7 +374,7 @@
                 'icon_alt': "Finalisez votre souscription",
             },
         ],
-    }%}
+    } %}
     {% import 'partials/StepsSection.twig' as StepsSection %}
     {{ StepsSection.render(data) }}
 
@@ -330,7 +415,7 @@
                 'text': 'En cas de décharge totale de la batterie de votre véhicule, vous êtes remorqué vers la borne de recharge la plus proche.',
             },
         ],
-    }%}
+    } %}
     {% import 'partials/ProfessionalsSectionV2.twig' as ProfessionalsSectionV2 %}
     {{ ProfessionalsSectionV2.render(data) }}
 
@@ -346,18 +431,18 @@
         'img_src': 'img/assurance/assurez-votre-BMW-serenite.jpg',
         'img_alt': 'BMW Assurance | Assurez votre BMW avec sérénité.',
         'clickable_image_link_target': '_blank',
-        'clickable_image_link_url': 'https://www.youtube.com/watch?v=zd6pKEU5_PA',
+        'clickable_image_link_url': 'https://youtu.be/aKGP6RyQIFg?si=3T-vf5gdRPDvTAX7',
 
-    }%}
+    } %}
     {% import 'partials/EmbedVideoSection.twig' as EmbedVideoSection %}
     {{ EmbedVideoSection.render(data) }}
 
     {% set ListBlueCheckIcon %}
         {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
     {% endset %}
-    {#{% set VideoPlayIcon %}
+    {# {% set VideoPlayIcon %}
         {% include './partials/InlineSvgs/VideoPlayIcon.twig' %}
-    {% endset %}#}
+    {% endset %} #}
 
     {% set data = {
         'section_id': 'DI+',
@@ -381,7 +466,7 @@
         'button_bottom_url': 'https://www.bmw.fr/content/dam/bmw/marketFR/bmw_fr/topics/offers-and-services/bmw-financial-services/PLV_BMW_DI+_2024.pdf',
         'button_bottom_title': 'En savoir plus',
         'button_bottom_text': 'En savoir plus',
-    }%}
+    } %}
     {% import 'partials/TwoColumnsWithImageAndTextBelow.twig' as TwoColumnsWithImageAndTextBelow %}
     {{ TwoColumnsWithImageAndTextBelow.render(data) }}
 
@@ -445,7 +530,7 @@
                 'button_link_text': 'Document d’Information du Produit d’Assurance Perte Financière',
             },
         ],
-    }%}
+    } %}
     {% import 'partials/MultipleColumnsWithImageTextButton.twig' as MultipleColumnsWithImageTextButton %}
     {{ MultipleColumnsWithImageTextButton.render(data) }}
 
