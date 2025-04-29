@@ -85,6 +85,18 @@ $carouselTextBlocksAnimation : 0.7s;
         }
       }
     }
+
+    &.noCarousel {
+      @media (max-width: 768px) {
+        .glide__slides, .carousel-text-blocks-item {
+          display: block;
+          margin-bottom: 20px;
+        }
+        .glide__bullets {
+          display: none;
+        }
+      }
+    }
   }
 
   .carousel-text-blocks-item {
@@ -114,9 +126,6 @@ $carouselTextBlocksAnimation : 0.7s;
   .carousel-text-blocks-glide {
 
     @media (max-width: 768px) {
-      margin: 0 -20px;
-      padding-left: 40px;
-      //padding-right: 20px;
     }
   }
 
@@ -197,13 +206,19 @@ $carouselTextBlocksAnimation : 0.7s;
     height: auto;
   }
 
-  h3,
-  p,
-  a {
+  h3 {
 
     @media (max-width: 768px) {
       color: $color-white;
       flex-shrink: 0;
+    }
+  }
+
+  p,
+  a {
+
+    @media (max-width: 768px) {
+      color: $color-black;
     }
   }
 
@@ -275,11 +290,7 @@ $carouselTextBlocksAnimation : 0.7s;
     }
 
     polyline {
-      stroke: $color-white;
-
-      @media (min-width: 769px) {
-        stroke: $color-blue;
-      }
+      stroke: $color-blue;
     }
   }
 
@@ -298,10 +309,6 @@ $carouselTextBlocksAnimation : 0.7s;
     }
 
     @media (max-width: 768px) {
-      transition: height $carouselTextBlocksAnimation ease, opacity $carouselTextBlocksAnimation ease;
-      height: 0;
-      opacity: 0;
-      overflow: hidden;
     }
   }
 
@@ -339,6 +346,7 @@ $carouselTextBlocksAnimation : 0.7s;
     display: flex;
     flex-direction: column;
     padding: 0 15px;
+    margin: 15px 0;
   }
 
   &::before {

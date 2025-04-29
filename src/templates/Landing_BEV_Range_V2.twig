@@ -1,26 +1,7 @@
+{% set title = "Informations sur la gamme électrique" %}
 {% extends 'layouts/PageWith360.twig' %}
 
 {% block content %}
-
-    {% set data = {
-        'extra_class': 'no-border menu-white normal-case text-13 truc',
-        'menu_links' : [
-            {
-                'text': 'Découvrez les véhicules électriques',
-                'id_nav': 'decouvrez-les-vehicules-electriques',
-            },
-            {
-                'text': 'L’électromobilité par BMW',
-                'id_nav': 'l-electromobilite-par-bmw',
-            },
-            {
-                'text': 'My BMW App',
-                'id_nav': "my-bmw-app",
-            },
-        ]
-    } %}
-    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
-    {{ MenuNavSection.render(data) }}
 
     {% set ListBlueCheckIcon %}
         {% include './partials/InlineSvgs/ListBlueCheckIcon.twig' %}
@@ -35,6 +16,8 @@
         'opt_1': "À PARTIR DE :",
         'opt_3': "AUTONOMIE (WLTP), JUSQU'À :",
         'opt_4': "TEMPS DE RECHARGE :",
+        'prev_btn': "Modèle précédent",
+        'next_btn': "Modèle suivant",
         'cars' : [
             {
                 'model_name': 'BMW iX1',
@@ -170,7 +153,7 @@
 
     {% set data = {
         'section_id': 'l-electromobilite-par-bmw',
-        'extraClasses': 'version-bev-v2',
+        'extraClasses': 'version-bev-v2 noCarousel',
         'title': 'MA MOBILITÉ ÉLECTRIQUE AVEC BMW.',
         'blocks' : [
             {
@@ -181,7 +164,7 @@
                 'cta_url': "https://www.bmw.fr/fr/topics/univers/electromobility/l-autonomie.html",
                 'img_src_mobile': 'img/bev-range/cover-hub-elec-copy-3@2x.jpg',
                 'img_src_desktop': 'img/bev-range/bitmap@2x.jpg',
-                'img_alt': '###############',
+                'img_alt': '',
                 'title_over_image': "<small>BMW PRÉSENTE</small> L'AUTONOMIE",
             },
             {
@@ -192,7 +175,7 @@
                 'cta_url': "https://www.bmw.fr/fr/topics/univers/electromobility/la-recharge.html",
                 'img_src_mobile': 'img/bev-range/bitmap-copy-6@2x.jpg',
                 'img_src_desktop': 'img/bev-range/bitmap@2xfs.jpg',
-                'img_alt': '###############',
+                'img_alt': '',
                 'title_over_image': "<small>BMW PRÉSENTE</small> LA RECHARGE",
             },
             {
@@ -203,7 +186,7 @@
                 'cta_url': "https://www.bmw.fr/fr/topics/offres-et-services/bmw-financial-services/solutions-de-financement/produits.html ",
                 'img_src_mobile': 'img/bev-range/cover-hub-elec-copy-2@2x.jpg',
                 'img_src_desktop': 'img/bev-range/cover-hub-elec@2x.jpg',
-                'img_alt': '###############',
+                'img_alt': '',
                 'title_over_image': "<small>BMW PRÉSENTE</small> LES SOLUTIONS DE FINANCEMENT",
             },
         ]
@@ -252,77 +235,70 @@
             {
                 'title': 'BMW iX1 eDrive20',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie eDrive20',
+                'alt': 'A, 0g CO2/km',
             },
             {
                 'title': 'BMW iX2 xDrive30',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie xDrive30'
+                'alt': 'A, 0g CO2/km'
             },
             {
                 'title': 'BMW i4 eDrive35',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie eDrive35'
+                'alt': 'A, 0g CO2/km'
             },
             {
                 'title': 'BMW i5 eDrive40 Berline',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie eDrive40'
+                'alt': 'A, 0g CO2/km'
             },
             {
                 'title': 'BMW i5 eDrive40 Touring',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie BMW i5 eDrive40 '
+                'alt': 'A, 0g CO2/km'
             },
             {
                 'title': 'BMW iX xDrive45',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie BMW iX xDrive45'
+                'alt': 'A, 0g CO2/km'
             },
             {
                 'title': 'BMW iX3 Inspiring',
                 'src': 'img/bev-range/0-diagnostic.png',
-                'alt': 'Diagnostique énergie Inspiring'
+                'alt': 'A, 0g CO2/km'
             },
 
 
         ],
-        'html': '
-        *Véhicule éligible à l’opération "Coup de pouce Véhicules Particuliers Electriques", pour toute commande avant le 31 décembre 2025 et livraison avant le 30 juin 2026, dans le cadre du dispositif des certificats d’économies d’énergie (CEE) en vigueur. Voir conditions selon la fiche d’opération standardisée pour les particuliers (TRA-EQ-117) <a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Furldefense.com%2Fv3%2F__https%3A%2F%2Fwww.ecologie.gouv.fr%2Fpolitiques-publiques%2Foperations-standardisees-deconomies-denergie*liste-des-fiches-du-secteur-transport-8__%3BIw!!NslPjgbbnDqexg!KEFJmYCZLDZ9gAAr9uGdDTR9EqFZN2bwbZph8gPUE58zERM3HPP1_qTfYkjX54gGT94EZ-PLlU1o4Fm3LMvfOdO5qJtatEY%24&data=05%7C02%7CInes.Prime%40bmw.fr%7Cab9d2f378b464082b39608ddb7ad7e84%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638868678009891582%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=7QA6Z1sPkT9SU3n3MpHCNHEDltBGy7XGBWs0ImyQMKk%3D&reserved=0">Opérations standardisées d’économies d’énergie | Ministères Aménagement du territoire Transition écologique</a><br><br>
+        'html': "
+        <p>(1) Exemple pour une BMW iX1 eDrive20 M Sport . 1er loyer de 390€ après déduction du bonus écologique de 2000€*, suivi de 47 loyers de 390 €. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX1 eDrive20 M Sport dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 15,4 - 17,3 kWh/100km. Autonomie en cycle mixte : 427 - 474 km ; autonomie en ville : 531 - 586 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée. *Après déduction du bonus écologique de 2000 €, sous réserve d'éligibilité conformément au décret en vigueur.<br><br>
 
-        ** Eligibilité à la Prime CEE (Certificat d’Economies d’Energie) : Voir conditions selon les fiches d’opération standardisée pour les particuliers (TRA-EQ-117) et pour les personnes morales (TRA-EQ-114) : <a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.ecologie.gouv.fr%2Fpolitiques-publiques%2Foperations-standardisees-deconomies-denergie%23liste-des-fiches-du-secteur-transport-8&data=05%7C02%7CCarole.Payan-Kokkinos%40bmw.fr%7Cee5f0f82d67d4c6ab73608ddb274055e%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638862933570496368%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=Ix%2BdAsOFJTQBfYyidgboqAUqutWdBfZYnppWQL8J0VQ%3D&reserved=0">Opérations standardisées d’économies d’énergie | Ministères Aménagement du territoire Transition écologique</a><br><br>
+        Modèle présenté : BMW iX1 eDrive20 M Sport avec options à 400 €/mois. LLD 48 mois. 40 000 km.</p>
 
-        ***Eligibilité au Score environnemental minimal : L’atteinte au score environnemental minimal (fixé à 60 points) est l’un des critères d’éligibilité aux dispositifs d’aide à l’acquisition de véhicules peu polluants, pour les voitures particulières neuves électriques.<br>
-        Ce critère intervient également dans le calcul de la taxe annuelle incitative relative à l’acquisition de véhicules légers à faibles émissions et pour l’évaluation de l’avantage en nature lié à la mise à disposition d’un véhicule. La méthode de calcul du score environnemental ainsi que sa mise en œuvre dans le cadre de l’éligibilité aux aides susmentionnées sont définies aux articles <a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.legifrance.gouv.fr%2Fcodes%2Farticle_lc%2FLEGIARTI000048173011&data=05%7C02%7CInes.Prime%40bmw.fr%7Cab9d2f378b464082b39608ddb7ad7e84%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638868678009821919%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=YE%2B0ZNiJIwxFbcZcqmXOPeOaGbg2PaLImmiLDiWdSVc%3D&reserved=0">D. 251-1-A</a> et <a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.legifrance.gouv.fr%2Fcodes%2Farticle_lc%2FLEGIARTI000048172548&data=05%7C02%7CInes.Prime%40bmw.fr%7Cab9d2f378b464082b39608ddb7ad7e84%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638868678009843130%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=NURCOmy5CkeBBp8Nu3ZHbszzG5Q2kTeV7e3x%2FSfncwg%3D&reserved=0">R.251-1-B</a> du code de l’énergie et dans l’<a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.legifrance.gouv.fr%2Floda%2Fid%2FJORFTEXT000048167407&data=05%7C02%7CInes.Prime%40bmw.fr%7Cab9d2f378b464082b39608ddb7ad7e84%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638868678009861735%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=P4YMAKEg44WmE58HgR1bUUQEzRsTVkYEU7Tid525ZJw%3D&reserved=0">Arrêté du 7 octobre 2023</a> modifié. Certaines versions de ce modèle ont atteint le score environnemental minimal (BWW iX1 eDrive20 et BMW iX1 xDrive30) mentionné au c du 6° du I de l’article D. 251-1 du code de l’énergie [après instruction par l’ADEME et prise d’un arrêté conjoint des ministres chargés de l’économie, de l’énergie, de l’écologie et des transports]. Plus d’informations sur <a class="link" href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fscore-environnemental-bonus.ademe.fr%2F&data=05%7C02%7CInes.Prime%40bmw.fr%7Cab9d2f378b464082b39608ddb7ad7e84%7Cce849babcc1c465bb62e18f07c9ac198%7C0%7C0%7C638868678009877163%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=4GkFxV3OOgt5aCl1ea13pllRUYD74zFquSFZ5ZJVXFw%3D&reserved=0">https://score-environnemental-bonus.ademe.fr</a><br><br>
+        <p>(2) Exemple pour une BMW iX2 eDrive20 M Sport. 1er loyer de 440€ après déduction du bonus écologique de 2000€*, suivi de 47 loyers de 440 €. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX2 eDrive20 M Sport dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 16,3-17,7 kWh/100km. Autonomie en cycle mixte : 430-474 km ; autonomie en ville : 494-522 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée. *Après déduction du bonus écologique de 2000 €, sous réserve d'éligibilité conformément au décret en vigueur.<br><br>
 
-        (1) Exemple pour une BMW iX1 eDrive20 M Sport. 1er loyer majoré de 490 € après déduction de l’opération Coup de pouce Véhicules Particuliers Electriques de 3 200 €*, suivi de 47 loyers de 490 €. Location Longue Durée sur 48 mois et pour 40 000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX1 eDrive20 M Sport dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. **Après déduction de la prime Capital Energy de 3 200 € au titre du dispositif Coup de pouce Véhicules Particuliers Electriques (N°SIREN 521 618 579), dont les démarches en relation avec l’opération sont à réaliser par le client directement auprès de ce dernier, sous réserve d’éligibilité conformément à la règlementation CEE en vigueur. Consommation d’énergie électrique de la BMW iX1 eDrive20 : 15,5 à 17,2 kWh/100 km. Autonomie en mode électrique : 430 à 473 km. Autonomie en mode électrique en ville : 533 à 585 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW iX2 eDrive20 M Sport avec options à 450 €/mois. LLD 48 mois. 40 000 km.</p>
 
-        Modèle présenté : BMW iX1 eDrive20 M Sport avec options à 510 €/mois. LLD 48 mois. 40 000 km.<br><br>
+        <p>(3) Exemple pour une BMW i4 eDrive35 M Sport. 1er loyer de 490€ après déduction du bonus écologique de 2000€*, suivi de 47 loyers de 490 €. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i4 eDrive35 M Sport dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 15,8 - 18,7 kWh/100km. Autonomie en cycle mixte : 406 - 483 km ; autonomie en ville : 477 - 568 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée. *Après déduction du bonus écologique de 2000 €, sous réserve d'éligibilité conformément au décret en vigueur.<br><br>
 
-        (2) Exemple pour une BMW iX2 eDrive20 M Sport. 1er loyer majoré de 540 € après déduction de la prime Coup de pouce Véhicules Particuliers Electriques de 3 200 €*, suivi de 47 loyers de 540 €. Location Longue Durée sur 48 mois et pour 40 000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX2 eDrive20 M Sport dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. **Après déduction de la prime Capital Energy de 3 200 € au titre du dispositif Coup de pouce Véhicules Particuliers Electriques (N°SIREN 521 618 579), dont les démarches en relation avec l’opération sont à réaliser par le client directement auprès de ce dernier, sous réserve d’éligibilité conformément à la règlementation CEE en vigueur. Consommation d’énergie électrique de la BMW iX2 eDrive20 : 15,3 à 16,9 kWh/100 km. Autonomie en mode électrique : 439 à 478 km. Autonomie en mode électrique en ville : 534 à 582 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW i4 eDrive35 M Sport avec options à 505 €/mois. LLD 48 mois. 40 000 km.</p>
 
-        Modèle présenté : BMW iX2 eDrive20 M Sport avec options à 620 €/mois. LLD 48 mois. 40 000 km. 1er loyer majoré de 620 € après déduction de l’opération coup de pouce de 3 200 €, suivi de 47 loyers de 620 €<br><br>
+        <p>(4) Exemple pour une BMW i5 eDrive40 Berline M Sport Edition. 48 loyers linéaires : 840 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i5 eDrive40 Berline M Sport Edition dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 16,1 - 18,7 kWh/100km. Autonomie en cycle mixte : 502 - 577 km ; autonomie en ville : 586 - 736 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
 
-        (3) Exemple pour une BMW i4 eDrive35 M Sport. 1er loyer majoré de 590 € après déduction de la prime Coup de pouce Véhicules Particuliers Electriques de 3 200 €*, suivi de 47 loyers de 590 €. Location Longue Durée sur 48 mois et pour 40 000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i4 eDrive35 M Sport dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. **Après déduction de la prime Capital Energy de 3 200 € au titre du dispositif Coup de pouce Véhicules Particuliers Electriques (N°SIREN 521 618 579), dont les démarches en relation avec l’opération sont à réaliser par le client directement auprès de ce dernier, sous réserve d’éligibilité conformément à la règlementation CEE en vigueur. Consommation d’énergie électrique de la BMW iX2 eDrive20 : 15,3 à 16,9 kWh/100 km. Autonomie en mode électrique : 439 à 478 km. Autonomie en mode électrique en ville : 534 à 582 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW i5 eDrive40 Berline M Sport Edition avec options à 840 €/mois sans apport. LLD 48 mois. 40 000 km.</p>
 
-        Modèle présenté : BMW i4 eDrive35 M Sport avec options à 605 €/mois. LLD 48 mois. 40 000 km.<br><br>
+        <p>(5) Exemple pour une BMW i5 eDrive40 Touring M Sport Edition. 48 loyers linéaires : 840 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i5 eDrive40 Touring M Sport Edition dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 16,5 - 19 kWh/100km. Autonomie en cycle mixte : 489 - 560 km ; autonomie en ville : 576 - 664 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
 
-        (4) Exemple pour une BMW i5 eDrive40 Berline M Sport Edition. 48 loyers linéaires : 940 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i5 eDrive40 Berline M Sport Edition dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW i5 eDrive40 Touring M Sport Edition avec options à 840 €/mois sans apport. LLD 48 mois. 40 000 km.</p>
 
-        Modèle présenté : BMW i5 eDrive40 Berline M Sport Edition avec options à 940 €/mois sans apport. LLD 48 mois. 40 000 km.<br><br>
+        <p>(6) Exemple pour une BMW iX xDrive45 M Sport. 48 loyers linéaires : 1190 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l'extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX xDrive45 M Sport dans les concessions participantes avant le 30/06/2025, dans la limite des stocks disponibles et sous réserve d'acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Consommation d'énergie électrique : 17,8 - 21,9 kWh/100km. Autonomie en cycle mixte : 490 - 602 km ; autonomie en ville : 634 - 737 km. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
 
-        (5) Exemple pour une BMW i5 eDrive40 Touring M Sport Edition. 48 loyers linéaires : 940 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW i5 eDrive40 Touring M Sport Edition dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
+        Modèle présenté : BMW iX xDrive45 M Sport avec options à 1225 €/mois sans apport. LLD 48 mois. 40 000 km.</p>
 
-        Modèle présenté : BMW i5 eDrive40 Touring M Sport Edition avec options à 940 €/mois sans apport. LLD 48 mois. 40 000 km<br><br>
-
-        (6) Exemple pour une BMW iX xDrive40 Edition Sport. 48 loyers linéaires : 1190 €/mois. Location Longue Durée sur 48 mois et pour 40000 km incluant l’extension de garantie. Assurance perte financière à souscrire par l’intermédiaire de BMW Finance ou auprès de l’assureur de votre choix, sous réserve d’en justifier auprès de BMW Finance. Offre réservée aux particuliers pour toute commande d’une BMW iX xDrive40 Edition Sport dans les concessions participantes avant le 31/10/2025, dans la limite des stocks disponibles et sous réserve d’acceptation par BMW Finance, SNC au capital de 87 000 000 € - RCS Versailles 343 606 448, inscrit à l’ORIAS sous le n°07 008 883. Depuis le 01/09/2018, les véhicules légers neufs sont réceptionnés en Europe sur la base de la procédure d’essai harmonisée pour les véhicules légers (WLTP), procédure d’essai permettant de mesurer la consommation de carburant et les émissions de CO₂, plus réaliste que la procédure NEDC précédemment utilisée.<br><br>
-
-        Modèle présenté : BMW iX xDrive45 M Sport avec options à 1225 €/mois sans apport. LLD 48 mois. 40 000 km.<br><br>
-
-        <b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
+        <p><b>Pour les trajets courts, privilégiez la marche ou le vélo.<br>
         Pensez à covoiturer. <br>
         Au quotidien, prenez les transports en commun.<br>
-        #SeDéplacerMoinsPolluer</b><br><br>',
+        #SeDéplacerMoinsPolluer</b></p>",
     } %}
     {% import 'partials/LegalNoticesSection.twig' as LegalNoticesSection %}
     {{ LegalNoticesSection.render(data) }}

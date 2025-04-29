@@ -540,3 +540,8 @@ section {
     top: -2px;
   }
 }
+
+// Transparent background by default on text elements for accessibility
+p, h1, h2, h3, h4, h5, h6, a, button, li, dt, dd, blockquote, cite, q, abbr, figcaption, label, input, select, textarea, caption {
+  background-color: transparent;
+}

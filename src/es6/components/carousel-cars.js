@@ -85,6 +85,16 @@ export function initializeCarouselCars() {
         { img, alt, optA, optB, optC, optD, optAHide, optBHide, optCHide, optDHide,  optALabelOverride,optBLabelOverride,optCLabelOverride,optDLabelOverride,ctaAText, ctaAUrl, ctaATitle, ctaAStyle, ctaBText, ctaBUrl, ctaBTitle, ctaBStyle } = button.dataset
 
       carCarousel.querySelector('h3').innerHTML = alt
+      carCarousel.querySelector('.carouselNameItem').id = 'carouselCars-'+ alt.replaceAll(' ', '-')
+
+      const option_1 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(1) p.value'),
+          option_2 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) p.value'),
+          option_3 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(3) p.value'),
+          option_4 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(4) p.value'),
+          option_1_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(1) .h4'),
+          option_2_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) .h4'),
+          option_3_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(3) .h4'),
+          option_4_label = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(4) .h4')
 
       const liOptionA = document.querySelector('.option-1'),
        liOptionB = document.querySelector('.option-2'),

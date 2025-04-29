@@ -15,12 +15,10 @@
                                             <img class="img-fluid only-desktop" src="{{ item.img_src_desktop }}" alt="{{ item.img_alt }}">
                                             <img class="img-fluid only-mobile" src="{{ item.img_src_mobile }}" alt="{{ item.img_alt }}">
                                             <h3>{{ item.title_over_image }}</h3>
-                                            <p class="only-mobile">{{ item.text }}</p>
-                                            <a class="only-mobile" href="{{ item.cta_url }}" title="{{ item.cta_title }}" target="_blank">{% include './InlineSvgs/ChevronRightIcon.twig' %}{{ item.cta_text }}</a>
                                         </div>
-                                        <h4 class="only-desktop">{{ item.title }}</h4>
-                                        <p class="only-desktop">{{ item.text }}</p>
-                                        <a class="only-desktop" href="{{ item.cta_url }}" title="{{ item.cta_title }}" target="_blank">{% include './InlineSvgs/ChevronRightIcon.twig' %}{{ item.cta_text }}</a>
+                                        <h4>{{ item.title }}</h4>
+                                        <p>{{ item.text }}</p>
+                                        <a href="{{ item.cta_url }}" title="{{ item.cta_title }}" target="_blank">{% include './InlineSvgs/ChevronRightIcon.twig' %}{{ item.cta_text }}</a>
                                     </li>
                                 {% endfor %}
                             </ul>
