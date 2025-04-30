@@ -51,56 +51,59 @@
                         <button class="table-slidable-see-more" data-switch-text="Voir moins">Voir plus</button>
                     </div>
                     <div class="table-slidable-desktop-container only-desktop">
-                        <div class="table-slidable-desktop">
+                        <table class="table-slidable-desktop">
 
                             {% set numberOfSlides = data.column_slides.length %}
                             {% set numberOfItems = data.column_slides.length - 1 %}
                             {% set indexQuestion = -1 %}
-
-                            <div class="table-slidable-desktop-titles">
-                                {% for item in 1..numberOfSlides %}
-                                    <div class="table-slidable-col table-slidable-title" style="--slide-color: {{ data.column_slides[loop.index - 1].slide_color }};">
-                                        {% if data.column_slides[loop.index - 1].top_label %}
-                                            <h3 class="table-slidable-h3">{{ data.column_slides[loop.index - 1].top_label }}</h3>
-                                        {% else %}
-                                            <h3>&nbsp;</h3>
-                                        {% endif %}
-                                    </div>
-                                {% endfor %}
-                            </div>
-
+                            <thead>
+                                <tr class="table-slidable-desktop-titles" >
+                                    {% for item in 1..numberOfSlides %}
+                                        <th class="table-slidable-col table-slidable-title" style="--slide-color: {{ data.column_slides[loop.index - 1].slide_color }};" scope="col">
+                                            {% if data.column_slides[loop.index - 1].top_label %}
+                                                <h3 class="table-slidable-h3">{{ data.column_slides[loop.index - 1].top_label }}</h3>
+                                            {% else %}
+                                                <h3>&nbsp;</h3>
+                                            {% endif %}
+                                        </th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
                             {% set numberOfQuestions = data.column_slides[0].questions.length %}
                             {% for question in data.column_slides[0].questions %}
-                                <div class="table-slidable-item-desktop">
+                                <tr class="table-slidable-item-desktop">
                                     {% set indexQuestion = indexQuestion + 1 %}
                                     {% set indexElement = 0 %}
                                     {% set numberOfElements = data.column_slides[0].questions[indexQuestion].elements.length %}
+                                    <td colspan="5">
+                                        <button class="table-slidable-question accordion-button{% if indexQuestion < 2 %}  accordion-button-open{% endif %}" aria-expanded="{% if indexQuestion < 2 %}true{% else %}false{% endif %}">{{ data.column_slides[0].questions[indexQuestion].question }}{% include './InlineSvgs/ChevronDownIcon.twig' %}</button>
 
-                                    <button class="table-slidable-question accordion-button{% if indexQuestion < 2 %}  accordion-button-open{% endif %}" aria-expanded="{% if indexQuestion < 2 %}true{% else %}false{% endif %}">{{ data.column_slides[0].questions[indexQuestion].question }}{% include './InlineSvgs/ChevronDownIcon.twig' %}</button>
+                                        <div class="accordion{% if indexQuestion < 2 %} accordion-open{% endif %}" style="{% if indexQuestion < 2 %}height: auto; opacity: 1;{% endif %}">
+                                            <table>
+                                                {% for subQuestion in 1..numberOfElements %}
+                                                    <tr class="table-slidable-line">
 
-                                    <div class="accordion{% if indexQuestion < 2 %} accordion-open{% endif %}" style="{% if indexQuestion < 2 %}height: auto; opacity: 1;{% endif %}">
+                                                        <td class="table-slidable-col table-slidable-data-title">
+                                                            <h4>{{ data.column_slides[0].questions[indexQuestion].elements[indexElement].title }}</h4>
+                                                        </td>
 
-                                        {% for subQuestion in 1..numberOfElements %}
+                                                        {% for item in 1..numberOfItems %}
+                                                            <td class="table-slidable-col table-slidable-data" style="--slide-color: {{ data.column_slides[loop.index].slide_color }};">
+                                                                {{ data.column_slides[loop.index].questions[indexQuestion].elements[indexElement].icon }}{{ data.column_slides[loop.index].questions[indexQuestion].elements[indexElement].data }}
+                                                            </td>
+                                                        {% endfor %}
+                                                    </tr>
 
-                                            <div class="table-slidable-line">
-
-                                                <div class="table-slidable-col table-slidable-data-title">
-                                                    <h4>{{ data.column_slides[0].questions[indexQuestion].elements[indexElement].title }}</h4>
-                                                </div>
-
-                                                {% for item in 1..numberOfItems %}
-                                                    <div class="table-slidable-col table-slidable-data" style="--slide-color: {{ data.column_slides[loop.index].slide_color }};">
-                                                        {{ data.column_slides[loop.index].questions[indexQuestion].elements[indexElement].icon }}{{ data.column_slides[loop.index].questions[indexQuestion].elements[indexElement].data }}
-                                                    </div>
+                                                    {% set indexElement = indexElement + 1 %}
                                                 {% endfor %}
-                                            </div>
-
-                                            {% set indexElement = indexElement + 1 %}
-                                        {% endfor %}
-                                    </div>
-                                </div>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
                             {% endfor %}
-                        </div>
+                            </tbody>
+                        </table>
                     </div>
                 {% endif %}
                 {% if data.bottom_legal_marks %}

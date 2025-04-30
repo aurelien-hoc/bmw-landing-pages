@@ -24,6 +24,9 @@
   .accordion {
     margin: 0;
     padding: 0;
+    table {
+      width: 100%;
+    }
   }
 
   .accordion-button {
@@ -149,18 +152,22 @@
     top: 0;
     position: absolute;
     pointer-events: none;
-
-    @media (min-width: 769px) {
-      //display: none;
-    }
   }
 
   .glide__arrow--left {
     left: 13px;
+
+    &::after, &::before{
+      display: none;
+    }
   }
 
   .glide__arrow--right {
     right: 13px;
+
+    &::after, &::before{
+      display: none;
+    }
   }
 
   .glide__arrow {
@@ -172,6 +179,12 @@
     margin-top: -14px;
     pointer-events: all;
     border: 0;
+
+    @media (max-width: 768px) {
+      position: absolute !important;
+      top: 50% !important;
+      bottom: auto !important;
+    }
 
     svg {
       width: 100%;
@@ -368,8 +381,7 @@
 }
 
 .table-slidable-desktop {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
 
   @media (max-width: 768px) {
   }
@@ -425,6 +437,10 @@
   .table-slidable-section.table-slidable-3-columns & {
       width: 25%;
   }
+}
+
+th.table-slidable-col {
+  padding-left: 0;
 }
 
 .table-slidable-question {
