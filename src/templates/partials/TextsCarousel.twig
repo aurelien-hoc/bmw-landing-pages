@@ -9,7 +9,7 @@
                     <div class="glide__track" data-glide-el="track">
                         <ul class="glide__slides texts-carousel-list">
                             {% for item in data.list %}
-                                <li class="glide__slide texts-carousel-list-item">
+                                <li class="glide__slide texts-carousel-list-item" id="{{ item.nameId }}">
                                     <div>
                                         {% if data.tag_text %}
                                             <h3 class="text-carousel-text-tag">{{ data.tag_text }}{% if data.tag_text_with_number_at_end %}{{ loop.index }}{% endif %}</h3>
@@ -22,7 +22,7 @@
                     </div>
                     <div class="glide__bullets" data-glide-el="controls[nav]">
                         {% for item in data.list %}
-                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
+                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}" aria-label="{{ item.label }}" aria-controls="{{ item.nameId }}"></button>
                         {% endfor %}
                     </div>
                 </div>

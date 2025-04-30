@@ -57,9 +57,17 @@
       }
     }
 
-    &:not(.active) {
-      opacity: 0.4;
-      cursor: pointer;
+    &.active {
+      animation: zoomInOut 0.6s ease-in-out forwards;
+
+      @keyframes zoomInOut {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
     }
   }
 
