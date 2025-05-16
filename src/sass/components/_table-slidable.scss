@@ -308,10 +308,11 @@
     }
   }
 
-  h4 {
+  h4, &.h4 {
     font-size: 12px;
     font-weight: 700;
     color: $color-black;
+    text-align: left;
 
     @media (min-width: 769px) {
       font-size: 17px;
@@ -431,7 +432,6 @@
 
   &:first-child {
     width: 28%;
-    padding-left: 0;
   }
 
   .table-slidable-section.table-slidable-3-columns & {

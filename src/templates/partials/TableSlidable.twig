@@ -12,9 +12,9 @@
                                         <li class="glide__slide table-slidable-item {% if item.top_label %}slide-content{% else %}slide-headings{% endif %}{% if loop.last %} glide__slide--active{% endif %}" {% if item.slide_color %}style="--slide-color: {{ item.slide_color }};"{% endif %}>
                                             <div class="table-slidable-title">
                                                 {% if item.top_label %}
-                                                    <h3 class="table-slidable-h3">{{ item.top_label }}</h3>
+                                                    <p class="table-slidable-h3">{{ item.top_label }}</p>
                                                 {% else %}
-                                                    <h3>&nbsp;</h3>
+                                                    <p>&nbsp;</p>
                                                 {% endif %}
                                             </div>
                                             {% for question in item.questions %}
@@ -25,8 +25,8 @@
                                                     {% endif %}
                                                     {% for element in question.elements %}
                                                         <div class="table-slidable-element">
-                                                            <div class="table-slidable-data-title">
-                                                                <h4>{{ element.title }}</h4>
+                                                            <div class="table-slidable-data-title h4">
+                                                                {{ element.title }}
                                                             </div>
                                                             <div class="table-slidable-data">
                                                                 {{ element.icon }}{{ element.data }}
@@ -61,9 +61,9 @@
                                     {% for item in 1..numberOfSlides %}
                                         <th class="table-slidable-col table-slidable-title" style="--slide-color: {{ data.column_slides[loop.index - 1].slide_color }};" scope="col">
                                             {% if data.column_slides[loop.index - 1].top_label %}
-                                                <h3 class="table-slidable-h3">{{ data.column_slides[loop.index - 1].top_label }}</h3>
+                                                <p class="table-slidable-h3">{{ data.column_slides[loop.index - 1].top_label }}</p>
                                             {% else %}
-                                                <h3>&nbsp;</h3>
+                                                <p>&nbsp;</p>
                                             {% endif %}
                                         </th>
                                     {% endfor %}
@@ -84,9 +84,9 @@
                                                 {% for subQuestion in 1..numberOfElements %}
                                                     <tr class="table-slidable-line">
 
-                                                        <td class="table-slidable-col table-slidable-data-title">
-                                                            <h4>{{ data.column_slides[0].questions[indexQuestion].elements[indexElement].title }}</h4>
-                                                        </td>
+                                                        <th scope="row" class="table-slidable-col table-slidable-data-title h4">
+                                                            {{ data.column_slides[0].questions[indexQuestion].elements[indexElement].title }}
+                                                        </th>
 
                                                         {% for item in 1..numberOfItems %}
                                                             <td class="table-slidable-col table-slidable-data" style="--slide-color: {{ data.column_slides[loop.index].slide_color }};">

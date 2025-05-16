@@ -58,6 +58,36 @@ export function initializeTextsCarousels() {
       glide.mount({
         GlideAutoHeight: GlideAutoHeight
       })
+
+      displayAriaElements(0)
+
+      const dots = carousel.querySelectorAll('.glide__bullet')
+      dots.forEach((dot, dotIndex) => {
+        dot.addEventListener('click', () => {
+          displayAriaElements(dot.getAttribute('data-glide-dir').substring(1))
+        })
+      })
+
     })
   }
+}
+export function displayAriaElements (activeSlideIndex) {
+
+  //mettre le current sur les bullet
+  document.querySelectorAll('.glide__bullet').forEach(el => {
+    el.ariaCurrent = "false"
+    el.ariaSelected = "false"
+  })
+  document.querySelector('.bullet-item-' + activeSlideIndex).ariaCurrent = "true"
+  document.querySelector('.bullet-item-' + activeSlideIndex).ariaSelected = "true"
+
+  //mettre le selected sur les éléments
+  document.querySelectorAll('.glide__slide').forEach(el => {
+    el.ariaCurrent = "false"
+    el.ariaSelected = "false"
+  })
+  document.querySelectorAll('.text-carousel-item-' + activeSlideIndex).forEach(el => {
+      el.ariaCurrent = "true"
+      el.ariaSelected = "true"
+  })
 }
