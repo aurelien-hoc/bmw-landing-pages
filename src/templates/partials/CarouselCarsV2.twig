@@ -73,8 +73,7 @@
                                                 data-cta-b-style="{{ car.button_2_style }}"
                                                 data-name-model="{{ car.model_name }}"
                                                 data-label-aria="{{ car.label }}"
-                                                aria-label="Slide {{ loop.index }}" aria-controls="carouselCars-item-{{ loop.index0 }}"
-                                                tabindex="-1">
+                                                aria-label="Slide {{ loop.index }}" aria-controls="carouselCars-item-{{ loop.index0 }}">
                                             <span class="carousel-cars-thumbs">
                                                 <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
                                             </span>
