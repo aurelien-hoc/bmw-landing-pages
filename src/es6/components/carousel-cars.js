@@ -104,8 +104,6 @@ export function initializeCarouselCars() {
           {
             img,
             alt,
-            nameModel,
-            labelAria,
             optA,
             optB,
             optC,
@@ -128,9 +126,8 @@ export function initializeCarouselCars() {
             ctaBStyle
           } = button.dataset
 
-      carCarousel.querySelector('h3').innerHTML = nameModel
-      carCarousel.querySelector('.carouselNameItem').id = 'carouselCars-' + nameModel.replaceAll(' ', '-')
-      carCarousel.querySelector('.carouselNameItem').ariaLabel = labelAria
+      carCarousel.querySelector('h3').innerHTML = button.ariaLabel
+      carCarousel.querySelector('.carouselNameItem').id = 'carouselCars-' + button.ariaLabel.replaceAll(' ', '-')
 
       const option_1 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(1) p.value'),
           option_2 = carCarousel.querySelector('.carousel-cars-info ul li:nth-child(2) p.value'),
@@ -234,18 +231,16 @@ export function initializeCarouselCars() {
       main_image.classList.add('fly-image')
       main_image.addEventListener('transitionend', function transitionHandler(e) {
         e.currentTarget.removeEventListener(e.type, transitionHandler)
-
+        console.log(newCarButton)
         main_image.classList.add('active')
         const newImage = new Image()
         newImage.src = newCarButton.dataset.img
         newImage.alt = newCarButton.dataset.alt
-        newImage.nameModel = newCarButton.dataset.nameModel
-        newImage.labelAria = newCarButton.dataset.labelAria
+        newImage.ariaLabel = newCarButton.ariaLabel
         newImage.onload = () => {
           main_image.src = newImage.src
           main_image.alt = newImage.alt
-          main_image.nameModel = newImage.nameModel
-          main_image.labelAria = newImage.labelAria
+          main_image.ariaLabel = newImage.ariaLabel
           setTimeout(() => {
             main_image.classList.add('animated')
             setTimeout(() => {

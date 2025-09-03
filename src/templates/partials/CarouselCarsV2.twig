@@ -4,7 +4,7 @@
             <h2>{{ data.title }}</h2>
         </div>
         <div class="carousel-cars" id="carouselCars">
-            <div id="carouselCars-{{ data.cars[0].model_name | replace({' ': '-'}) }}" class="carouselNameItem" role="tabpanel" aria-roledescription="slide" aria-label="{{ data.cars[0].label }}" aria-selected="true" aria-current="true">
+            <div id="carouselCars-{{ data.cars[0].model_name | replace({' ': '-'}) }}" class="carouselNameItem">
                 <div class="carousel-cars-model-name">
                     <div class="container">
                         <img src="img/i-logo.svg" alt=""><h3>{{ data.cars[0].model_name }}</h3>
@@ -57,7 +57,7 @@
                         <div class="glide__track" data-glide-el="track">
                             <ul class="glide__slides carousel-cars-btns texts-carousel-list" aria-live="off">
                                 {% for car in data.cars %}
-                                    <li class="glide__slide" role="tabpanel" aria-roledescription="slide" aria-label="{{ car.label }}" id="carouselCars-item-{{ loop.index0 }}" aria-selected="false">
+                                    <li class="glide__slide" aria-roledescription="slide" aria-label="{{ car.label }}" id="carouselCars-item-{{ loop.index0 }}" aria-selected="false">
                                         <button data-img="{{ car.img_full }}" data-alt="{{ car.img_alt }}"
                                                 {% if car.opt_1_label_override %}data-opt-a-label-override="{{ car.opt_1_label_override }}"{% endif %} data-opt-a="{{ car.opt_1 }}" data-opt-a-hide="{{ car.opt_1_hide }}"
                                                 {% if car.opt_2_label_override %}data-opt-b-label-override="{{ car.opt_2_label_override }}"{% endif %} data-opt-b="{{ car.opt_2 }}" data-opt-b-hide="{{ car.opt_2_hide }}"
@@ -71,9 +71,7 @@
                                                 data-cta-b-url="{{ car.button_2_url }}"
                                                 data-cta-b-title="{{ car.button_2_title }}"
                                                 data-cta-b-style="{{ car.button_2_style }}"
-                                                data-name-model="{{ car.model_name }}"
-                                                data-label-aria="{{ car.label }}"
-                                                aria-label="Slide {{ loop.index }}" aria-controls="carouselCars-item-{{ loop.index0 }}">
+                                                aria-label="{{ car.model_name }}" aria-controls="carouselCars-item-{{ loop.index0 }}">
                                             <span class="carousel-cars-thumbs">
                                                 <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
                                             </span>
@@ -86,7 +84,7 @@
                         </div>
                         <div class="glide__bullets" data-glide-el="controls[nav]" aria-label="Slides">
                             {% for car in data.cars %}
-                                <button class="glide__bullet bullet-item-{{ loop.index0 }}" data-glide-dir="={{ loop.index - 1 }}" role="tab" aria-label="Slide {{ loop.index }}" aria-controls="carouselCars-item-{{ loop.index0 }}" aria-current="false" aria-selected="false"></button>
+                                <button class="glide__bullet bullet-item-{{ loop.index0 }}" data-glide-dir="={{ loop.index - 1 }}" aria-label="{{ car.model_name }}" aria-controls="carouselCars-item-{{ loop.index0 }}" aria-current="false" aria-selected="false"></button>
                             {% endfor %}
                         </div>
                     </div>
