@@ -54,15 +54,16 @@
     "@glidejs/glide": "^3.5.2",
     "babel-plugin-loop-optimizer": "^1.4.1",
     "cross-env": "^7.0.3",
+    "delete-empty": "^3.0.0",
+    "gsap": "^3.6.1",
     "gulp-babel": "^8.0.0",
     "iframe-resizer": "4.2.11",
-    "lodash": "^4.17.21",
-    "simplebar": "^5.3.6",
-    "tippy.js": "^6.3.2",
-    "gsap": "^3.6.1",
     "imagesloaded": "^4.1.4",
+    "lodash": "^4.17.21",
     "parcel": "latest",
-    "splitting": "^1.0.6"
+    "simplebar": "^5.3.6",
+    "splitting": "^1.0.6",
+    "tippy.js": "^6.3.2"
   },
   "browserslist": [
     "defaults"

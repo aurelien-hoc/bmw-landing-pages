@@ -3,10 +3,15 @@
 // Configurations :
 let project = {},
     argv = require('minimist')(process.argv.slice(2))
-project.dest = './html/static'
-project.cmsRoot = './html/static'
+project.dest = './html/landings'
+project.cmsRoot = './html'
 project.extensions = {
-    star: './html/static',
+    'mybmwapp': '/mybmwapp',
+    'LP-BMW-VO': '/LP-BMW-VO',
+    'hub-sf-page-assurance': '/hub-sf-page-assurance',
+    'hub-sf-page-assurance-vo': '/hub-sf-page-assurance-vo',
+    'hub-sf-page-solutions-financement-vo': '/hub-sf-page-solutions-financement-vo',
+    'hub-sf-page-loa': '/hub-sf-page-loa',
 }
 
 let useMinified = argv.production ? function (path) {
@@ -23,6 +28,7 @@ module.exports = {
             let paths = []
             for (let name in project.extensions) {
                 if (project.extensions.hasOwnProperty(name)) {
+                    console.log(project.cmsRoot + project.extensions[name])
                     paths.push(project.cmsRoot + project.extensions[name])
                 }
             }
@@ -111,27 +117,95 @@ module.exports = {
             './src/templates/**/*.twig',
             '!./src/templates/partials/**/*.twig',
             '!./src/templates/layouts/**/*.twig',
-            '!./src/templates/data-placeholders/**/*.twig',
-            '!./src/templates/form/**/*.twig',
-            '!./src/templates/fluid_styled_content/**/*.twig',
-            '!./src/templates/star_styled_content/**/*.twig',
         ],
         src_watch: './src/templates/**/*.twig',
         dest: project.dest,
     },
     cms: {
         extensions: {
-            'landing-pages-ix-i4': {
+            'mybmwapp': {
                 src: [
+                    project.dest + '/Landing_MyBMWApp.html',
                     project.dest + '/css/*',
                     project.dest + '/fonts/**',
                     project.dest + '/js/*.js',
                     project.dest + '/img/*',
-                    project.dest + '/img/**/*',
+                    project.dest + '/img/mybmwapp/*',
                     project.dest + '/svg_sprite/icons/mode-*.svg',
                 ],
                 base: project.dest,
-                dest: project.cmsRoot + project.extensions['landing-pages-ix-i4'],
+                dest: project.cmsRoot + project.extensions['mybmwapp'],
+                indexFile: 'Landing_MyBMWApp.html'
+            },
+            'LP-BMW-VO': {
+                src: [
+                    project.dest + '/Landing_VO.html',
+                    project.dest + '/css/*',
+                    project.dest + '/fonts/**',
+                    project.dest + '/js/*.js',
+                    project.dest + '/img/*',
+                    project.dest + '/img/vo/*',
+                    project.dest + '/img/u06/u06-v2-b2b-mobile.jpg*',
+                    project.dest + '/svg_sprite/icons/mode-*.svg',
+                ],
+                base: project.dest,
+                dest: project.cmsRoot + project.extensions['LP-BMW-VO'],
+                indexFile: 'Landing_VO.html',
+            },
+            'hub-sf-page-assurance': {
+                src: [
+                    project.dest + '/Landing_VO.html',
+                    project.dest + '/css/*',
+                    project.dest + '/fonts/**',
+                    project.dest + '/js/*.js',
+                    project.dest + '/img/*',
+                    project.dest + '/img/assurance/*',
+                    project.dest + '/svg_sprite/icons/mode-*.svg',
+                ],
+                base: project.dest,
+                dest: project.cmsRoot + project.extensions['hub-sf-page-assurance'],
+                indexFile: 'Landing_page_assurance.html',
+            },
+            'hub-sf-page-assurance-vo': {
+                src: [
+                    project.dest + '/Landing_page_assurance_vo.html',
+                    project.dest + '/css/*',
+                    project.dest + '/fonts/**',
+                    project.dest + '/js/*.js',
+                    project.dest + '/img/*',
+                    project.dest + '/img/assurance/*',
+                    project.dest + '/svg_sprite/icons/mode-*.svg',
+                ],
+                base: project.dest,
+                dest: project.cmsRoot + project.extensions['hub-sf-page-assurance-vo'],
+                indexFile: 'Landing_page_assurance_vo.html',
+            },
+            'hub-sf-page-solutions-financement-vo': {
+                src: [
+                    project.dest + '/Landing_page_solutions_financement_vo.html',
+                    project.dest + '/css/*',
+                    project.dest + '/fonts/**',
+                    project.dest + '/js/*.js',
+                    project.dest + '/img/*',
+                    project.dest + '/img/assurance/*',
+                    project.dest + '/svg_sprite/icons/mode-*.svg',
+                ],
+                base: project.dest,
+                dest: project.cmsRoot + project.extensions['hub-sf-page-solutions-financement-vo'],
+                indexFile: 'Landing_page_solutions_financement_vo.html',
+            },
+            'hub-sf-page-loa': {
+                src: [
+                    project.dest + '/Landing_page_LOA.html',
+                    project.dest + '/css/*',
+                    project.dest + '/fonts/**',
+                    project.dest + '/js/*.js',
+                    project.dest + '/img/*',
+                    project.dest + '/img/LOA/*',
+                ],
+                base: project.dest,
+                dest: project.cmsRoot + project.extensions['hub-sf-page-loa'],
+                indexFile: 'Landing_page_LOA.html',
             },
         },
     },
