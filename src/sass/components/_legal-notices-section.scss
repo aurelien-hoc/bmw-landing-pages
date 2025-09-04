@@ -57,3 +57,16 @@
     color: $color-white;
   }
 }
+
+
+#l-electromobilite-par-bmw {
+  overflow: hidden;
+}
+
+.link {
+  color: inherit;
+
+  &:hover {
+    color: #1c69d4;
+  }
+}
