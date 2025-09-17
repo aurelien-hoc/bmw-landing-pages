@@ -5,11 +5,11 @@
                 {% if data.title %}
                     <h2>{{ data.title }}</h2>
                 {% endif %}
-                <div class="glide texts-glide">
+                <div class="glide texts-glide" aria-roledescription="carousel" aria-label="{{ data.label }}">
                     <div class="glide__track" data-glide-el="track">
-                        <ul class="glide__slides texts-carousel-list">
+                        <ul class="glide__slides texts-carousel-list" aria-live="off">
                             {% for item in data.list %}
-                                <li class="glide__slide texts-carousel-list-item">
+                                <li class="glide__slide texts-carousel-list-item text-carousel-item-{{ loop.index0 }}" id="{{ item.nameId }}" role="tabpanel" aria-roledescription="slide" aria-label="{{ loop.index }} sur {{ data.list|length }}" aria-selected="false" aria-current="false">
                                     <div>
                                         {% if data.tag_text %}
                                             <h3 class="text-carousel-text-tag">{{ data.tag_text }}{% if data.tag_text_with_number_at_end %}{{ loop.index }}{% endif %}</h3>
@@ -20,9 +20,9 @@
                             {% endfor %}
                         </ul>
                     </div>
-                    <div class="glide__bullets" data-glide-el="controls[nav]">
+                    <div class="glide__bullets" data-glide-el="controls[nav]" aria-label="Slides" role="tablist">
                         {% for item in data.list %}
-                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
+                            <button class="glide__bullet bullet-item-{{ loop.index0 }}" data-glide-dir="={{ loop.index - 1 }}" role="tab" aria-label="{{ item.label }}" aria-controls="{{ item.nameId }}" aria-current="false" aria-selected="false"></button>
                         {% endfor %}
                     </div>
                 </div>

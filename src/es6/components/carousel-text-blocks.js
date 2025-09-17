@@ -4,7 +4,8 @@ import Glide from '@glidejs/glide'
  */
 export function initializeCarouselTextBlocks() {
 
-  const textBlocksCarousels = document.querySelectorAll('.carousel-text-blocks')
+  const textBlocksCarousels = document.querySelectorAll('.carousel-text-blocks'),
+        sectionCarousel = document.querySelectorAll('.section-carousel-text-blocks')
 
   if (textBlocksCarousels.length > 0) {
     const initCarousels = () => {
@@ -68,7 +69,9 @@ export function initializeCarouselTextBlocks() {
       window.dispatchEvent(new Event('resize'))
     }
 
-    initCarousels()
+    if(!sectionCarousel[0].classList.contains('noCarousel')) {
+      initCarousels()
+    }
 
 
 

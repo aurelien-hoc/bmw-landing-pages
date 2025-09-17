@@ -54,5 +54,14 @@ export function initializeTableSlidables() {
     }
 
     initCarousels()
+
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach(button => {
+      button.addEventListener("click", () => {
+        button.classList.toggle("active");
+        const panel = button.closest("tr").nextElementSibling.querySelector(".panel");
+        panel.classList.toggle("open");
+      });
+    });
   }
 }

@@ -1,3 +1,4 @@
+{% set title = "Informations sur les BMW d'occasion" %}
 {% extends 'layouts/PageWith360.twig' %}
 
 {% block content %}
@@ -11,55 +12,38 @@
     {{ TextSection.render(data) }} #}
 
     {% set data = {
-        'extra_class': 'no-border menu-white normal-case text-13',
-        'menu_links' : [
-            {
-                'text': 'Les raisons de nous faire confiance',
-                'id_nav': 'raisons-de-nous-faire-confiance',
-            },
-            {
-                'text': 'Les garanties',
-                'id_nav': 'les-garanties',
-            },
-            {
-                'text': 'La reprise BMW',
-                'id_nav': 'la-reprise-bmw',
-            },
-            {
-                'text': 'Les points de contrôle',
-                'id_nav': 'points-de-controle',
-            },
-            {
-                'text': 'Les solutions de financement',
-                'id_nav': 'solutions-de-financement',
-            },
-        ]
-    }%}
-    {% import 'partials/MenuNavSection.twig' as MenuNavSection %}
-    {{ MenuNavSection.render(data) }}
-
-    {% set data = {
         'section_id': 'raisons-de-nous-faire-confiance',
         'extraClasses': 's-padding-50 section-gray-light nm h2-33',
         'title': "5 BONNES RAISONS D'ACHETER VOTRE BMW D'OCCASION CHEZ BMW.",
+        'label': "Les 5 bonnes raisons d'acheter votre BMW d'occasion",
         'bottom_title': "LES AVANTAGES DE LA GARANTIE BMW PREMIUM SELECTION.",
         'tag_text': "RAISON N°",
         'tag_text_with_number_at_end': true,
         'list' : [
             {
                 'text': "Votre BMW d'occasion bénéficie d'une garantie BMW Premium Selection de 24 mois, pièces et main d'œuvre incluses.",
+                'label': 'Raison N°1',
+                'nameId': 'item-raison-1',
             },
             {
                 'text': "Prenez le volant de votre BMW d'occasion dès maintenant, grâce au contrôle mécanique et esthétique à 360°, révision incluse.",
+                'label': 'Raison N°2',
+                'nameId': 'item-raison-2',
             },
             {
                 'text': "Voyagez l’esprit tranquille avec l’assistance BMW 24h/24 et 7j/7.<sup>1</sup>",
+                'label': 'Raison N°3',
+                'nameId': 'item-raison-3',
             },
             {
                 'text': "Accédez à la BMW de vos rêves grâce à nos offres de financement personnalisées.<sup>2</sup>",
+                'label': 'Raison N°4',
+                'nameId': 'item-raison-4',
             },
             {
                 'text': 'Lorsque vous achetez votre voiture chez BMW vous pouvez faire reprendre votre véhicule sans obligation d’achat.<sup>3</sup>',
+                'label': 'Raison N°5',
+                'nameId': 'item-raison-5',
             }
         ]
     }%}
@@ -75,7 +59,7 @@
                 'title': "UN RÉSEAU D'EXPERTS À VOS CÔTÉS",
                 'text': "Volant avec touches multifonctions",
                 'img_src': 'img/vo/vo-onglet-1.jpg',
-                'img_alt': "Optez pour un véhicule d’occasion BMW",
+                'img_alt': "",
                 'content': "<h3>Bénéficiez d’un accompagnement sur-mesure,</h3>
                             <p>avec nos experts prêts à vous accompagner dans votre démarche et répondre à vos questions.</p>
                             <h3>Achetez une voiture BMW d'occasion sécurisante et prête à l'emploi,</h3>
@@ -88,7 +72,7 @@
                 'title': "DES GARANTIES POUR VOTRE TRANQUILLITÉ",
                 'text': "Rétroviseurs extérieurs électrochromes rabattables électriquement et rétroviseur intérieur électrochrome",
                 'img_src': 'img/vo/visuel-vo-onglet-2.jpg',
-                'img_alt': "Choix d’une voiture d’occasion BMW",
+                'img_alt': "",
                 'content': "<h3>Profitez de l’excellence BMW pour votre voiture d’occasion.</h3>
                             <p>Avec le label BMW Premium Selection, votre voiture répond aux normes strictes de BMW en termes de qualité et de fiabilité grâce à un contrôle rigoureux. Vous bénéficiez également d’une garantie mécanique 24 mois et d’une assistance<sup>1</sup> pour votre mobilité.</p>
                             <h3>Roulez sereinement en BMW d'occasion 100% électrique ou Hybride Rechargeable.</h3>
@@ -103,7 +87,7 @@
                 'title': "UNE ASSISTANCE 24h/24 POUR VOUS ACCOMPAGNER",
                 'text': "Accoudoir central avant",
                 'img_src': 'img/vo/vo-onglet-3.jpg',
-                'img_alt': "Femme au volant d’un véhicule d’occasion BMW",
+                'img_alt': "",
                 'content': '<h3>Votre mobilité est assurée</h3>
                             <p>grâce à une assistance de 24 mois<sup>1</sup>, disponible immédiatement 24h/24 et 7j/7 dans toute l’Europe.</p>
                             <h3>Bénéficiez d’une prise en charge complémentaire,</h3>
@@ -133,7 +117,7 @@
         'img_src': 'img/vo/offre-reprise.jpg',
         'img_src_mobile': 'img/u06/u06-v2-b2b-mobile.jpg',
         'list_custom_icon': ListBlueCheckIcon,
-        'img_alt': 'Femme consultant les offres BMW occasion',
+        'img_alt': '',
         'image_left': true,
         'light_background': true,
         'dark_image': true,
@@ -175,7 +159,7 @@
             },
         ],
         'img_src': 'img/vo/vo_voiture_profil.png',
-        'img_alt': 'Photo d’une voiture BMW d’occasion',
+        'img_alt': '',
         'image_ratio': 2.8,
         'activables_pins': [
             {

@@ -1,89 +1,92 @@
 {% macro render(data) %}{% spaceless %}
-    <section id="{{ data.section_id }}" class="section-carousel-cars{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}">
+    <section id="{{ data.section_id }}" class="section-carousel-cars{% if data.extraClasses%} {{ data.extraClasses }}{% endif %}" aria-roledescription="carousel" aria-label="{{ data.section_label }}">
         <div class="container">
             <h2>{{ data.title }}</h2>
         </div>
-        <div class="carousel-cars">
-            <div class="carousel-cars-model-name">
-                <div class="container">
-                    <img src="img/i-logo.svg" alt=""><h3>{{ data.cars[0].model_name }}</h3>
-                </div>
-            </div>
-            <div class="carousel-cars-car">
-                <div class="container">
-                    <img class="img-fluid only-desktop" loading="eager" src="{{ data.cars[0].img_full }}" alt="{{ data.cars[0].img_alt }}">
-                </div>
-            </div>
-            <div class="carousel-cars-arrows" data-glide-el="controls">
-                <div class="container">
-                    <button class="carousel-cars-arrow carousel-cars-arrow-left">{% include './InlineSvgs/ArrowRoundLeftIcon.twig' %}</button>
-                    <button class="carousel-cars-arrow carousel-cars-arrow-right">{% include './InlineSvgs/ArrowRoundRightIcon.twig' %}</button>
-                </div>
-            </div>
-            <div class="carousel-cars-info">
-                <div class="container">
-                    <ul>
-                        <li class="option-1" {% if data.opt_1 is empty %}style="display:none" {% endif %}>
-                            <h4 data-default="{{ data.opt_1 }}">{% if data.cars[0].opt_1_label_override %} {{ data.cars[0].opt_1_label_override }}{% else %}{{ data.opt_1 }}{% endif %}</h4>
-                            <p>{{ data.cars[0].opt_1 }}</p>
-                        </li>
-                        <li class="option-2" {% if data.opt_2 is empty %}style="display:none" {% endif %}>
-                            <h4 data-default="{{ data.opt_2 }}">{% if data.cars[0].opt_2_label_override %} {{ data.cars[0].opt_2_label_override }}{% else %}{{ data.opt_2 }}{% endif %}</h4>
-                            <p>{{ data.cars[0].opt_2 }}</p>
-                        </li>
-                        <li class="option-3" {% if data.opt_3 is empty %}style="display:none" {% endif %}>
-                            <h4 data-default="{{ data.opt_3 }}">{% if data.cars[0].opt_3_label_override %} {{ data.cars[0].opt_3_label_override }}{% else %}{{ data.opt_3 }}{% endif %}</h4>
-                            <p>{{ data.cars[0].opt_3 }}</p>
-                        </li>
-                        <li class="option-4" {% if data.opt_4 is empty %}style="display:none" {% endif %}>
-                            <h4 data-default="{{ data.opt_4 }}">{% if data.cars[0].opt_4_label_override %} {{ data.cars[0].opt_4_label_override }}{% else %}{{ data.opt_4 }}{% endif %}</h4>
-                            <p>{{ data.cars[0].opt_4 }}</p>
-                        </li>
-                    </ul>
-                </div>
-                <div class="button-center">
-                    {% if data.cars[0].button_1_url and data.cars[0].button_1_text %}
-                        <a target="_parent" class="button-block{% if data.cars[0].button_1_style %} {{ data.cars[0].button_1_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_1_url }}" title="{{ data.cars[0].button_1_title }}" target="_blank">{{ data.cars[0].button_1_text }}</a>
-                    {% endif %}
-                    {% if data.cars[0].button_2_url and data.cars[0].button_2_text %}
-                        <a target="_parent" class="button-block{% if data.cars[0].button_2_style %} {{ data.cars[0].button_2_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_2_url }}" title="{{ data.cars[0].button_2_title }}" target="_blank">{{ data.cars[0].button_2_text }}</a>
-                    {% endif %}
-                </div>
-                <h5>{{ data.nav_title }}</h5>
-            </div>
-            <div class="carousel-cars-nav glide glide-carousel-cars-v2">
-                <div class="container">
-                    <div class="glide__track" data-glide-el="track">
-                        <ul class="glide__slides carousel-cars-btns texts-carousel-list">
-                            {% for car in data.cars %}
-                                <li class="glide__slide">
-                                    <button data-img="{{ car.img_full }}" data-alt="{{ car.model_name }}"
-                                            {% if car.opt_1_label_override %}data-opt-a-label-override="{{ car.opt_1_label_override }}"{% endif %} data-opt-a="{{ car.opt_1 }}" data-opt-a-hide="{{ car.opt_1_hide }}"
-                                            {% if car.opt_2_label_override %}data-opt-b-label-override="{{ car.opt_2_label_override }}"{% endif %} data-opt-b="{{ car.opt_2 }}" data-opt-b-hide="{{ car.opt_2_hide }}"
-                                            {% if car.opt_3_label_override %}data-opt-c-label-override="{{ car.opt_3_label_override }}"{% endif %} data-opt-c="{{ car.opt_3 }}" data-opt-c-hide="{{ car.opt_3_hide }}"
-                                            {% if car.opt_4_label_override %}data-opt-d-label-override="{{ car.opt_4_label_override }}"{% endif %} data-opt-d="{{ car.opt_4 }}" data-opt-d-hide="{{ car.opt_4_hide }}"
-                                            data-cta-a-text="{{ car.button_1_text }}"
-                                            data-cta-a-url="{{ car.button_1_url }}"
-                                            data-cta-a-title="{{ car.button_1_title }}"
-                                            data-cta-a-style="{{ car.button_1_style }}"
-                                            data-cta-b-text="{{ car.button_2_text }}"
-                                            data-cta-b-url="{{ car.button_2_url }}"
-                                            data-cta-b-title="{{ car.button_2_title }}"
-                                            data-cta-b-style="{{ car.button_2_style }}">
-                                        <span class="carousel-cars-thumbs">
-                                            <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
-                                        </span>
-                                        {% include './InlineSvgs/ChevronRightIcon.twig' %} {{ car.img_alt }}
-                                    </button>
-                                </li>
-                            {% endfor %}
-                        </ul>
-
+        <div class="carousel-cars" id="carouselCars">
+            <div id="carouselCars-{{ data.cars[0].model_name | replace({' ': '-'}) }}" class="carouselNameItem">
+                <div class="carousel-cars-model-name">
+                    <div class="container">
+                        <img src="img/i-logo.svg" alt=""><h3>{{ data.cars[0].model_name }}</h3>
                     </div>
-                    <div class="glide__bullets" data-glide-el="controls[nav]">
-                        {% for car in data.cars %}
-                            <button class="glide__bullet" data-glide-dir="={{ loop.index - 1 }}"></button>
-                        {% endfor %}
+                </div>
+                <div class="carousel-cars-car">
+                    <div class="container">
+                        <img class="img-fluid only-desktop" loading="eager" src="{{ data.cars[0].img_full }}" alt="{{ data.cars[0].img_alt }}">
+                    </div>
+                </div>
+                <div class="carousel-cars-arrows" data-glide-el="controls">
+                    <div class="container">
+                        <button class="carousel-cars-arrow carousel-cars-arrow-left" aria-controls="carouselCars" aria-label="{{ data.prev_btn }}">{% include './InlineSvgs/ArrowRoundLeftIcon.twig' %}</button>
+                        <button class="carousel-cars-arrow carousel-cars-arrow-right" aria-controls="carouselCars" aria-label="{{ data.next_btn }}">{% include './InlineSvgs/ArrowRoundRightIcon.twig' %}</button>
+                    </div>
+                </div>
+                <div class="carousel-cars-info">
+                    <div class="container">
+                        <ul>
+                            <li class="option-1" {% if data.opt_1 is empty %}style="display:none" {% endif %}>
+                                <p class="h4" data-default="{{ data.opt_1 }}">{% if data.cars[0].opt_1_label_override %} {{ data.cars[0].opt_1_label_override }}{% else %}{{ data.opt_1 }}{% endif %}</p>
+                                <p class="value">{{ data.cars[0].opt_1 }}</p>
+                            </li>
+                            <li class="option-2" {% if data.opt_2 is empty %}style="display:none" {% endif %}>
+                                <p class="h4" data-default="{{ data.opt_2 }}">{% if data.cars[0].opt_2_label_override %} {{ data.cars[0].opt_2_label_override }}{% else %}{{ data.opt_2 }}{% endif %}</p>
+                                <p class="value">{{ data.cars[0].opt_2 }}</p>
+                            </li>
+                            <li class="option-3" {% if data.opt_3 is empty %}style="display:none" {% endif %}>
+                                <p class="h4" data-default="{{ data.opt_3 }}">{% if data.cars[0].opt_3_label_override %} {{ data.cars[0].opt_3_label_override }}{% else %}{{ data.opt_3 }}{% endif %}</p>
+                                <p class="value">{{ data.cars[0].opt_3 }}</p>
+                            </li>
+                            <li class="option-4" {% if data.opt_4 is empty %}style="display:none" {% endif %}>
+                                <p class="h4" data-default="{{ data.opt_4 }}">{% if data.cars[0].opt_4_label_override %} {{ data.cars[0].opt_4_label_override }}{% else %}{{ data.opt_4 }}{% endif %}</p>
+                                <p class="value">{{ data.cars[0].opt_4 }}</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="button-center">
+                        {% if data.cars[0].button_1_url and data.cars[0].button_1_text %}
+                            <a target="_parent" class="button-block{% if data.cars[0].button_1_style %} {{ data.cars[0].button_1_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_1_url }}" title="{{ data.cars[0].button_1_title }}" target="_blank">{{ data.cars[0].button_1_text }}</a>
+                        {% endif %}
+                        {% if data.cars[0].button_2_url and data.cars[0].button_2_text %}
+                            <a target="_parent" class="button-block{% if data.cars[0].button_2_style %} {{ data.cars[0].button_2_style }}{% else %}button-blue{% endif %}" href="{{ data.cars[0].button_2_url }}" title="{{ data.cars[0].button_2_title }}" target="_blank">{{ data.cars[0].button_2_text }}</a>
+                        {% endif %}
+                    </div>
+                    <h5>{{ data.nav_title }}</h5>
+                </div>
+                <div class="carousel-cars-nav glide glide-carousel-cars-v2">
+                    <div class="container">
+                        <div class="glide__track" data-glide-el="track">
+                            <ul class="glide__slides carousel-cars-btns texts-carousel-list" aria-live="off">
+                                {% for car in data.cars %}
+                                    <li class="glide__slide" aria-roledescription="slide" aria-label="{{ car.label }}" id="carouselCars-item-{{ loop.index0 }}" aria-selected="false">
+                                        <button data-img="{{ car.img_full }}" data-alt="{{ car.img_alt }}"
+                                                {% if car.opt_1_label_override %}data-opt-a-label-override="{{ car.opt_1_label_override }}"{% endif %} data-opt-a="{{ car.opt_1 }}" data-opt-a-hide="{{ car.opt_1_hide }}"
+                                                {% if car.opt_2_label_override %}data-opt-b-label-override="{{ car.opt_2_label_override }}"{% endif %} data-opt-b="{{ car.opt_2 }}" data-opt-b-hide="{{ car.opt_2_hide }}"
+                                                {% if car.opt_3_label_override %}data-opt-c-label-override="{{ car.opt_3_label_override }}"{% endif %} data-opt-c="{{ car.opt_3 }}" data-opt-c-hide="{{ car.opt_3_hide }}"
+                                                {% if car.opt_4_label_override %}data-opt-d-label-override="{{ car.opt_4_label_override }}"{% endif %} data-opt-d="{{ car.opt_4 }}" data-opt-d-hide="{{ car.opt_4_hide }}"
+                                                data-cta-a-text="{{ car.button_1_text }}"
+                                                data-cta-a-url="{{ car.button_1_url }}"
+                                                data-cta-a-title="{{ car.button_1_title }}"
+                                                data-cta-a-style="{{ car.button_1_style }}"
+                                                data-cta-b-text="{{ car.button_2_text }}"
+                                                data-cta-b-url="{{ car.button_2_url }}"
+                                                data-cta-b-title="{{ car.button_2_title }}"
+                                                data-cta-b-style="{{ car.button_2_style }}"
+                                                aria-label="{{ car.model_name }}" aria-controls="carouselCars-item-{{ loop.index0 }}">
+                                            <span class="carousel-cars-thumbs">
+                                                <img class="img-fluid side-2" alt="{{ car.img_alt }}" src="{{ car.img_thumb|replace({'.png': '-2.png'}) }}">
+                                            </span>
+                                            {% include './InlineSvgs/ChevronRightIcon.twig' %} {{ car.model_name }}
+                                        </button>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+
+                        </div>
+                        <div class="glide__bullets" data-glide-el="controls[nav]" aria-label="Slides">
+                            {% for car in data.cars %}
+                                <button class="glide__bullet bullet-item-{{ loop.index0 }}" data-glide-dir="={{ loop.index - 1 }}" aria-label="{{ car.model_name }}" aria-controls="carouselCars-item-{{ loop.index0 }}" aria-current="false" aria-selected="false"></button>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             </div>

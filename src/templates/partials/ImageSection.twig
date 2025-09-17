@@ -7,6 +7,13 @@
         {% if data.img_src_mobile %}
             <img src="{{ data.img_src_mobile }}" alt="{{ data.img_alt_mobile }}" class="img-fluid{% if data.img_src_desktop %} only-mobile{% endif %}">
         {% endif %}
+        {% if data.description %}
+            <div class="description" style="position:absolute;left:-2px;top: auto;width: 1px;height: 1px;overflow: hidden;">
+                <div class="container">
+                    {{ data.description }}
+                </div>
+            </div>
+        {% endif %}
     </div>
 </section>
 {% endspaceless %}{% endmacro %}

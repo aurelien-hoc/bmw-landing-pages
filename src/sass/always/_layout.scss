@@ -270,7 +270,7 @@ section {
 
 .h3-24 {
 
-  h3 {
+  h3,.h3 {
     font-size: 24px;
     font-weight: bold;
     line-height: 0.96;
@@ -539,4 +539,9 @@ section {
     position: relative;
     top: -2px;
   }
+}
+
+// Transparent background by default on text elements for accessibility
+p, h1, h2, h3, h4, h5, h6, a, button, li, dt, dd, blockquote, cite, q, abbr, figcaption, label, input, select, textarea, caption {
+  background-color: transparent;
 }

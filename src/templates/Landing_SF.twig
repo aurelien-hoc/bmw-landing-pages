@@ -1,3 +1,4 @@
+{% set title = "Informations sur BMW Financial services" %}
 {% extends 'layouts/PageWith360.twig' %}
 
 {% block content %}
@@ -46,7 +47,7 @@
 
     {% set data = {
         'extraClasses': 'nm s-padding-40 text-light h2-33 h3-24',
-        'text': "<p>De la Location Longue Durée (LLD) à la Location avec Option d’Achat (LOA), en passant par le crédit classique, découvrez comment nos produits BMW Financial Services répondent à vos besoins.</p>",
+        'text': "<p>De la Location Longue Durée (LLD) à la Location avec Option d’Achat (LOA), en passant par le crédit classique, découvrez comment nos produits <span lang='en'>BMW Financial Services</span> répondent à vos besoins.</p>",
     }%}
     {% import 'partials/TextSection.twig' as TextSection %}
     {{ TextSection.render(data) }}
@@ -130,7 +131,7 @@
             },
             {
                 'top_label': "LOA",
-                'slide_color': '#68a7ff',
+                'slide_color': '#4877BF',
                 'questions': [
                     {
                         'question': "Quel type de véhicule est concerné ?<br> Dois-je ajouter un apport ?",
@@ -427,7 +428,7 @@
         'clickable_image': true,
         'icon_hover_image': VideoPlayIcon,
         'img_src': 'img/sf/SF-visuel-vidéo-YT.png',
-        'img_alt': 'Tout savoir sur la LOA, la LLD et le crédit en moins de 2 minutes.',
+        'img_alt': 'Voir la vidéo sur la LOA, la LLD et le crédit',
         'clickable_image_link_target': '_blank',
         'clickable_image_link_url': 'https://youtu.be/uqW-0joM1x8',
 
@@ -446,14 +447,14 @@
         'img_src': 'img/sf/sf-bloc-loa.jpg',
         'img_src_mobile': 'img/sf/sf-bloc-loa.jpg',
         'list_custom_icon': ListBlueCheckIcon,
-        'img_alt': 'Réservez en ligne',
+        'img_alt': '',
         'image_left': true,
         'light_background': false,
         'dark_image': false,
         'clickable_image': false,
         'image_width_desktop': '39%',
         'image_margin_desktop': '3%',
-        'text': '<p>Lorsque le regard et le désir s’arrête sur un modèle BMW, on ne sait jamais ce qu’il va se passer. Grâce au PassLease LOA, vous <strong>ne financez que l’usage de votre BMW</strong>.</p>
+        'text': '<p>Lorsque le regard et le désir s’arrête sur un modèle BMW, on ne sait jamais ce qu’il va se passer. Grâce au <span lang="en">PassLease</span> LOA, vous <strong>ne financez que l’usage de votre BMW</strong>.</p>
                 <p>À la fin de l’engagement initial, vous pourrez décider de la suite, <strong>en fonction de vos besoins</strong> : profitez d’un modèle récent aux technologies innovantes, devenez propriétaire ou libérez-vous simplement de tout engagement, en la restituant.</p>',
         'list' : [
             {
@@ -474,9 +475,14 @@
         'section_id': 'les-voitures-d-occasion-bmw',
         'extraClasses': 'text-light expand-image-on-mobile',
         'img_src_desktop': 'img/sf/sf-schema-loa.png',
-        'img_alt_desktop': 'Schéma Location Avec Option d\'Achat',
+        'img_alt_desktop': 'Les 4 points à savoir sur la LOA',
         'img_src_mobile': 'img/sf/sf-schema-loa-mobile.png',
-        'img_alt_mobile': 'Schéma Location Avec Option d\'Achat',
+        'img_alt_mobile': 'Les 4 points à savoir sur la LOA',
+        'description': "
+            <ul><li>Vous êtes locataire en gardant la possibilité de <strong>devenir propriétaire</strong>.</li>
+            <li>Vous pouvez décider de ne pas mettre <strong>d'apport</strong> ou d'en ajouter un pour <strong>baisser les mensualités</strong>.</li>
+            <li>Vous ne financez pas 100% de la valeur de la voiture mais <strong>seulement votre usage</strong>.</li>
+            <li>Vous payez chaque mois un loyer <strong>calculé selon l'utilisation</strong> que vous avez prévus.</li></ul>"
     }%}
     {% import 'partials/ImageSection.twig' as ImageSection %}
     {{ ImageSection.render(data) }}
@@ -492,7 +498,7 @@
         'img_src': 'img/sf/sf-bloc-lld.jpg',
         'img_src_mobile': 'img/sf/sf-bloc-lld.jpg',
         'list_custom_icon': ListBlueCheckIcon,
-        'img_alt': 'Réservez en ligne',
+        'img_alt': '',
         'image_left': false,
         'light_background': false,
         'dark_image': false,
@@ -522,9 +528,14 @@
         'section_id': 'les-voitures-d-occasion-bmw',
         'extraClasses': 'text-light expand-image-on-mobile',
         'img_src_desktop': 'img/sf/sf-schema-lld.png',
-        'img_alt_desktop': 'Schéma Location Longue Durée',
+        'img_alt_desktop': 'Les 4 points à savoir sur la L.L.D',
         'img_src_mobile': 'img/sf/sf-schema-lld-mobile.png',
-        'img_alt_mobile': 'Schéma Location Longue Durée',
+        'img_alt_mobile': 'Les 4 points à savoir sur la L.L.D',
+        'description': "
+            <ul><li><strong>Vous êtes locataire</strong> et n'avez pas la possibilité de devenir propriétaire en fin de contrat.</li>
+            <li>Vous pouvez décider de ne pas <strong>mettre d'apport</strong> ou d'en ajouter un pour <strong>baisser les mensualités</strong>.</li>
+            <li>Vous payez chaque mois un loyer calculé <strong>selon l'utilisation que vous avez prévue</strong>.</li>
+            <li>Vous ne financez pas 100% de la valeur de la voiture mais <strong>seulement votre usage</strong>.</li></ul>"
     }%}
     {% import 'partials/ImageSection.twig' as ImageSection %}
     {{ ImageSection.render(data) }}
@@ -545,14 +556,19 @@
         'column_left_width': '48%',
         'column_right_width': '52%',
         'column_space': '4%',
-        'left_raw_data': '<img src="img/sf/sf-credit-classique.jpg" alt="Le crédit classique" class="img-fluid" style="margin-bottom: 30px;">
+        'left_raw_data': '<img src="img/sf/sf-credit-classique.jpg" alt="" class="img-fluid" style="margin-bottom: 30px;">
                           <ul class="blue-check-list" style="padding-left: 20px;">
                             <li>Devenez <strong>propriétaire</strong> de manière accessible.</li>
                             <li>Modifiez les conditions de votre contrat dès 6 mois et <strong>restez libre</strong> d’effectuer un remboursement anticipé.</li>
                             <li>Bénéficiez d’un <strong>financement sur-mesure</strong>, en adaptant la durée et l’apport, afin de pouvoir accéder à la BMW tant désirée.</li>
                           </ul>
                           ',
-        'right_raw_data': '<img src="img/sf/sf-credit-classique-schema.png" alt="Le crédit classique - Schéma" class="img-fluid only-desktop"><img src="img/sf/sf-credit-classique-schema-mobile.png" alt="Le crédit classique - Schéma" class="img-fluid only-mobile">',
+        'right_raw_data': '<img src="img/sf/sf-credit-classique-schema.png" alt="Les 4 points à savoir sur le crédit" class="img-fluid only-desktop"><img src="img/sf/sf-credit-classique-schema-mobile.png" alt="Les 4 points à savoir sur le crédit" class="img-fluid only-mobile">
+                            <div class="description" style="position:absolute;left:-2px;top: auto;width: 1px;height: 1px;overflow: hidden;">
+                            <ul><li><strong>Vous devenez propriétaire</strong> de votre BMW une fois les mensualités remboursées.</li>
+                            <li>Vous pouvez décider de ne pas mettre d\'apport ou d\'en ajouter un pour <strong>baisser les mensualités</strong>.</li>
+                            <li>Vous financez <strong>100% de la valeur</strong> de la voiture.</li>
+                            <li>Vous choisissez la durée de votre contrat <strong>selon vos besoins</strong>.</li></ul></div>',
     }%}
     {% import 'partials/TwoColumns.twig' as TwoColumns %}
     {{ TwoColumns.render(data) }}
@@ -587,12 +603,12 @@
         'section_id': 'la-reprise-bmw',
         'extraClasses': 'h2-33 h3-24 text-light style-compact larger-list image-round-desktop nm s-padding-bottom-70 keep-title-with-content-on-mobile',
         'subtitle_before': 'La sérénité absolue.',
-        'title': "OPEN LEASE.",
+        'title': "<span lang='en'>OPEN LEASE</span>.",
         'img_src': 'img/sf/sf-bloc-openlease.jpg',
         'img_src_mobile': 'img/sf/sf-bloc-openlease.jpg',
         'list_custom_icon': ListBlueCheckIcon,
         'icon_hover_image': VideoPlayIcon,
-        'img_alt': 'Open_Lease',
+        'img_alt': 'Voir la vidéo sur Open Lease',
         'image_left': false,
         'light_background': false,
         'dark_image': false,
@@ -604,7 +620,7 @@
         'button_title': 'En savoir plus',
         'image_width_desktop': '44%',
         'image_margin_desktop': '3%',
-        'text': '<p>Open Lease est une solution disponible sur une partie de la large gamme BMW<sup>1</sup>, reprenant les avantages de la Location Longue Durée et complétant votre expérience BMW en y incluant <strong>un ensemble de possibilités et de services</strong>. Vous conservez ainsi la maîtrise de votre budget grâce à un loyer tout compris et <strong>restez libre</strong> de modifier les conditions de votre contrat si vos besoins évoluent.</p>',
+        'text': '<p><span lang="en">Open Lease</span> est une solution disponible sur une partie de la large gamme BMW<sup>1</sup>, reprenant les avantages de la Location Longue Durée et complétant votre expérience BMW en y incluant <strong>un ensemble de possibilités et de services</strong>. Vous conservez ainsi la maîtrise de votre budget grâce à un loyer tout compris et <strong>restez libre</strong> de modifier les conditions de votre contrat si vos besoins évoluent.</p>',
         'list' : [
             {
                 'text': "<strong>Adaptez les conditions de votre contrat</strong> en fonction de vos envies, en ayant la possibilité de les modifier une fois par an (durée, kilométrage) dès le 13ème mois, sans frais supplémentaire.",
