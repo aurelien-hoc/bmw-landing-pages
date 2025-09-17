@@ -24,7 +24,7 @@
                 <div class="carousel-cars-info">
                     <div class="container">
                         <ul>
-                            <li class="option-1" {% if data.opt_1 is empty %}style="display:none" {% endif %}>
+                            <li class="option-1{% if data.cars[0].opt_1 is empty %} hide{% endif %}" {% if data.opt_1 is empty %}style="display:none" {% endif %}>
                                 <p class="h4" data-default="{{ data.opt_1 }}">{% if data.cars[0].opt_1_label_override %} {{ data.cars[0].opt_1_label_override }}{% else %}{{ data.opt_1 }}{% endif %}</p>
                                 <p class="value">{{ data.cars[0].opt_1 }}</p>
                             </li>
